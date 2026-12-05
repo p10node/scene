@@ -1,0 +1,140 @@
+import type { Technique } from '../../../types';
+
+export default {
+  id: 'eye-level',
+  category: 'angle',
+  name: 'Eye-Level Shot',
+  nameVi: 'Góc máy ngang tầm mắt',
+  aliases: ['Eye-level angle', 'Level angle', 'Neutral angle'],
+  tagline: "The lens sits at the character's eye height with the camera axis parallel to the ground: the audience meets them as an equal.",
+  definition:
+    "An eye-level shot places the lens at the subject's eye height and keeps the optical axis parallel to the ground, with no tilt down or up. For a standing adult, the lens sits at roughly 1.5–1.7 m; for someone seated, 1.1–1.2 m; for children or animals, the camera drops to their eyes. The reference is the character's eyes, not the operator's.\n\nIn the frame, the horizon runs at the character's eye line, verticals do not converge, and the face is neither stretched nor compressed by perspective. A [[low-angle]] or [[high-angle]] imposes a hierarchy on the character; eye level puts the audience on equal footing with them. It also differs from [[shoulder-level]], which sits 20–30 cm lower and has the camera tilting up a few degrees.",
+  purpose: [
+    'Neutrality: with no up-or-down perspective, the frame makes no comment on the character, and the audience draws its own judgment from dialogue and performance.',
+    'Equality and empathy: we look at the character as we would at someone sitting across from us, the shortest psychological distance of any angle.',
+    'Setting a baseline: when most of a film is at eye level, dropping or raising the camera by 20 cm is enough to register as a signal. Without a neutral base, other angles lose their meaning.',
+    'A sense of realism: this is the height at which people are used to seeing each other in life, so the scene shows fewer traces of staging and feels closer to documentary.',
+    'Direct confrontation: when a character looks close to or straight into an eye-level lens, the audience is pushed into the position of the person being addressed.',
+  ],
+  whenToUse: [
+    'Dialogue scenes in which both sides are evenly matched, with no one yet on top, and you want to hold the angle card for a later turning point.',
+    "Interviews, documentaries, talking-to-camera videos: put the lens exactly at the speaker's eye height so viewers feel neither looked down on nor forced to look up.",
+    'Intimate scenes, confessions, breakups, where any perspective distortion on the face undermines trust.',
+    'Films about children or animals: lower the camera to their eye line so the adult world appears as they see it.',
+    "Don't use it for every shot just because the tripod is already set at that height; eye level should be a choice, not a lazy default.",
+  ],
+  howTo: [
+    "Measure the actor's eye height in the exact position they will play (standing, seated, kneeling) and adjust the tripod so the center of the lens matches it. Standing: 1.5–1.7 m; seated in a chair: 1.1–1.2 m; a standing six-year-old: about 1.0–1.1 m.",
+    "Level the head with the bubble and lock the tilt at 0°. If you need more than 3–5° of tilt to fit the character's head, the camera is at the wrong height: raise or lower the legs instead of tilting.",
+    'Use a 35–50mm lens for medium shots at 1.5–3 m and 75–100mm for close-ups. Avoid anything wider than 28mm at under 1 m, or the face will bulge.',
+    'When two actors differ in height, take the eye line of the person the scene belongs to, or put the shorter one on an apple box (10–20 cm) to keep both on one horizontal axis.',
+    'In shot/reverse shot, keep the same height and distance on both sides; a 10 cm difference and the two pairs of eyes no longer meet in the edit.',
+    'With a shoulder rig, the lens usually sits 15–20 cm below eye level. For true eye level, use a taller shoulder pad, an Easyrig, or hold the camera raised in front of the chest.',
+    'On a budget: an ordinary photo tripod is enough. Shooting on a phone, prop it on a stack of books at the right eye height rather than leaving it on the table looking up.',
+  ],
+  pitfalls: [
+    "Setting the camera at the operator's eye height instead of the character's: a 1.8 m operator shooting a 1.55 m actor unintentionally creates a slight high angle throughout the scene.",
+    'A whole film in eye-level medium shots: flat images that look like TV coverage. Keep eye level as the base but plan the moments that depart from it.',
+    "The horizon, a table edge or a windowsill cutting across the character's neck or eyes. Shift the camera a few centimeters or reposition the actor so the line doesn't slice through the face.",
+    'The two sides of a dialogue scene at mismatched heights, one a slight low angle and the other a slight high angle, unintentionally saying that one person is at a disadvantage.',
+  ],
+  specs: [
+    { label: 'Camera height', value: 'Standing 1.5–1.7 m; seated 1.1–1.2 m; children about 1.0 m' },
+    { label: 'Tilt', value: '0° (tolerance under 3–5°)' },
+    { label: 'Lens', value: '35–50mm for medium shots; 75–100mm for close-ups' },
+    { label: 'Equipment', value: 'Standard tripod, fluid head with bubble level, apple boxes to compensate for height' },
+  ],
+  variants: [
+    {
+      name: 'Objective eye level',
+      text: 'The camera is at eye height but 20–45° off the eye line, with the character looking out of frame. This is the most common coverage for dialogue.',
+    },
+    {
+      name: 'Frontal eye level',
+      text: "The camera sits close to or on the eye line, and the character looks almost straight into the lens. Jonathan Demme's favored approach for close-ups, turning the audience into the other party in the conversation.",
+    },
+    {
+      name: 'Child or animal eye level',
+      text: "The camera drops to 0.5–1.1 m to match a small subject's eyes. For that character it is still a level angle, but the adults around them are cut off at the waist and become strange.",
+    },
+  ],
+  examples: [
+    {
+      film: '12 Angry Men',
+      year: 1957,
+      director: 'Sidney Lumet',
+      craft: 'Cinematography: Boris Kaufman',
+      scene: 'Twelve jurors argue around a long table in a closed room. In the middle part of the film, the camera sits at the eye level of the seated men.',
+      why: 'Lumet writes in Making Movies that he divided the film into three: the first part shot above eye level, the middle at eye level, the last below eye level with progressively longer lenses. Eye level is the hinge, the moment the audience fully sits down at the table before the room closes in.',
+    },
+    {
+      film: 'The Silence of the Lambs',
+      year: 1991,
+      director: 'Jonathan Demme',
+      craft: 'Cinematography: Tak Fujimoto',
+      scene: 'Clarice meets Hannibal Lecter for the first time through the glass wall of his cell. The close-ups of both are at eye level, with Lecter looking almost straight into the lens.',
+      why: 'No high or low angle protects the audience. We stand exactly where Clarice stands and are scrutinized by Lecter with a level, polite, unblinking gaze.',
+    },
+    {
+      film: 'Before Sunrise',
+      year: 1995,
+      director: 'Richard Linklater',
+      craft: 'Cinematography: Lee Daniel',
+      scene: 'Jesse and Céline stand close together in the listening booth of a Vienna record store. The camera holds still at eye level as each steals glances at the other and looks away.',
+      why: "The frame doesn't intervene, so all the drama lies in glances that keep missing each other. The level angle makes the audience feel they are standing in the booth with them.",
+    },
+    {
+      film: 'A Separation',
+      year: 2011,
+      director: 'Asghar Farhadi',
+      craft: 'Cinematography: Mahmoud Kalari',
+      scene: 'The opening scene: Nader and Simin sit side by side before the court, making their case for divorce and speaking straight toward the camera. The judge is only a voice.',
+      why: 'The eye-level camera sits exactly where the judge sits. The audience is cast as arbiter from the first minute and is not nudged toward either side by the angle.',
+    },
+    {
+      film: 'Moonlight',
+      year: 2016,
+      director: 'Barry Jenkins',
+      craft: 'Cinematography: James Laxton',
+      scene: 'In the third part, Chiron goes to the diner where Kevin works as a cook. There are close-ups in which the characters look straight into an eye-level lens.',
+      why: "After years of the character avoiding other people's eyes, the level, direct gaze becomes a moment of being seen and acknowledged.",
+    },
+  ],
+  history:
+    "Cinema began at this height for practical reasons. Cameras of the 1890s and 1900s sat on wooden tripods with the operator standing to turn the crank, so the lens was somewhere between chest and eye height of a standing person, and the frame resembled the view of an audience member seated in the middle of a theater. According to Barry Salt's research, around 1909–1910 the American Vitagraph company moved the camera closer to the actors and lowered it to chest height, while many European companies kept the camera at eye level and farther back. From then on, camera height became a variable that could be chosen.\n\nThe continuity editing system of [[classical-hollywood|classical Hollywood]] made eye level the default for dialogue, because [[shot-reverse-shot]] and [[eyeline-match]] only cut together when both sides are at the same height. Howard Hawks is the clearest representative of the philosophy of putting the camera at eye level and never letting the audience notice it. The rule-breakers, such as Welles with his camera at floor level or Ozu with his low camera, are all defined by their distance from this default.\n\nAfter the war, [[italian-neorealism|Italian Neorealism]] and direct documentary linked the level angle with the stance of a witness. In 1957, Sidney Lumet used it as one step in the lens plan of 12 Angry Men. In 1982, Spielberg shot most of E.T. at a child's eye level, a reminder that the real question is whose eyes. Today, the first piece of advice for anyone shooting an interview or talking-to-camera video is still to put the lens at eye level.",
+  milestones: [
+    { year: '1895', text: "The Lumière brothers shoot the first films with the Cinématographe on a tripod at standing height; the level angle is cinema's starting point." },
+    {
+      year: 'c. 1910',
+      text: 'According to Barry Salt, Vitagraph lowers the camera to chest height and brings it closer to the actors, breaking from the European habit of keeping the camera at eye level.',
+    },
+    { year: '1930s–1940s', text: 'Classical Hollywood standardizes eye level for dialogue; Howard Hawks becomes the name associated with unobtrusive eye-level shooting.' },
+    { year: '1957', text: '12 Angry Men uses eye level as the middle step in a progressive lowering of the camera that makes the room ever more stifling.' },
+    { year: '1982', text: "E.T. the Extra-Terrestrial keeps the camera at a child's eye level for most of its running time, with adults often seen only from the waist down." },
+    { year: '1991', text: 'The Silence of the Lambs popularizes the eye-level close-up with a gaze almost straight into the lens.' },
+  ],
+  artistry:
+    "Eye level is often dismissed as having no style, but the very absence of commentary is a position. Directors who trust their actors and dialogue, from Hawks to Linklater and Farhadi, choose the level angle because it forces the scene to stand on its own: no perspective speaks for it about who is strong, who is weak, who deserves pity. For them, raising or lowering the camera without reason is a small kind of lie.\n\nIts limits lie there too. A film shot only at eye level, in medium shots, easily slides into lifeless coverage, and many critics use the very word “neutral” to dismiss imagery that refuses to make choices. The memorable uses of eye level all have a clear decision behind them: whose eyes, an off-axis look or a direct one, and when to leave it. Demme's frontal close-ups and Farhadi's courtroom scene show that the most ordinary angle can become the most uncomfortable one when it leaves the audience no way to back off.",
+  ratings: { difficulty: 1, impact: 2, ubiquity: 5, cost: 1 },
+  moods: ['realism', 'objectivity', 'intimacy', 'calm'],
+  related: [
+    { id: 'low-angle', note: 'Lower the camera and look up: the character grows larger and more commanding. Eye level is the baseline for measuring that shift.' },
+    { id: 'high-angle', note: 'Raise the camera and look down: the character shrinks. Often set against eye level to mark the moment a character loses ground.' },
+    { id: 'shoulder-level', note: '20–30 cm below eye level, with a very slight upward tilt; easy to confuse, but it makes the character feel a little more solid.' },
+    { id: 'shot-reverse-shot', note: 'A pair of dialogue shots only matches when both sides share the same camera height, and eye level is the safest height.' },
+    { id: 'eyeline-match', note: 'Eyelines between two shots match most easily when both are at eye level.' },
+    { id: 'direct-address', note: 'A character looking straight into the lens is almost always shot at eye level so the gaze lands squarely on the audience.' },
+  ],
+  references: [
+    {
+      title: "The Five C's of Cinematography",
+      author: 'Joseph V. Mascelli',
+      year: 1965,
+      kind: 'book',
+      note: 'The chapter on camera angles classifies level, high and low angles and how to choose camera height.',
+    },
+    { title: 'Making Movies', author: 'Sidney Lumet', year: 1995, kind: 'book', note: 'Lumet describes the camera height and lens plan for 12 Angry Men.' },
+    { title: 'Film Style and Technology: History and Analysis', author: 'Barry Salt', kind: 'book', note: 'Data on camera height and distance at film companies of the 1900s–1910s.' },
+    { title: 'Camera angle', kind: 'wiki', url: 'https://en.wikipedia.org/wiki/Camera_angle' },
+  ],
+} satisfies Technique;

@@ -1,0 +1,151 @@
+import type { Technique } from '../../../types';
+
+export default {
+  id: 'anamorphic-lens',
+  category: 'lens',
+  name: 'Anamorphic Lens',
+  nameVi: 'Ống kính anamorphic',
+  aliases: ['Scope', 'CinemaScope', 'Anamorphic widescreen'],
+  tagline: 'Squeezes an image twice as wide onto an ordinary film frame and unsqueezes it in projection, leaving horizontal streaks of flare and oval points of light.',
+  definition:
+    'An anamorphic lens contains cylindrical elements that compress the image horizontally, usually by a factor of 2×, while leaving the vertical axis untouched. This lets a nearly square four-perf 35mm frame record a horizontal field of view twice as wide; in projection the image is stretched back out into a 2.39:1 frame. The method uses the full area of the negative instead of cropping off the top and bottom, as you would when shooting with spherical lenses.\n\nBecause the two axes have different focal lengths, the anamorphic image carries its own signatures: out-of-focus highlights become vertical ovals, strong light sources streak into horizontal flares, often blue, and straight lines near the edges bow slightly. A 50mm anamorphic gives the horizontal field of view of a 25mm lens but the depth of field of a 50mm, so the frame is wide and the background still falls off. Compared with a [[aspect-ratio|2.39:1 frame]] cropped from spherical lenses, the difference lies in the texture of the image, not the ratio.',
+  purpose: [
+    'Opening the frame horizontally: landscapes, crowds and two faces opposite each other all fit in one frame without pulling the camera back.',
+    'Separating characters from the background even in wide shots: a longer focal length for the same field of view means a thinner plane of focus and a more cinematic sense of depth.',
+    'Creating an imperfect texture: horizontal flares, oval bokeh and soft edges take the clinical sharpness off digital images and recall the look of film.',
+    'Signalling scale: since 1953 the scope frame has been tied to epics, westerns and science fiction, so the shape of the frame alone promises a big film.',
+    'Staging along the horizontal: the space between characters becomes part of the meaning, and distance can be measured in the width of the screen.',
+  ],
+  whenToUse: [
+    'Films where space is a character: deserts, plains, highways, cities at night full of point sources.',
+    'Scenes with many characters who need to share the frame so the audience can choose whom to watch.',
+    'When you want a classical texture on a digital camera that is too sharp.',
+    'Psychological dramas that need to stress the distance between two people in the same room.',
+    'Avoid it when the film needs many very tight close-ups, or when shooting in cramped or dim spaces: anamorphics focus poorly up close, are heavy and are usually slower than spherical lenses.',
+  ],
+  howTo: [
+    'Choose the squeeze factor to match the sensor: 2× for four-perf 35mm or 4:3 and open-gate sensors to get 2.39:1; 1.3×–1.5× for 16:9 sensors; 1.8× for full-frame sensors.',
+    'Work out the horizontal focal length by dividing by the squeeze factor. A 2× set of 40, 50, 75 and 100mm matches the horizontal view of 20, 25, 37.5 and 50mm spherical lenses.',
+    'Turn on de-squeeze on the monitors and viewfinder so the whole crew sees the image in the correct proportions; record the squeeze factor clearly in the metadata and camera reports for post.',
+    'Stop down to T2.8–T4 if you can: wide open, many anamorphics go noticeably soft and distorted at the edges of the frame. Make up the difference with light or ISO.',
+    'Check the minimum focus distance, often 0.9–1.5 m on older lenses. Have +1/2, +1 and +2 diopters ready for close-ups.',
+    'Compose for the wide frame: put the character on a third and give the rest to the setting, or place two people at either end. Avoid leaving the middle of the frame empty without a reason.',
+    'Design the flares: place practicals, flashlights and headlights pointing toward the camera at the angle you want, and flag off any sources you do not want to flare.',
+    'On a budget: a 1.33× anamorphic adapter in front of a spherical lens, affordable anamorphics from newer manufacturers, or a streak filter combined with an oval aperture insert, accepting that this is only an imitation.',
+  ],
+  pitfalls: [
+    'Forgetting or mistaking the de-squeeze factor in post, so everyone looks too thin or too fat; check by shooting a round object at the start of each card.',
+    "Overusing blue flares until they cover the actors' faces and turn into a gimmick; a flare needs a plausible light source in the scene.",
+    "Soft or unfocusable close-ups because the camera is closer than the lens's minimum focus distance.",
+    'Composing as if for 16:9 and leaving meaningless empty space on both sides, or crowding everything into the center out of fear of edge distortion.',
+    'Choosing anamorphic only because it “looks cinematic” for a film shot entirely in small rooms, where a taller frame would tell the story better.',
+  ],
+  specs: [
+    { label: 'Squeeze factor', value: '2× (35mm standard); 1.25×, 1.3×, 1.5×, 1.8× for other formats' },
+    { label: 'Release aspect ratio', value: '2.39:1 (2.35:1 before 1970; the first CinemaScope was 2.55:1)' },
+    { label: 'Common focal lengths', value: '40, 50, 75, 100mm (2× squeeze)' },
+    { label: 'Working stop', value: 'T2.8–T4 for even sharpness out to the edges' },
+    { label: 'Telltale signs', value: 'Vertical oval bokeh, horizontal streak flares, mild barrel distortion' },
+  ],
+  variants: [
+    {
+      name: '2× anamorphic on 35mm film',
+      text: 'The classic standard from CinemaScope and Panavision: a four-perf frame, 2× squeeze, projected at 2.39:1. Gives the most pronounced oval bokeh and flares.',
+    },
+    {
+      name: '1.25× anamorphic on 65mm film',
+      text: 'Ultra Panavision 70 and MGM Camera 65 applied a light squeeze to large-format film to get an extremely wide 2.76:1 frame. Used for Ben-Hur (1959) and revived for The Hateful Eight (2015).',
+    },
+    {
+      name: 'Anamorphic for digital sensors (1.3×–1.8×)',
+      text: 'Lower squeeze factors that fit 16:9 or full-frame sensors. The oval and flare characteristics are milder than with 2×.',
+    },
+    {
+      name: 'Non-anamorphic scope',
+      text: 'Techniscope (two-perf) and Super 35 shoot with spherical lenses and crop to 2.39:1. The aspect ratio is identical, but the bokeh is round, there are no horizontal streak flares and focus is deeper.',
+    },
+  ],
+  examples: [
+    {
+      film: 'The Robe',
+      year: 1953,
+      director: 'Henry Koster',
+      craft: 'Cinematography: Leon Shamroy',
+      scene: 'The crowd scenes in Rome and on Golgotha are spread across the frame as if on a wide stage, with the camera held back and few cuts.',
+      why: 'This was the first CinemaScope film released. The early lenses distorted faces up close, so the director was forced to tell the story in wide shots and lateral staging, creating a rudimentary grammar for the wide screen.',
+    },
+    {
+      film: 'Yojimbo',
+      year: 1961,
+      director: 'Akira Kurosawa',
+      craft: 'Cinematography: Kazuo Miyagawa',
+      scene: "Sanjuro stands in the middle of the town's dusty main street, with two gangs lined up at either end. The TohoScope frame takes in all three groups.",
+      why: 'Kurosawa uses the width of the scope frame like a game board: where each group sits in the frame shows the balance of power, and the man in the middle is the one running the game.',
+    },
+    {
+      film: 'Contempt',
+      year: 1963,
+      director: 'Jean-Luc Godard',
+      craft: 'Cinematography: Raoul Coutard',
+      scene: 'In their half-renovated apartment, Paul and Camille argue through one long sequence. They stay on opposite sides of the frame, with walls, doors and a table lamp between them.',
+      why: 'The wide Franscope frame measures exactly the growing gap between husband and wife. Godard even has Fritz Lang, playing himself, quip that the format is only good for snakes and funerals, then proves the opposite.',
+    },
+    {
+      film: 'Manhattan',
+      year: 1979,
+      director: 'Woody Allen',
+      craft: 'Cinematography: Gordon Willis',
+      scene: 'Isaac and Mary sit on a bench at dawn, small in a corner of the frame, while the Queensboro Bridge spans the black-and-white wide screen above them.',
+      why: 'Willis used anamorphic for a romantic comedy rather than an epic. The wide frame turns the city into a character on equal footing with the people and leaves the two of them dwarfed inside it.',
+    },
+    {
+      film: 'Punch-Drunk Love',
+      year: 2002,
+      director: 'Paul Thomas Anderson',
+      craft: 'Cinematography: Robert Elswit',
+      scene:
+        'Barry Egan in his blue suit moves through the warehouse and down the street in the early morning. Headlights, sunlight and overhead fixtures keep flaring into horizontal blue streaks that cut across the frame.',
+      why: "Anamorphic flare, long treated as a flaw, is kept and emphasized, becoming an image of the anxiety and the giddy rush of love running through the character's head.",
+    },
+    {
+      film: 'The Hateful Eight',
+      year: 2015,
+      director: 'Quentin Tarantino',
+      craft: 'Cinematography: Robert Richardson',
+      scene:
+        'Almost the entire film takes place in a stagecoach lodge during a blizzard. The 2.76:1 frame holds many characters at once: the speaker in the foreground, the others quietly going about their business behind.',
+      why: 'Tarantino brought back Ultra Panavision 70 lenses from the 1960s for a chamber piece. The ultra-wide frame forces the audience to watch every corner of the room, as in a whodunit.',
+    },
+  ],
+  history:
+    "The principle of squeezing an image with cylindrical lenses was developed by the French astronomer Henri Chrétien during the First World War and refined into the Hypergonar system around 1926–1927. Director Claude Autant-Lara tried it out on a short film in the late 1920s, but the industry was busy converting to sound and ignored the invention.\n\nIn the early 1950s, television was pulling audiences out of theaters and Hollywood needed something the small screen could not offer. 20th Century-Fox acquired the rights to Chrétien's system, named it CinemaScope and launched it with The Robe in 1953, at 2.55:1. Early CinemaScope lenses made faces bulge in close shots, a problem known in the trade as “anamorphic mumps.” Panavision, founded in 1954, solved it with its Auto Panatar lenses in the late 1950s and gradually replaced CinemaScope across the industry. Studios outside the United States quickly built similar systems: TohoScope in Japan, Dyaliscope and Franscope in France, which gave [[akira-kurosawa|Kurosawa]] and the directors of the [[french-new-wave|French New Wave]] wide screens of their own.\n\nFrom the 1980s, Super 35 made it possible to shoot with spherical lenses and crop to a scope frame, and many directors abandoned anamorphic. When digital cameras replaced film, the trend reversed: the very flaws of anamorphic lenses, the flares, oval bokeh and soft edges, became what people sought out to make digital images less sterile. Today anamorphic lenses come in every squeeze factor and price range, including for independent filmmakers.",
+  milestones: [
+    { year: 'c. 1926–1927', text: 'Henri Chrétien perfects the Hypergonar image-squeezing lens system.' },
+    { year: '1953', text: '20th Century-Fox launches CinemaScope with The Robe at 2.55:1, opening the era of anamorphic widescreen.' },
+    { year: '1954', text: 'Panavision is founded, initially making lenses for CinemaScope projectors.' },
+    { year: 'late 1950s', text: "Panavision's Auto Panatar lens fixes facial distortion in close shots and gradually becomes the Hollywood standard." },
+    { year: '1970', text: 'The anamorphic projection standard is revised, changing the aspect ratio from 2.35:1 to 2.39:1.' },
+    { year: '2009', text: "J.J. Abrams's Star Trek turns anamorphic flare into a visual signature, sparking a wave of imitation and debate." },
+    { year: '2015', text: 'The Hateful Eight revives Ultra Panavision 70 at 2.76:1.' },
+  ],
+  artistry:
+    "When CinemaScope arrived, many directors were skeptical. Fritz Lang's jab in Contempt, that the format suits only snakes and funerals, sums up the common worry: the frame was too long to shoot a face. Yet that very limitation produced a new kind of staging. Critics at Cahiers du cinéma praised the wide screen for encouraging long takes and lateral staging. Kurosawa, Nicholas Ray, Otto Preminger and later [[paul-thomas-anderson|Paul Thomas Anderson]] all turned width into dramatic material.\n\nIn the digital era, the value of anamorphic has shifted from the shape of the frame to the texture of the image. Oval bokeh and horizontal flares are treated as markers of a “cinematic look,” to the point that filters and software exist to fake them. This is also where cliché creeps in: flares stuck on every scene, scope frames for stories that have no need for width. Anamorphic is worth the most when both qualities are working: the composition genuinely needs a wide frame, and the imperfections of the glass genuinely serve the emotion of the scene.",
+  ratings: { difficulty: 3, impact: 3, ubiquity: 4, cost: 4 },
+  moods: ['awe', 'elegance', 'nostalgia', 'isolation', 'romance'],
+  related: [
+    { id: 'aspect-ratio', note: 'Anamorphic is one technical route to a 2.39:1 frame; the aspect ratio is the result, the lens is the means.' },
+    { id: 'lens-flare', note: 'The blue horizontal streak flare is the most recognizable sign of an anamorphic lens.' },
+    { id: 'bokeh', note: 'Anamorphic lenses stretch out-of-focus highlights into vertical ovals.' },
+    { id: 'shallow-focus', note: 'For the same horizontal view, anamorphic uses twice the focal length, so the plane of focus is thinner than with spherical lenses.' },
+    { id: 'wide-shot', note: 'The scope frame naturally suits wide shots, where the setting and many characters share the screen.' },
+    { id: 'negative-space', note: 'The generous width allows large empty areas that speak of loneliness or distance.' },
+    { id: 'split-diopter', note: 'A 1970s solution for getting two planes of focus on anamorphic lenses, which have a thin focal plane.' },
+  ],
+  references: [
+    { title: 'Film Style and Technology: History and Analysis', author: 'Barry Salt', kind: 'book', note: 'Technical history of CinemaScope and the widescreen systems.' },
+    { title: 'On the History of Film Style', author: 'David Bordwell', kind: 'book', note: 'Discusses staging in early widescreen cinema.' },
+    { title: 'Cinematography: Theory and Practice', author: 'Blain Brown', kind: 'book' },
+    { title: 'Anamorphic format', kind: 'wiki', url: 'https://en.wikipedia.org/wiki/Anamorphic_format' },
+    { title: 'CinemaScope', kind: 'wiki', url: 'https://en.wikipedia.org/wiki/CinemaScope' },
+  ],
+} satisfies Technique;

@@ -1,0 +1,108 @@
+import type { School } from '../types';
+
+export default {
+  id: 'french-new-wave',
+  name: 'French New Wave',
+  nameVi: 'Làn sóng mới Pháp',
+  period: '1958–1967',
+  region: 'Pháp',
+  tagline: 'Những nhà phê bình trẻ cầm máy ra phố Paris, cắt nhảy, nhìn thẳng ống kính và biến cả lịch sử điện ảnh thành chất liệu.',
+  summary:
+    'Làn sóng mới Pháp (La Nouvelle Vague) là thế hệ đạo diễn trẻ ra mắt hàng loạt từ cuối thập niên 1950, với những phim đầu tay làm nhanh, kinh phí thấp, quay ngoài đường phố và phá vỡ các quy ước của điện ảnh thương mại. Hạt nhân là nhóm phê bình của tạp chí Cahiers du cinéma: François Truffaut, [[jean-luc-godard|Jean-Luc Godard]], Claude Chabrol, Éric Rohmer, Jacques Rivette. Bên cạnh họ là nhóm "Bờ Trái" gần với văn chương và phim tư liệu như Alain Resnais, Agnès Varda, Chris Marker.\n\nTư tưởng nền tảng là "chính sách tác giả" (politique des auteurs): đạo diễn là tác giả của phim như nhà văn với cuốn sách, máy quay là cây bút. Họ chống lại "truyền thống chất lượng" của điện ảnh Pháp hậu chiến, những phim chuyển thể văn học trau chuốt trong trường quay, và tôn vinh cả Jean Renoir lẫn các đạo diễn Hollywood như Hitchcock, Hawks, Nicholas Ray.\n\nVề hình ảnh, Làn sóng mới đem lại một sự tự do mới: máy cầm tay, ánh sáng có sẵn, ê-kíp nhỏ, diễn viên trẻ, lời thoại ngẫu hứng, [[jump-cut|cắt nhảy]], dừng hình, nhân vật nói thẳng với khán giả. Phim thường tự ý thức về chính mình, chen trích dẫn sách, tranh, phim khác vào giữa câu chuyện. Quay phim [[raoul-coutard|Raoul Coutard]] là người biến tinh thần ấy thành kỹ thuật.',
+  context:
+    `Sau chiến tranh, Paris có một văn hoá mê phim đặc biệt: các câu lạc bộ phim, Cinémathèque française của Henri Langlois chiếu liên tục phim kinh điển và phim Mỹ bị cấm thời chiếm đóng. André Bazin cùng cộng sự lập tạp chí Cahiers du cinéma năm 1951, nơi những người trẻ học viết phê bình trước khi cầm máy. Năm 1954, Truffaut đăng bài "Một khuynh hướng nhất định của điện ảnh Pháp", công kích các biên kịch và đạo diễn đang thống trị. Cụm từ "Nouvelle Vague" ban đầu do nhà báo Françoise Giroud dùng trên tuần báo L'Express năm 1957 để nói về thế hệ trẻ, rồi được gắn cho nhóm làm phim mới sau Liên hoan phim Cannes 1959, nơi Truffaut đoạt giải Đạo diễn xuất sắc với The 400 Blows.\n\nĐiều kiện vật chất cho phép cuộc nổi loạn ấy. Máy quay 35mm nhẹ như Éclair Cameflex, phim âm bản nhạy hơn và máy ghi âm di động Nagra giúp quay ngoài phố với ê-kíp vài người. Từ cuối thập niên 1950, Trung tâm Điện ảnh Quốc gia (CNC) mở các khoản hỗ trợ như ứng trước trên doanh thu (avance sur recettes), và các nhà sản xuất nhận ra phim trẻ, rẻ có thể sinh lời. Thế hệ sinh sau chiến tranh trở thành lớp khán giả mới. Chính trị cũng hiện diện: chiến tranh Algérie khiến Le Petit Soldat (1960) của Godard bị cấm chiếu tới năm 1963.`,
+  traits: [
+    'Quay ngoại cảnh thật ở Paris và các thị trấn tỉnh lẻ, căn hộ của bạn bè làm bối cảnh, người qua đường thật lọt vào khung hình.',
+    'Máy cầm tay hoặc đặt trên xe lăn, ô tô thay cho dolly; chuyển động tự do, đôi khi rung, theo sát nhịp sống của nhân vật.',
+    'Ánh sáng có sẵn hoặc đèn hắt trần: Raoul Coutard dội đèn lên trần nhà để có ánh sáng mềm, đều như ánh sáng ngày, cho phép quay nhanh trong không gian thật.',
+    'Cắt nhảy và dựng phá liền mạch: bỏ khúc giữa của hành động, nhảy trong cùng một cú máy, cố ý vượt trục, để lộ bàn tay người làm phim.',
+    'Phim tự ý thức: nhân vật nhìn và nói thẳng vào ống kính, chương hồi có tiêu đề, trích dẫn sách, tranh, áp phích và phim Hollywood ngay trong khung hình.',
+    'Câu chuyện lỏng, nhiều ngẫu hứng, nhân vật trẻ lang bạt, tình yêu bấp bênh, cái kết đột ngột hoặc treo lửng.',
+    'Pha trộn tự do mọi công cụ của lịch sử điện ảnh: dừng hình, bảng chữ, tư liệu thời sự chen vào, giọng kể ngoài hình dồn dập như đọc tiểu thuyết.',
+  ],
+  techniques: [
+    { id: 'jump-cut', note: 'Breathless phổ biến cắt nhảy khi Godard cắt bỏ các đoạn giữa trong cú máy, như cảnh Patricia ngồi trên xe với Michel, tạo nhịp giật cục mà trước đó bị coi là lỗi.' },
+    { id: 'handheld', note: 'Raoul Coutard vác máy theo nhân vật qua phố, phòng khách sạn, căn hộ; độ rung trở thành dấu hiệu của sự sống động và tức thời.' },
+    { id: 'natural-light', note: 'Ánh sáng ngày và đèn hắt cho phép quay trong không gian thật, nhất là trên phố Paris; Breathless phần lớn dùng ánh sáng có sẵn.' },
+    { id: 'tracking-shot', note: 'Không có dolly, Coutard trốn trong một chiếc xe đẩy thư của bưu điện để quay Michel và Patricia dạo trên đại lộ Champs-Élysées.' },
+    { id: 'freeze-frame', note: 'Khung hình cuối The 400 Blows dừng trên gương mặt Antoine Doinel quay lại nhìn ống kính bên bờ biển, cái kết mở trở thành biểu tượng của phong trào.' },
+    { id: 'direct-address', note: 'Michel trong Breathless quay sang ống kính khi đang lái xe; Ferdinand trong Pierrot le Fou nói chuyện với khán giả trước sự ngạc nhiên của Marianne.' },
+    { id: 'long-take', note: 'Cléo from 5 to 7 bám theo nhân vật qua phố Paris gần như theo thời gian thực, còn Godard có những cú máy rất dài như cảnh tắc đường trong Week End (1967).' },
+    { id: 'elliptical-editing', note: 'Các phim của nhóm cắt bỏ đoạn chuyển tiếp, nhảy cóc thời gian ngay trong một cảnh, tin khán giả tự nối mạch thay vì giải thích từng bước.' },
+    { id: 'voice-over', note: 'Jules and Jim dùng một giọng kể ngoài hình nói nhanh như đọc tiểu thuyết, cho phép phim lướt qua nhiều năm chỉ trong vài phút.' },
+  ],
+  keyFilms: [
+    {
+      film: 'La Pointe Courte',
+      year: 1955,
+      director: 'Agnès Varda',
+      note: 'Thường được xem là tiền thân của phong trào: một cặp vợ chồng trẻ ở làng chài gần Sète, quay ngoại cảnh với dân địa phương, kinh phí tự lo; Alain Resnais dựng phim.',
+    },
+    {
+      film: 'Le Beau Serge',
+      year: 1958,
+      director: 'Claude Chabrol',
+      note: 'Phim dài đầu tay của Chabrol, quay tại làng Sardent nơi ông sống thời chiến, tài trợ chủ yếu bằng khoản thừa kế của người vợ đầu Agnès Goute; quay phim Henri Decaë. Thường được tính là phim đầu tiên của Làn sóng mới.',
+    },
+    {
+      film: 'The 400 Blows',
+      year: 1959,
+      director: 'François Truffaut',
+      note: 'Tuổi thơ bị bỏ rơi của Antoine Doinel (Jean-Pierre Léaud), dựa nhiều vào chính tuổi thơ Truffaut, đề tặng André Bazin. Giải Đạo diễn ở Cannes 1959 đưa cả thế hệ ra ánh sáng; cú máy chạy dài ra biển và khung hình dừng kết phim là hình ảnh biểu tượng.',
+    },
+    {
+      film: 'Hiroshima mon amour',
+      year: 1959,
+      director: 'Alain Resnais',
+      note: 'Kịch bản của Marguerite Duras về một nữ diễn viên Pháp và một kiến trúc sư Nhật ở Hiroshima. Những cú cắt chớp nhoáng về quá khứ ở Nevers phá vỡ thời gian tuyến tính, mở đường cho lối dựng ký ức hiện đại.',
+    },
+    {
+      film: 'Breathless',
+      year: 1960,
+      director: 'Jean-Luc Godard',
+      note: 'Cốt truyện từ ý tưởng của Truffaut, Chabrol làm cố vấn kỹ thuật, quay phim Raoul Coutard. Jean-Paul Belmondo và Jean Seberg, máy cầm tay, ánh sáng có sẵn, cắt nhảy: tuyên ngôn hình ảnh của cả phong trào.',
+    },
+    {
+      film: 'Cléo from 5 to 7',
+      year: 1962,
+      director: 'Agnès Varda',
+      note: 'Một nữ ca sĩ lang thang qua Paris chờ kết quả xét nghiệm; phim chia thành các chương ghi giờ và diễn ra gần như theo thời gian thực.',
+    },
+    {
+      film: 'Jules and Jim',
+      year: 1962,
+      director: 'François Truffaut',
+      note: 'Mối tình tay ba kéo dài khoảng hai mươi năm quanh Thế chiến thứ nhất, Jeanne Moreau trong vai Catherine. Coutard quay với chuyển động máy tự do; dừng hình, tư liệu thời sự và giọng kể ngoài hình đan xen.',
+    },
+    {
+      film: 'Pierrot le Fou',
+      year: 1965,
+      director: 'Jean-Luc Godard',
+      note: 'Belmondo và Anna Karina trên đường chạy trốn xuống miền Nam nước Pháp. Màu cơ bản đỏ, lam, trắng, nhân vật nói thẳng với khán giả, câu chuyện tan ra thành thơ và châm biếm chính trị.',
+    },
+  ],
+  people: ['jean-luc-godard', 'raoul-coutard', 'nestor-almendros'],
+  otherFigures: [
+    'François Truffaut — đạo diễn The 400 Blows, Jules and Jim; tác giả Hitchcock/Truffaut',
+    'Claude Chabrol — đạo diễn Le Beau Serge, Les Cousins',
+    'Éric Rohmer — đạo diễn loạt Six Moral Tales, tổng biên tập Cahiers du cinéma',
+    'Jacques Rivette — đạo diễn Paris Belongs to Us',
+    'Alain Resnais — đạo diễn Hiroshima mon amour, Last Year at Marienbad',
+    'Agnès Varda — đạo diễn La Pointe Courte, Cléo from 5 to 7',
+    'Chris Marker — đạo diễn La Jetée',
+    'Jacques Demy — đạo diễn Lola, The Umbrellas of Cherbourg',
+    'André Bazin — nhà phê bình, đồng sáng lập Cahiers du cinéma',
+    'Henri Langlois — người sáng lập Cinémathèque française',
+    'Henri Decaë — quay phim Le Beau Serge, The 400 Blows',
+    'Jean-Pierre Léaud — diễn viên, vai Antoine Doinel',
+    'Anna Karina — diễn viên trong nhiều phim của Godard',
+  ],
+  legacy:
+    'Làn sóng mới chứng minh rằng một bộ phim có thể làm với ít tiền, ê-kíp nhỏ và một cái nhìn cá nhân mạnh, và bài học ấy lan khắp thế giới thập niên 1960: Làn sóng mới Tiệp Khắc, Cinema Novo của Brazil, Làn sóng mới Nhật Bản (nūberu bāgu) mượn luôn cái tên. Ở Mỹ, kịch bản Bonnie and Clyde (1967) từng được gửi cho Truffaut rồi Godard trước khi về tay Arthur Penn, và thế hệ [[new-hollywood|Hollywood mới]] như [[martin-scorsese|Martin Scorsese]] học từ cắt nhảy, máy cầm tay và nhân vật lang bạt của phim Pháp.\n\nVề sau, [[quentin-tarantino|Quentin Tarantino]] đặt tên công ty sản xuất của mình là A Band Apart theo phim Bande à part của Godard, còn [[wong-kar-wai|Vương Gia Vệ]] thừa hưởng tinh thần máy cầm tay, dựng tự do và lời dẫn nội tâm. [[nestor-almendros|Néstor Almendros]], quay phim cho Rohmer và Truffaut, mang lối chiếu sáng tự nhiên ấy sang Hollywood với Days of Heaven (1978). Cái nhìn tự ý thức, coi lịch sử điện ảnh là chất liệu, nay đã thành một phần của ngôn ngữ phim đương đại.',
+  references: [
+    { title: 'A History of the French New Wave Cinema', author: 'Richard Neupert', year: 2002, kind: 'book' },
+    { title: 'The French New Wave: An Artistic School', author: 'Michel Marie', year: 2003, kind: 'book' },
+    { title: 'Two in the Wave', author: 'Emmanuel Laurent', year: 2010, kind: 'film', note: 'Phim tư liệu về tình bạn và đổ vỡ giữa Truffaut và Godard.' },
+    { title: 'French New Wave', kind: 'wiki', url: 'https://en.wikipedia.org/wiki/French_New_Wave' },
+  ],
+} satisfies School;

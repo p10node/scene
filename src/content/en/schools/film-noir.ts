@@ -1,0 +1,118 @@
+import type { School } from '../../types';
+
+export default {
+  id: 'film-noir',
+  name: 'Film Noir',
+  nameVi: 'Phim noir (phim đen)',
+  period: '1941–1958',
+  region: 'United States',
+  tagline: 'Venetian blind shadows on the wall, rain-slick streets at night and the voice of a man who has already lost: American crime film seen through a cynical lens.',
+  summary:
+    'Film noir, French for “black film”, is the name French critics coined in 1946 for the dark American crime films they saw in a sudden flood after the war. Hollywood at the time did not know it was making “noir”; the studios called these films psychological dramas or crime pictures, and many were low-budget B movies. Scholars still debate whether noir is a genre, a style or a mood, but the classic period is usually dated from The Maltese Falcon (1941) to Touch of Evil (1958).\n\nThe world of noir is the city at night: the weary private eye, the insurance man gone bad, the drifting veteran, and the dangerous woman (femme fatale) who drags them into crime. The story is often told through [[voice-over|voice-over]] and flashback, from the point of view of someone who already knows he has lost. Morality is murky, good and bad are hard to tell apart, and the ending is rarely happy.\n\nVisually, noir is a direct heir of [[german-expressionism|German Expressionism]]: [[low-key-lighting|low-key lighting]], hard cast shadows, the horizontal stripes of venetian blinds across faces, tilted or low camera angles, wide-angle lenses that distort space. Tight budgets turned into style: darkness hid threadbare sets, and a single overhead bulb was enough to build the atmosphere of a whole scene.',
+  context:
+    "Noir's literary source was the “hard-boiled” detective fiction of Dashiell Hammett, Raymond Chandler and James M. Cain, written in a cold, terse voice full of cynicism about the American city during Prohibition and the Depression. In the early 1940s Hollywood adapted them in bulk: The Maltese Falcon from Hammett, Double Indemnity from Cain with a screenplay by Chandler himself and Billy Wilder. Meanwhile, German and Austrian filmmakers had come to America, many of them fleeing the Nazis, among them Fritz Lang, Billy Wilder, Robert Siodmak, Otto Preminger and Edgar G. Ulmer, bringing the visual sensibility of Weimar cinema to Hollywood.\n\nThe Second World War and its aftermath supplied the psychological ground. Veterans returned to a changed society, women entered the workforce, and anxiety over the atomic bomb and the Cold War spread. The Production Code required crime to be punished, so the characters' fates were always grim. Technically, faster negative stocks, smaller lights and more compact cameras made it possible to shoot at night on real streets, opening up the semi-documentary branch of noir such as The Naked City (1948). By the late 1950s, color, widescreen and television had brought the noir cycle to a close.",
+  traits: [
+    'Low-key lighting with harsh contrast: a single hard source, little fill, faces half lit and half in shadow, most of the frame sunk in black.',
+    'Shadows as pattern: the shadows of venetian blinds, bars and stair railings striping walls and faces like prison bars.',
+    'The city at night, streets wetted down to gleam under the lights, neon signs flashing through the windows of cheap rented rooms.',
+    'Unsettling angles: tilted framing, low angles that reveal ceilings, high angles looking down on cornered characters, wide-angle lenses distorting faces at close range.',
+    'Storytelling through voice-over and flashback, often from the point of view of someone who already knows the outcome, even a narrator who is already dead as in Sunset Boulevard (1950).',
+    'Stock characters: the cynical private eye, the ordinary man ruined by money and desire, the dangerous woman who manipulates everyone.',
+    'Space as a trap: cramped rooms, spiral staircases, dark corridors, halls of mirrors, places where the characters have no way out.',
+  ],
+  techniques: [
+    {
+      id: 'low-key-lighting',
+      note: 'The number one signature: a high lighting ratio with very weak fill; John Alton and Nicholas Musuraca were famous for daring to leave most of the frame pitch black.',
+    },
+    { id: 'chiaroscuro', note: 'A sharp line between light and dark splits faces and rooms in two, turning moral conflict into a conflict of light.' },
+    { id: 'silhouette', note: 'Characters appear as black shapes in fog or doorways, as in the ending of The Big Combo, with figures in the mist against searchlights.' },
+    { id: 'motivated-lighting', note: 'Light imitating streetlamps, neon signs and sun through blinds, justifying the harsh darkness with real sources in the scene.' },
+    { id: 'dutch-angle', note: 'Pervasive in The Third Man, where Carol Reed and cinematographer Robert Krasker tilted the camera in a great many shots to express a warped postwar Vienna.' },
+    { id: 'low-angle', note: 'A low camera makes characters look heavy and threatening; ceilings visible in the frame create a stifling feeling, a practice that became common after Citizen Kane.' },
+    { id: 'wide-angle-lens', note: 'A wide-angle lens at close range distorts faces, deepens corridors and exaggerates distances, most clearly in Touch of Evil.' },
+    { id: 'deep-focus', note: 'Learning from Citizen Kane, many noirs hold focus in both foreground and background to place characters in a space full of menace.' },
+    { id: 'voice-over', note: "Walter Neff's confession spoken into a dictaphone in Double Indemnity became the template for noir's cynical narrating voice." },
+    { id: 'mirror-shot', note: 'The shootout in the hall of mirrors in The Lady from Shanghai shatters the characters into dozens of reflections, a visual image of deceit.' },
+  ],
+  keyFilms: [
+    {
+      film: 'The Maltese Falcon',
+      year: 1941,
+      director: 'John Huston',
+      note: "Huston's debut, with Humphrey Bogart as detective Sam Spade and cinematography by Arthur Edeson. Often considered the film that opened the classic noir cycle, with a deceitful heroine and a world in which everyone is hiding something.",
+    },
+    {
+      film: 'Double Indemnity',
+      year: 1944,
+      director: 'Billy Wilder',
+      note: 'An insurance salesman and a wife who wants her husband dead. Cinematographer John F. Seitz filled a Los Angeles house with venetian blind shadows and dust-hazed light; Barbara Stanwyck created the classic femme fatale.',
+    },
+    {
+      film: 'Out of the Past',
+      year: 1947,
+      director: 'Jacques Tourneur',
+      note: "Robert Mitchum plays a man whose past catches up with him, told through a long flashback. RKO's Nicholas Musuraca lit so sparingly that many scenes are reduced to a single streak of light against black.",
+    },
+    {
+      film: 'The Lady from Shanghai',
+      year: 1947,
+      director: 'Orson Welles',
+      note: 'Welles and Rita Hayworth in a love affair that leads to murder; the final shootout in the funhouse hall of mirrors is one of the most famous images in noir.',
+    },
+    {
+      film: 'The Third Man',
+      year: 1949,
+      director: 'Carol Reed',
+      note: 'A British noir shot in divided postwar Vienna. Robert Krasker won the Oscar for black-and-white cinematography with tilted angles, wet streets and the chase through the sewers; zither score by Anton Karas.',
+    },
+    {
+      film: 'The Big Combo',
+      year: 1955,
+      director: 'Joseph H. Lewis',
+      note: 'Low budget but a peak for John Alton: faces emerging from black, and a backlit finale in the fog at an airport.',
+    },
+    {
+      film: 'Kiss Me Deadly',
+      year: 1955,
+      director: 'Robert Aldrich',
+      note: 'Detective Mike Hammer hunts for a glowing box containing a destructive energy; a noir carrying the nuclear fear of the Cold War, with opening credits that roll backward from top to bottom.',
+    },
+    {
+      film: 'Touch of Evil',
+      year: 1958,
+      director: 'Orson Welles',
+      note: "Often considered the film that closed the classic cycle. The crane shot of more than three minutes that opens the film follows a time bomb through a border town; cinematographer Russell Metty used wide-angle lenses to turn Welles's police captain into a massive, rotting bulk.",
+    },
+  ],
+  people: ['orson-welles', 'stanley-kubrick'],
+  otherFigures: [
+    'Billy Wilder — director of Double Indemnity, Sunset Boulevard',
+    'Fritz Lang — director of Scarlet Street, The Big Heat',
+    'Robert Siodmak — director of Phantom Lady, The Killers',
+    'Jacques Tourneur — director of Out of the Past',
+    'John Huston — director of The Maltese Falcon',
+    'Otto Preminger — director of Laura',
+    'John Alton — cinematographer on T-Men, Raw Deal, The Big Combo; author of Painting with Light',
+    'Nicholas Musuraca — cinematographer on Stranger on the Third Floor, Out of the Past',
+    'John F. Seitz — cinematographer on Double Indemnity, Sunset Boulevard',
+    'Raymond Chandler — novelist, co-writer of Double Indemnity',
+    'Dashiell Hammett — novelist, author of The Maltese Falcon',
+    'Nino Frank — French critic, one of the first to use the term film noir',
+  ],
+  legacy:
+    "Even before the classic cycle had ended, noir had spread beyond America. In Japan, [[akira-kurosawa|Akira Kurosawa]] made Stray Dog (1949) in the spirit of the urban police story. In France, Jean-Pierre Melville built an entire career on taciturn gangsters such as Le Samouraï (1967), while [[jean-luc-godard|Jean-Luc Godard]] dedicated Breathless (1960) to Monogram Pictures, the American B-movie studio. [[stanley-kubrick|Stanley Kubrick]] began his career with Killer's Kiss (1955) and The Killing (1956), two low-budget noirs.\n\nFrom the 1970s on, “neo-noir” carried the style into color: Chinatown (1974), [[martin-scorsese|Martin Scorsese]]'s Taxi Driver (1976), Blade Runner (1982) fusing noir with science fiction, then [[david-fincher|David Fincher]]'s Se7en (1995) and [[christopher-nolan|Christopher Nolan]]'s Memento (2000). Whenever directors want to speak about the rot of the city and a character hemmed in by fate, they return to noir's venetian blinds and streetlights.",
+  references: [
+    { title: 'Panorama du film noir américain (1941–1953)', author: 'Raymond Borde & Étienne Chaumeton', year: 1955, kind: 'book' },
+    {
+      title: 'Notes on Film Noir',
+      author: 'Paul Schrader',
+      year: 1972,
+      kind: 'article',
+      note: 'Published in Film Comment, it divides noir into phases and argues that noir is a style rather than a genre.',
+    },
+    { title: 'Painting with Light', author: 'John Alton', year: 1949, kind: 'book' },
+    { title: 'Film Noir: An Encyclopedic Reference to the American Style', author: 'Alain Silver & Elizabeth Ward', year: 1979, kind: 'book' },
+    { title: 'Film noir', kind: 'wiki', url: 'https://en.wikipedia.org/wiki/Film_noir' },
+  ],
+} satisfies School;

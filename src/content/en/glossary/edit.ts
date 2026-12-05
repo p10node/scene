@@ -1,0 +1,143 @@
+import type { GlossaryTerm } from '../../types';
+
+export default [
+  {
+    term: 'Assembly cut',
+    vi: 'Bản ráp',
+    def: 'The first cut: the editor lays out the shot scenes in script order, usually working alongside the shoot. It is always long and rough; the point is to see whether the film has enough material and whether the story runs.',
+    group: 'edit',
+  },
+  {
+    term: 'Rough cut',
+    vi: 'Bản dựng thô',
+    def: "The cut after the assembly, when the director and editor start choosing takes, trimming, reordering scenes and shaping the film's structure. Sound, music and effects are still temp; a film usually goes through several rough cuts.",
+    group: 'edit',
+  },
+  {
+    term: 'Fine cut',
+    vi: 'Bản dựng tinh',
+    def: 'The stage of refining every cut point down to the frame once the structure is settled: adding or dropping a few frames, adjusting dialogue rhythm, smoothing transitions. Once approved, the fine cut becomes picture lock.',
+    group: 'edit',
+  },
+  {
+    term: 'Picture lock',
+    vi: 'Khoá hình',
+    def: 'The point at which the picture edit is finalized, with no further changes to length or cut points. Only then do sound, music, VFX and color do their final passes, because a shift of even a single frame forces everything to be resynced.',
+    group: 'edit',
+  },
+  {
+    term: 'Dailies (rushes)',
+    def: 'All the footage shot in a day, processed quickly so the director, cinematographer and editor can see it the next day. In the film era the lab rushed development and printing overnight, hence the British term rushes; today the DIT delivers files with a LUT applied and sound already synced.',
+    group: 'edit',
+  },
+  {
+    term: 'NLE',
+    vi: 'Dựng phi tuyến',
+    def: 'Non-linear editing: editing on a computer, where every clip lives on disk and can be inserted, deleted or rearranged anywhere on the timeline without rebuilding from the start as in tape editing. Avid Media Composer, Adobe Premiere Pro, DaVinci Resolve and Final Cut Pro are popular NLEs.',
+    group: 'edit',
+  },
+  {
+    term: 'Handles',
+    def: 'The extra footage before the in point and after the out point of each clip in the cut. Handles let later stages extend a cut, add a dissolve or work on effects; when turning shots over to VFX or color, people usually ask for about 8 to 24 frames at each end.',
+    group: 'edit',
+    see: ['dissolve'],
+  },
+  {
+    term: 'B-roll',
+    def: 'Supporting footage cut over interviews or main action (A-roll): locations, details, illustrative action. B-roll hides cuts, sets rhythm and adds information; the name dates from cutting film with two rolls, A and B.',
+    group: 'edit',
+    see: ['cutaway', 'insert-shot', 'establishing-shot'],
+  },
+  {
+    term: 'ASL (average shot length)',
+    vi: 'Độ dài cảnh quay trung bình',
+    def: "Running time divided by the number of shots, a measure of a film's cutting pace; the researcher Barry Salt popularized it in style analysis. According to David Bordwell's figures, Hollywood films from 1930 to 1960 had an ASL of about 8 to 11 seconds, while many action films after 2000 are down to 2 or 3 seconds.",
+    group: 'edit',
+    see: ['long-take', 'continuity-editing', 'slow-cinema'],
+  },
+  {
+    term: 'Pacing / rhythm',
+    vi: 'Tiết tấu, nhịp dựng',
+    def: 'Pacing is how fast the audience feels the story moving, shaped by scene length, density of information and level of tension. Rhythm is the pattern of long and short cuts in succession, like the beat in music. A film can cut fast and still drag if the story is treading water.',
+    group: 'edit',
+    see: ['montage', 'cross-cutting'],
+  },
+  {
+    term: 'Continuity error',
+    vi: 'Lỗi raccord',
+    def: 'A detail that does not match between two adjacent shots: a glass refills, a cigarette grows longer, hair switches sides, light changes direction. The script supervisor takes notes and photos to prevent it; Vietnamese filmmakers borrow the French term and call it a raccord error.',
+    group: 'edit',
+    see: ['continuity-editing', 'cutting-on-action'],
+  },
+  {
+    term: 'EDL',
+    def: 'Edit decision list: a text file listing every cut in an edit, with source clip name, in and out timecodes, timeline position and transition type. EDLs, along with newer formats such as XML and AAF, are used to move an edit into color or sound software, or for the conform.',
+    group: 'edit',
+  },
+  {
+    term: 'Conform',
+    def: 'Rebuilding the locked cut from the highest-quality original material (RAW, film scans) in place of the proxy files used for editing, based on an EDL or XML. The result is a timeline ready for color grading and mastering.',
+    group: 'edit',
+    see: ['color-grading'],
+  },
+  {
+    term: 'Proxy',
+    def: "A low-resolution, lightweight copy of the original footage, used to edit smoothly on an ordinary computer. A proxy keeps the original's file name and timecode, so once the edit is done it can be relinked to the original files for the conform.",
+    group: 'edit',
+  },
+  {
+    term: 'LUT',
+    vi: 'Bảng tra màu',
+    def: 'Look-up table: a table that maps each input color value to an output value. A technical LUT converts log footage to a display space such as Rec.709; a creative LUT (show LUT) applies a preset “look” so the whole crew can view it on monitors on set. 3D LUTs typically use a lattice of 17, 33 or 65 points per side.',
+    group: 'edit',
+    see: ['color-grading'],
+  },
+  {
+    term: 'DI (digital intermediate)',
+    def: 'The process of scanning film into digital files, grading and finishing everything on a computer, then outputting the release version. “O Brother, Where Art Thou?” (2000) is often cited as the first Hollywood feature to be digitally color graded in its entirety; today DI is nearly synonymous with the final color grading stage.',
+    group: 'edit',
+    see: ['color-grading', 'roger-deakins'],
+  },
+  {
+    term: 'VFX plate',
+    def: 'Live-action footage used as the base for visual effects: backgrounds, actors in front of a green screen. A clean plate is the same frame without actors or props, used to remove wires, people and equipment in post. When shooting plates, record the lens, camera height, tilt and lighting.',
+    group: 'edit',
+    see: ['motion-control'],
+  },
+  {
+    term: 'Rotoscoping',
+    def: 'Tracing an outline around an object frame by frame to separate it from the background when there is no green screen, for compositing or isolated color work. The name comes from the Rotoscope, a device built by Max Fleischer around 1915 to trace live-action movement into animation.',
+    group: 'edit',
+  },
+  {
+    term: 'Compositing',
+    vi: 'Ghép hình',
+    def: 'Combining layers of imagery from different sources (live action, CGI, matte paintings, separately shot smoke and fire) into one frame that is seamless in light, color, grain and sharpness. Nuke is the industry standard; After Effects is common on smaller projects.',
+    group: 'edit',
+    see: ['superimposition'],
+  },
+  {
+    term: 'Chroma key',
+    vi: 'Phông xanh',
+    def: 'Shooting a subject in front of a uniform single-color backdrop (green or blue), then using software to remove that color and composite a different background. Green is preferred with digital cameras because the green channel is the cleanest and the screen needs less light; blue is used when the subject contains green, and it spills less onto skin.',
+    group: 'edit',
+  },
+  {
+    term: 'Matte painting',
+    def: 'A painting of landscape or architecture used to extend a set without building it. Painters once worked on glass placed in front of the camera or combined it by optical printing; today the work is digital and built in 3D layers so the camera can move.',
+    group: 'edit',
+    see: ['establishing-shot', 'extreme-wide-shot'],
+  },
+  {
+    term: 'Intertitle',
+    vi: 'Bảng chữ',
+    def: 'A card of text inserted between shots to convey dialogue or narration, the main storytelling device of silent film. Sound films still use title cards for similar purposes: to give location, time or chapter titles.',
+    group: 'edit',
+  },
+  {
+    term: 'Lower third',
+    def: "A graphic text band placed in the lower third of the frame, giving the name and title of the speaker or the location. Familiar in documentaries, news and interview videos; it should sit within the frame's safe area so it is not cut off on different screens.",
+    group: 'edit',
+    see: ['rule-of-thirds'],
+  },
+] satisfies GlossaryTerm[];

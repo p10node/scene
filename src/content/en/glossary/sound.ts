@@ -1,0 +1,133 @@
+import type { GlossaryTerm } from '../../types';
+
+export default [
+  {
+    term: 'Boom',
+    vi: 'Cần boom',
+    def: "A long handheld pole with a directional (shotgun) microphone at its tip, held by the boom operator above or below the frame and aimed at the mouth of whoever is speaking. It is the most natural way to record dialogue on set; the hard part is staying on the lines without letting the mic or the pole's shadow into the frame.",
+    group: 'sound',
+  },
+  {
+    term: 'Lavalier',
+    vi: 'Micro cài áo',
+    def: "A small microphone hidden in an actor's clothing or hair, usually connected to a wireless transmitter, shortened to lav. Lavs hold dialogue in wide shots or noisy places where the boom cannot get close, at the cost of a less natural sound and a tendency to pick up clothing rustle.",
+    group: 'sound',
+  },
+  {
+    term: 'Room tone',
+    def: "A recording of roughly 30 seconds to a minute of a location's “silence,” with the whole crew standing still and equipment running as it was during the take. Every room has its own background sound; dialogue editors use room tone to fill gaps between cuts and as a bed for ADR lines.",
+    group: 'sound',
+    see: ['silence'],
+  },
+  {
+    term: 'Wild track',
+    vi: 'Tiếng thu rời',
+    def: "Sound recorded on location without the camera rolling: lines with bad audio that an actor repeats right after the scene, doors, cars, the location's atmosphere. Recording wild tracks on the spot usually matches the space better and costs less than redoing them in a studio.",
+    group: 'sound',
+  },
+  {
+    term: 'ADR',
+    vi: 'Lồng tiếng lại',
+    def: 'Automated dialogue replacement: actors go into a studio, watch their scenes and re-record their lines to match lip movement, replacing noisy production sound or changing wording or performance. The mixer then adds room tone and reverb so the ADR matches the space of the scene.',
+    group: 'sound',
+  },
+  {
+    term: 'Foley',
+    vi: 'Tiếng động',
+    def: 'Sound effects performed in a studio by foley artists in sync with the picture: footsteps, clothing movement, handling objects. The name comes from Jack Foley, who laid the groundwork for the craft at Universal starting in the late 1920s.',
+    group: 'sound',
+    see: ['foley'],
+  },
+  {
+    term: 'Ambience',
+    vi: 'Âm nền môi trường',
+    def: 'The continuous background sound of a space: wind, insects, distant traffic, air conditioning; also called atmos or backgrounds. Ambience tells the audience where and when a scene takes place and binds picture cuts into one continuous space.',
+    group: 'sound',
+    see: ['diegetic-sound', 'sound-bridge'],
+  },
+  {
+    term: 'Walla',
+    def: 'The unintelligible murmur of a crowd, used as a bed for restaurant, street and party scenes. It is usually recorded in post by a loop group of voice actors so the density, language and tone of the crowd can be controlled.',
+    group: 'sound',
+  },
+  {
+    term: 'Sound design',
+    vi: 'Thiết kế âm thanh',
+    def: "Creating and organizing a film's entire world of sound, from building sounds that have never existed to deciding what the audience hears and when. The title sound designer appeared in the late 1970s: Walter Murch was the first to receive it as a screen credit, on “Apocalypse Now” (1979). Ben Burtt, credited only for special dialogue and sound effects on “Star Wars” (1977), also helped define the craft.",
+    group: 'sound',
+    see: ['walter-murch'],
+  },
+  {
+    term: 'Score',
+    vi: 'Nhạc phim',
+    def: 'Music composed specifically for a film, which the audience hears but the characters do not. The composer writes to the locked cut so that each musical accent lands exactly on the action on screen.',
+    group: 'sound',
+    see: ['non-diegetic-sound', 'leitmotif'],
+  },
+  {
+    term: 'Source music',
+    vi: 'Nhạc trong cảnh',
+    def: "Music whose source exists within the world of the film: a radio, a bar band, a character singing; also called diegetic music. In the mix it is treated to sound like it comes from that source, for example by narrowing the frequency range like a small speaker or adding the room's reverb.",
+    group: 'sound',
+    see: ['diegetic-sound'],
+  },
+  {
+    term: 'Re-recording mix',
+    vi: 'Hoà âm',
+    def: 'The final stage of sound post-production, usually just called the mix: blending dialogue, effects and music into the finished soundtrack in a room sized and equipped with speakers like a cinema. The re-recording mixer balances the levels, spatial placement, EQ and reverb of hundreds of tracks so everything serves the story.',
+    group: 'sound',
+  },
+  {
+    term: 'Stem',
+    def: 'A submix of one group of sounds, most commonly three stems: dialogue, music and effects. Played together, the stems add up exactly to the full mix. Keeping the stems separate makes it easier to revise the mix, cut trailers and create foreign-language dubs.',
+    group: 'sound',
+  },
+  {
+    term: 'M&E',
+    def: 'Music and effects: a soundtrack with only music and effects and no dialogue, delivered to foreign distributors for dubbing into other languages. A proper M&E must be “filled”: every sound originally embedded in the production dialogue track, such as footsteps and clothing rustle, has to be recreated with foley.',
+    group: 'sound',
+    see: ['foley'],
+  },
+  {
+    term: 'Sync sound',
+    vi: 'Thu tiếng đồng bộ',
+    def: 'Recording dialogue and sound on location at the same time as the picture, rather than dubbing everything in post. Sound is usually recorded on a separate recorder (double-system) and then synced to picture using the slate or timecode.',
+    group: 'sound',
+    see: ['cinema-verite', 'diegetic-sound'],
+  },
+  {
+    term: 'Timecode',
+    def: 'A time address assigned to each frame in hours:minutes:seconds:frames, to the SMPTE standard. When camera and sound recorder run on the same timecode (jam sync), editing software matches picture and sound automatically; timecode is also the shared coordinate system for EDLs, VFX and the mix stage.',
+    group: 'sound',
+  },
+  {
+    term: 'Dolby Atmos',
+    def: "A surround sound format launched in 2012 with Pixar's “Brave,” adding overhead speakers and the concept of objects: each sound is an object with coordinates in three-dimensional space, which the theater's processor renders to the appropriate speakers. The cinema system supports up to 128 tracks and 64 independent speaker feeds.",
+    group: 'sound',
+  },
+  {
+    term: 'LFE',
+    def: 'Low-frequency effects: the “.1” channel in 5.1 and 7.1 formats, carrying only bass below about 120 Hz and played through the subwoofer. Used for explosions, earthquakes and engines, sounds the audience feels in the body more than hears with the ears.',
+    group: 'sound',
+  },
+  {
+    term: 'Dynamic range (audio)',
+    vi: 'Dải động âm thanh',
+    def: 'The difference between the quietest and loudest sounds in a mix. A theatrical mix has wide dynamic range, with whispers and explosions far apart; a mix for TV or phones has to compress the range so dialogue does not get lost when watching at home.',
+    group: 'sound',
+    see: ['silence'],
+  },
+  {
+    term: 'Sound perspective',
+    vi: 'Phối cảnh âm thanh',
+    def: "The sense of a sound source's distance and position, created by level, the ratio of direct to reverberant sound, and frequency range. Close shots usually pair with close, dry voices; wide shots with distant, more reverberant ones. Breaking this convention, for example a very wide shot with a voice whispering right at the ear, is a stylistic choice.",
+    group: 'sound',
+    see: ['offscreen-sound', 'diegetic-sound'],
+  },
+  {
+    term: 'Worldizing',
+    def: "Playing back cleanly recorded sound (music, dialogue) through a speaker in a real space and re-recording it, so it takes on that space's reverb and distortion. Walter Murch named and developed the technique, most famously for the radio music in “American Graffiti” (1973).",
+    group: 'sound',
+    see: ['walter-murch', 'diegetic-sound'],
+  },
+] satisfies GlossaryTerm[];

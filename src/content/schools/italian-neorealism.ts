@@ -1,0 +1,106 @@
+import type { School } from '../types';
+
+export default {
+  id: 'italian-neorealism',
+  name: 'Italian Neorealism',
+  nameVi: 'Chủ nghĩa Hiện thực mới Ý',
+  period: '1943–1952',
+  region: 'Italia',
+  tagline: 'Máy quay rời trường quay ra phố đổ nát, người thật đóng vai chính mình: điện ảnh Ý hậu chiến nhìn thẳng vào nghèo đói.',
+  summary:
+    'Chủ nghĩa Hiện thực mới Ý (Neorealismo) là phong trào điện ảnh nở rộ ở Ý trong những năm cuối Thế chiến thứ hai và ngay sau đó, mở màn rõ rệt nhất với Rome, Open City (1945) của Roberto Rossellini. Các nhà làm phim đưa máy quay ra đường phố, vào khu nhà nghèo, làng chài, đồng lúa, kể chuyện về thất nghiệp, đói nghèo, kháng chiến và những đứa trẻ lớn lên giữa đổ nát. Nhân vật là người bình thường; nhiều vai do người không chuyên đóng, đứng cạnh vài diễn viên chuyên nghiệp.\n\nCốt lõi thẩm mỹ là sự khiêm nhường của hình ảnh trước hiện thực. Biên kịch Cesare Zavattini, cộng sự lâu năm của Vittorio De Sica, chủ trương bám theo nhân vật trong những khoảnh khắc nhỏ nhặt của đời thường thay vì dựng cốt truyện kịch tính. Máy đặt [[eye-level|ngang tầm mắt]], ánh sáng [[natural-light|tự nhiên]] hoặc giả lập đơn giản, cảnh quay dài để hành động diễn ra trọn vẹn, kết thúc thường để ngỏ.\n\nNhà phê bình André Bazin coi phong trào là minh chứng cho một "thẩm mỹ của hiện thực": điện ảnh mạnh nhất khi tôn trọng sự liên tục và tính mơ hồ của thế giới, thay vì cắt nhỏ nó theo ý đồ người dựng. Trên thực tế, các phim neorealist vẫn có kịch bản chặt, nhạc nền giàu cảm xúc và lồng tiếng toàn bộ trong phòng thu; cái "thật" của chúng là một lựa chọn phong cách có chủ đích.',
+  context:
+    'Dưới chế độ phát xít, điện ảnh Ý được nhà nước đầu tư mạnh: trường Centro Sperimentale di Cinematografia mở năm 1935, trường quay Cinecittà khánh thành năm 1937. Phim chính thống thời đó là phim lịch sử hoành tráng và hài lãng mạn sang trọng, bị gọi là phim "điện thoại trắng" vì những phòng khách giàu có. Nhưng ngay trong lòng hệ thống, nhóm phê bình quanh tạp chí Cinema, trong đó có Giuseppe De Santis, kêu gọi một điện ảnh gần với đời sống. Ossessione (1943) của Luchino Visconti, chuyển thể không xin phép tiểu thuyết The Postman Always Rings Twice của James M. Cain, đưa câu chuyện về vùng đồng bằng sông Po nghèo khó và bị kiểm duyệt phát xít gây khó dễ.\n\nKhi chế độ Mussolini sụp đổ năm 1943 và chiến tranh tàn phá bán đảo, công nghiệp điện ảnh gần như tê liệt. Cinecittà bị hư hại và dùng làm trại tị nạn, thiết bị và phim nhựa khan hiếm. Thiếu trường quay hoá thành lợi thế: quay ngoài phố vừa rẻ vừa ghi lại một đất nước tan hoang mà khán giả chưa từng thấy trên màn ảnh. Tinh thần kháng chiến và hy vọng xây dựng lại xã hội cho các phim sức nặng đạo đức. Đầu thập niên 1950, kinh tế phục hồi, khán giả trong nước chuộng phim giải trí, và chính phủ Dân chủ Thiên chúa giáo, qua thứ trưởng phụ trách điện ảnh Giulio Andreotti, gây sức ép lên những bộ phim phơi bày nghèo đói, khiến phong trào thoái trào.',
+  traits: [
+    'Quay ngoại cảnh thật: phố Rome, Naples, Berlin đổ nát, làng chài Sicily, đồng lúa vùng Po, với cư dân thật đi lại trong khung hình.',
+    'Diễn viên không chuyên được chọn vì gương mặt và đời sống của họ, như người công nhân Lamberto Maggiorani trong Bicycle Thieves, thường đóng cạnh vài diễn viên chuyên nghiệp.',
+    'Câu chuyện về người nghèo và những vấn đề sát sườn: mất việc, mất nhà, chiếc xe đạp kiếm sống, chiến tranh, chợ đen, trẻ em lang thang.',
+    'Máy quay khiêm nhường: ngang tầm mắt, ít góc lạ, ít chuyển động phô diễn, bám theo nhân vật đi bộ qua thành phố.',
+    'Thời gian chết của đời thường được giữ lại: Umberto D. dành nhiều phút cho cô hầu gái trẻ thức dậy, đuổi kiến, xay cà phê trong bếp.',
+    'Kết thúc để ngỏ hoặc không giải quyết: người cha và đứa con lẫn vào đám đông, vấn đề xã hội vẫn còn nguyên khi phim hết.',
+    'Âm thanh lồng sau toàn bộ, kể cả thoại, theo thói quen của điện ảnh Ý, nên máy quay có thể quay câm, gọn nhẹ giữa đám đông thật.',
+    'Cấu trúc nhiều chương hoặc phân mảnh, như sáu câu chuyện rời theo bước tiến của quân Đồng minh từ Sicily lên phía bắc trong Paisan.',
+  ],
+  techniques: [
+    { id: 'natural-light', note: 'Ánh sáng ban ngày ngoài phố và trong những căn phòng nghèo được giữ gần với thực tế, thay cho ánh sáng ngôi sao chau chuốt của trường quay.' },
+    { id: 'eye-level', note: 'Máy đứng ngang hàng với nhân vật, tránh tôn vinh hay hạ thấp, đặt khán giả vào vị trí người quan sát đứng cạnh họ.' },
+    { id: 'follow-shot', note: 'Máy bám theo Antonio và cậu con trai Bruno đi khắp Rome tìm chiếc xe đạp, để thành phố hiện ra qua hành trình của họ.' },
+    { id: 'long-take', note: 'Cảnh dài giữ trọn hành động và thời gian chết, điều Bazin ca ngợi như sự tôn trọng tính liên tục của hiện thực.' },
+    { id: 'depth-staging', note: 'La Terra Trema dàn ngư dân trên nhiều lớp sâu trong khung, để cộng đồng và cá nhân cùng hiện diện trong một cú máy.' },
+    { id: 'wide-shot', note: 'Cảnh rộng đặt con người nhỏ bé giữa đổ nát, như cậu bé Edmund đi giữa Berlin hoang tàn trong Germany Year Zero.' },
+    { id: 'foley', note: 'Vì quay câm rồi lồng tiếng, tiếng động phố phường, bước chân, máy móc đều được dựng lại sau, cho phép làm chủ không khí âm thanh dù hình ảnh có vẻ thô ráp.' },
+  ],
+  keyFilms: [
+    {
+      film: 'Ossessione',
+      year: 1943,
+      director: 'Luchino Visconti',
+      note: 'Chuyển thể không xin phép The Postman Always Rings Twice, đặt câu chuyện tình và tội ác vào vùng đồng bằng sông Po. Thường được xem là tiền thân trực tiếp của phong trào.',
+    },
+    {
+      film: 'Rome, Open City',
+      year: 1945,
+      director: 'Roberto Rossellini',
+      note: 'Quay chỉ vài tháng sau khi Rome được giải phóng, về những người kháng chiến và vị linh mục dưới thời Đức chiếm đóng. Cảnh Anna Magnani chạy theo xe tải chở người chồng sắp cưới rồi gục xuống giữa đường là khoảnh khắc biểu tượng; Federico Fellini đồng biên kịch.',
+    },
+    {
+      film: 'Paisan',
+      year: 1946,
+      director: 'Roberto Rossellini',
+      note: 'Sáu chương theo bước tiến của quân Đồng minh từ Sicily tới đồng bằng sông Po, trộn diễn viên không chuyên, lính Mỹ và dân địa phương, thoại bằng nhiều thứ tiếng.',
+    },
+    {
+      film: 'Shoeshine',
+      year: 1946,
+      director: 'Vittorio De Sica',
+      note: 'Hai cậu bé đánh giày ở Rome bị cuốn vào chợ đen và trại cải tạo. Phim được trao giải Oscar danh dự, tiền thân của giải dành cho phim nói tiếng nước ngoài.',
+    },
+    {
+      film: 'Bicycle Thieves',
+      year: 1948,
+      director: 'Vittorio De Sica',
+      note: 'Người cha thất nghiệp và con trai đi khắp Rome tìm chiếc xe đạp bị đánh cắp, thứ quyết định việc làm của cả nhà. Kịch bản Zavattini, vai chính do công nhân Lamberto Maggiorani đóng; đến nay vẫn là chuẩn mực của phim hiện thực.',
+    },
+    {
+      film: 'La Terra Trema',
+      year: 1948,
+      director: 'Luchino Visconti',
+      note: 'Ngư dân làng Aci Trezza ở Sicily tự đóng và nói phương ngữ của mình, phỏng theo tiểu thuyết của Giovanni Verga. Quay phim G. R. Aldo; Francesco Rosi và Franco Zeffirelli làm trợ lý đạo diễn.',
+    },
+    {
+      film: 'Germany Year Zero',
+      year: 1948,
+      director: 'Roberto Rossellini',
+      note: 'Cậu bé Edmund mưu sinh giữa Berlin đổ nát sau chiến tranh, câu chuyện khép lại bằng một bi kịch lạnh lùng; phần cuối trong bộ ba phim chiến tranh của Rossellini.',
+    },
+    {
+      film: 'Umberto D.',
+      year: 1952,
+      director: 'Vittorio De Sica',
+      note: 'Một công chức về hưu và chú chó Flike đối mặt với cảnh nghèo; thường được xem là phim neorealist thuần khiết cuối cùng, bị giới chức chỉ trích vì làm xấu hình ảnh nước Ý.',
+    },
+  ],
+  people: [],
+  otherFigures: [
+    'Roberto Rossellini — đạo diễn Rome, Open City, Paisan, Germany Year Zero',
+    'Vittorio De Sica — đạo diễn Shoeshine, Bicycle Thieves, Umberto D.',
+    'Luchino Visconti — đạo diễn Ossessione, La Terra Trema',
+    'Cesare Zavattini — biên kịch, nhà lý luận của phong trào',
+    'Giuseppe De Santis — nhà phê bình, đạo diễn Bitter Rice',
+    'Federico Fellini — đồng biên kịch Rome, Open City và Paisan',
+    'Sergio Amidei — biên kịch Rome, Open City, Shoeshine',
+    'Anna Magnani — diễn viên Rome, Open City',
+    'Aldo Fabrizi — diễn viên Rome, Open City',
+    'Lamberto Maggiorani — công nhân, vai chính Bicycle Thieves',
+    'G. R. Aldo — quay phim La Terra Trema',
+    'Otello Martelli — quay phim Paisan',
+  ],
+  legacy:
+    'Ảnh hưởng của phong trào lan rộng hơn mọi trường phái châu Âu cùng thời. Satyajit Ray xem Bicycle Thieves ở London năm 1950 và quyết định làm Pather Panchali (1955) theo cách tương tự: ngoại cảnh, diễn viên không chuyên, kinh phí nhỏ. Cinema Novo của Brazil, điện ảnh Iran của Abbas Kiarostami, Ken Loach ở Anh, anh em Dardenne ở Bỉ thường được đặt vào dòng chảy ấy. Ở Mỹ, [[martin-scorsese|Martin Scorsese]] dành phim tư liệu My Voyage to Italy (1999) để kể về món nợ của ông với Rossellini và De Sica.\n\nNgay tại Ý, chính những người trong cuộc vượt qua phong trào: Fellini và Michelangelo Antonioni chuyển sang thế giới nội tâm trong thập niên 1950, Pier Paolo Pasolini đưa người vô sản ngoại ô vào Accattone (1961). [[french-new-wave|Làn sóng mới Pháp]] học lại bài học quay ngoài phố với ê-kíp nhỏ. Mỗi khi một nền điện ảnh trẻ muốn kể về người nghèo của chính nó với ít tiền và nhiều sự thật, nó lại quay về với neorealism.',
+  references: [
+    { title: 'What Is Cinema? Volume II', author: 'André Bazin', year: 1971, kind: 'book', note: 'Gồm các tiểu luận "An Aesthetic of Reality: Neorealism", "Bicycle Thief" và bài viết về Umberto D.' },
+    { title: 'Italian Cinema: From Neorealism to the Present', author: 'Peter Bondanella', year: 1983, kind: 'book' },
+    { title: 'My Voyage to Italy', author: 'Martin Scorsese', year: 1999, kind: 'film' },
+    { title: 'Italian neorealism', kind: 'wiki', url: 'https://en.wikipedia.org/wiki/Italian_neorealism' },
+  ],
+} satisfies School;

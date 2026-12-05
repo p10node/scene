@@ -1,0 +1,43 @@
+name: Correction
+description: A wrong year, a wrong credit, a film example that does not show the technique, a mistranslation.
+title: "Correction: "
+labels: [content]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the page on the site, or the name of the technique, movement or person.
+      placeholder: https://scene.p10node.org/techniques/dolly-zoom
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      description: Which version is wrong? The English text is a translation of the Vietnamese one.
+      options:
+        - Both
+        - Vietnamese
+        - English
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What it should say
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: A book, an interview, a credit list or a page that supports the correction. A correction without a source may take longer.
+    validations:
+      required: true

@@ -1,0 +1,115 @@
+import type { School } from '../../types';
+
+export default {
+  id: 'italian-neorealism',
+  name: 'Italian Neorealism',
+  nameVi: 'Chủ nghĩa Hiện thực mới Ý',
+  period: '1943–1952',
+  region: 'Italy',
+  tagline: 'The camera left the studio for streets in ruins, and real people played themselves: postwar Italian cinema looked poverty in the eye.',
+  summary:
+    "Italian Neorealism (Neorealismo) was a film movement that flourished in Italy in the final years of the Second World War and immediately afterward, opening most clearly with Roberto Rossellini's Rome, Open City (1945). Filmmakers took the camera into the streets, into poor neighborhoods, fishing villages and rice fields, telling stories of unemployment, poverty, the Resistance and children growing up among the rubble. The characters are ordinary people; many roles were played by non-professionals, alongside a few professional actors.\n\nThe aesthetic core is the image's humility before reality. Screenwriter Cesare Zavattini, Vittorio De Sica's longtime collaborator, argued for following characters through the small moments of everyday life rather than building a dramatic plot. The camera sits at [[eye-level|eye level]], the light is [[natural-light|natural]] or simply simulated, takes run long so the action plays out in full, and endings are often left open.\n\nThe critic André Bazin saw the movement as proof of an “aesthetic of reality”: cinema is at its strongest when it respects the continuity and ambiguity of the world instead of chopping it up to suit the editor's design. In practice, neorealist films still had tight scripts, emotional scores and fully studio-dubbed sound; their “truth” was a deliberate stylistic choice.",
+  context:
+    "Under Fascism, Italian cinema received heavy state investment: the Centro Sperimentale di Cinematografia opened in 1935 and the Cinecittà studios were inaugurated in 1937. The official cinema of the period consisted of grand historical epics and glossy romantic comedies, dubbed “white telephone” films for their wealthy drawing rooms. Yet within the system itself, the circle of critics around the magazine Cinema, including Giuseppe De Santis, called for a cinema closer to life. Luchino Visconti's Ossessione (1943), an unauthorized adaptation of James M. Cain's novel The Postman Always Rings Twice, moved the story to the impoverished Po Valley and ran into trouble with the Fascist censors.\n\nWhen the Mussolini regime collapsed in 1943 and the war ravaged the peninsula, the film industry was nearly paralyzed. Cinecittà was damaged and used as a refugee camp, and equipment and film stock were scarce. The lack of studios turned into an advantage: shooting in the streets was cheap and captured a devastated country that audiences had never seen on screen. The spirit of the Resistance and the hope of rebuilding society gave the films their moral weight. In the early 1950s, the economy recovered, domestic audiences preferred entertainment, and the Christian Democrat government, through undersecretary for cinema Giulio Andreotti, put pressure on films that exposed poverty, and the movement went into decline.",
+  traits: [
+    'Shooting on real locations: the streets of Rome and Naples, ruined Berlin, Sicilian fishing villages, the rice fields of the Po, with real residents moving through the frame.',
+    'Non-professional actors chosen for their faces and their lives, such as the factory worker Lamberto Maggiorani in Bicycle Thieves, often playing alongside a few professionals.',
+    'Stories about the poor and their immediate problems: losing a job, losing a home, the bicycle that earns a living, war, the black market, street children.',
+    'A humble camera: eye level, few unusual angles, little showy movement, following characters as they walk through the city.',
+    'The dead time of everyday life is kept: Umberto D. spends several minutes on the young maid waking up, chasing ants and grinding coffee in the kitchen.',
+    'Open or unresolved endings: father and son disappear into the crowd, and the social problem remains intact when the film ends.',
+    'All sound, dialogue included, was post-synchronized in keeping with Italian practice, so the camera could shoot silent and stay light among real crowds.',
+    'Episodic or fragmented structure, such as the six separate stories that follow the Allied advance from Sicily northward in Paisan.',
+  ],
+  techniques: [
+    { id: 'natural-light', note: 'Daylight in the streets and inside poor rooms is kept close to reality, replacing the polished star lighting of the studio.' },
+    { id: 'eye-level', note: 'The camera stands level with the characters, neither glorifying nor diminishing them, placing the audience in the position of an observer standing beside them.' },
+    { id: 'follow-shot', note: 'The camera follows Antonio and his son Bruno all over Rome in search of the bicycle, letting the city reveal itself through their journey.' },
+    { id: 'long-take', note: 'Long takes preserve the whole action and its dead time, which Bazin praised as respect for the continuity of reality.' },
+    { id: 'depth-staging', note: 'La Terra Trema arranges the fishermen on several planes of depth within the frame, so that community and individual are present in a single shot.' },
+    { id: 'wide-shot', note: 'Wide shots set small human figures amid the ruins, like the boy Edmund walking through devastated Berlin in Germany Year Zero.' },
+    {
+      id: 'foley',
+      note: 'Because scenes were shot silent and dubbed, street sounds, footsteps and machinery were all rebuilt afterward, giving control over the sound atmosphere even when the images look raw.',
+    },
+  ],
+  keyFilms: [
+    {
+      film: 'Ossessione',
+      year: 1943,
+      director: 'Luchino Visconti',
+      note: "An unauthorized adaptation of The Postman Always Rings Twice that sets its story of love and crime in the Po Valley. Often regarded as the movement's direct precursor.",
+    },
+    {
+      film: 'Rome, Open City',
+      year: 1945,
+      director: 'Roberto Rossellini',
+      note: 'Shot just a few months after the liberation of Rome, about Resistance fighters and a priest under German occupation. Anna Magnani running after the truck carrying her fiancé and collapsing in the street is an iconic moment; Federico Fellini co-wrote the script.',
+    },
+    {
+      film: 'Paisan',
+      year: 1946,
+      director: 'Roberto Rossellini',
+      note: 'Six episodes following the Allied advance from Sicily to the Po Valley, mixing non-professional actors, American soldiers and local people, with dialogue in several languages.',
+    },
+    {
+      film: 'Shoeshine',
+      year: 1946,
+      director: 'Vittorio De Sica',
+      note: 'Two shoeshine boys in Rome are drawn into the black market and a reform school. The film received an honorary Oscar, the forerunner of the award for foreign-language film.',
+    },
+    {
+      film: 'Bicycle Thieves',
+      year: 1948,
+      director: 'Vittorio De Sica',
+      note: "An unemployed father and his son search all of Rome for a stolen bicycle, on which the family's livelihood depends. Script by Zavattini, lead played by the factory worker Lamberto Maggiorani; still the benchmark of realist cinema.",
+    },
+    {
+      film: 'La Terra Trema',
+      year: 1948,
+      director: 'Luchino Visconti',
+      note: "The fishermen of Aci Trezza in Sicily play themselves and speak their own dialect, in an adaptation of Giovanni Verga's novel. Cinematography by G. R. Aldo; Francesco Rosi and Franco Zeffirelli served as assistant directors.",
+    },
+    {
+      film: 'Germany Year Zero',
+      year: 1948,
+      director: 'Roberto Rossellini',
+      note: "The boy Edmund scrapes a living among the ruins of postwar Berlin, in a story that closes with a cold tragedy; the last part of Rossellini's war trilogy.",
+    },
+    {
+      film: 'Umberto D.',
+      year: 1952,
+      director: 'Vittorio De Sica',
+      note: "A retired civil servant and his dog Flike face poverty; often regarded as the last pure neorealist film, it was criticized by officials for tarnishing Italy's image.",
+    },
+  ],
+  people: [],
+  otherFigures: [
+    'Roberto Rossellini — director of Rome, Open City, Paisan, Germany Year Zero',
+    'Vittorio De Sica — director of Shoeshine, Bicycle Thieves, Umberto D.',
+    'Luchino Visconti — director of Ossessione, La Terra Trema',
+    "Cesare Zavattini — screenwriter, the movement's theorist",
+    'Giuseppe De Santis — critic, director of Bitter Rice',
+    'Federico Fellini — co-writer of Rome, Open City and Paisan',
+    'Sergio Amidei — screenwriter of Rome, Open City, Shoeshine',
+    'Anna Magnani — actress in Rome, Open City',
+    'Aldo Fabrizi — actor in Rome, Open City',
+    'Lamberto Maggiorani — factory worker, lead in Bicycle Thieves',
+    'G. R. Aldo — cinematographer on La Terra Trema',
+    'Otello Martelli — cinematographer on Paisan',
+  ],
+  legacy:
+    "The movement's influence spread further than that of any other European school of its time. Satyajit Ray saw Bicycle Thieves in London in 1950 and decided to make Pather Panchali (1955) the same way: on location, with non-professional actors, on a small budget. Brazil's Cinema Novo, the Iranian cinema of Abbas Kiarostami, Ken Loach in Britain and the Dardenne brothers in Belgium are often placed in that lineage. In the United States, [[martin-scorsese|Martin Scorsese]] devoted his documentary My Voyage to Italy (1999) to his debt to Rossellini and De Sica.\n\nIn Italy itself, the insiders moved beyond the movement: Fellini and Michelangelo Antonioni turned to the inner world in the 1950s, and Pier Paolo Pasolini brought the suburban proletariat into Accattone (1961). The [[french-new-wave|French New Wave]] relearned the lesson of shooting in the streets with a small crew. Whenever a young cinema wants to tell the story of its own poor with little money and a lot of truth, it comes back to neorealism.",
+  references: [
+    {
+      title: 'What Is Cinema? Volume II',
+      author: 'André Bazin',
+      year: 1971,
+      kind: 'book',
+      note: 'Includes the essays “An Aesthetic of Reality: Neorealism” and “Bicycle Thief”, and a piece on Umberto D.',
+    },
+    { title: 'Italian Cinema: From Neorealism to the Present', author: 'Peter Bondanella', year: 1983, kind: 'book' },
+    { title: 'My Voyage to Italy', author: 'Martin Scorsese', year: 1999, kind: 'film' },
+    { title: 'Italian neorealism', kind: 'wiki', url: 'https://en.wikipedia.org/wiki/Italian_neorealism' },
+  ],
+} satisfies School;

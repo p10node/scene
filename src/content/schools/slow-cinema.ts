@@ -1,0 +1,100 @@
+import type { School } from '../types';
+
+export default {
+  id: 'slow-cinema',
+  name: 'Slow Cinema',
+  nameVi: 'Điện ảnh chậm',
+  period: 'Thập niên 1990–nay',
+  region: 'Quốc tế (Âu, Á, Mỹ Latin)',
+  tagline: 'Cú máy kéo dài tới khi người xem thôi chờ sự kiện và bắt đầu nhìn: gió, ánh sáng, nhịp thở, thời gian trôi qua trong khung hình.',
+  summary:
+    'Điện ảnh chậm (slow cinema) là tên gọi giới phê bình dùng từ đầu thế kỷ 21 cho một dòng phim nghệ thuật quốc tế xây dựng trên những cú máy rất dài, ít thoại, ít sự kiện và nhịp độ cố ý chậm. Không có tuyên ngôn hay nhóm sáng lập; điểm chung là cách các đạo diễn như Béla Tarr (Hungary), Thái Minh Lượng (Tsai Ming-liang, gốc Malaysia, làm phim ở Đài Loan), Apichatpong Weerasethakul (Thái Lan), Lav Diaz (Philippines), Pedro Costa (Bồ Đào Nha), Lisandro Alonso (Argentina) hay Nuri Bilge Ceylan (Thổ Nhĩ Kỳ) để thời gian trên màn ảnh trôi gần với thời gian thật.\n\nCốt lõi thẩm mỹ là đặt sự chú ý của khán giả vào chính thời lượng. Một cú máy kéo dài vài phút buộc người xem đi qua chờ đợi, sốt ruột rồi chuyển sang quan sát: nhịp thở của nhân vật, tiếng gió, sự thay đổi ánh sáng, những chi tiết mà phim dựng nhanh không cho thời gian để thấy. Những khoảnh khắc "thời gian chết" (temps mort) mà lối kể cổ điển cắt bỏ trở thành nội dung chính.\n\nDòng phim có những bậc tiền bối rõ ràng: [[yasujiro-ozu|Ozu]] với máy tĩnh và các cú máy chuyển cảnh không người, Michelangelo Antonioni với những khoảng trống, [[andrei-tarkovsky|Andrei Tarkovsky]] với quan niệm "điêu khắc thời gian", và Chantal Akerman với Jeanne Dielman (1975). Khái niệm hình ảnh thời gian (time-image) của Gilles Deleuze thường được dùng làm nền lý thuyết.',
+  context:
+    'Từ thập niên 1980, nhịp dựng phim Mỹ tăng nhanh rõ rệt: David Bordwell gọi đó là "liên tục tăng cường" (intensified continuity), với độ dài trung bình mỗi shot ở nhiều phim rút xuống còn khoảng 3 đến 6 giây. Video ca nhạc, quảng cáo truyền hình và sau đó là internet tập cho khán giả thói quen tiếp nhận hình ảnh dồn dập. Điện ảnh chậm thường được hiểu như phản ứng ngược lại, một cách đòi lại sự chú ý và thời gian chiêm nghiệm.\n\nVề kinh tế, những bộ phim này sống nhờ hệ thống liên hoan phim và quỹ hỗ trợ quốc tế: Cannes, Berlin, Venice, Rotterdam với quỹ Hubert Bals dành cho đạo diễn từ các nước đang phát triển, cùng các nguồn đồng sản xuất châu Âu. Nhiều phim ra đời ở những nơi có nền điện ảnh nhỏ hoặc vừa qua biến động: Hungary hậu cộng sản, Đài Loan sau thiết quân luật, Philippines hậu Marcos. Về công nghệ, máy quay số từ thập niên 2000 xoá giới hạn của cuộn phim nhựa (khoảng 11 phút với cuộn 1.000 feet 35mm), cho phép cú máy dài hơn và những bộ phim dài nhiều giờ với kinh phí thấp, như phim của Lav Diaz. Cụm từ "cinema of slowness" thường được gắn với bài phát biểu của nhà phê bình Pháp Michel Ciment năm 2003, rồi thành đề tài tranh luận sôi nổi trên tạp chí Sight & Sound năm 2010.',
+  traits: [
+    'Cú máy dài vài phút, có khi hơn mười phút, thường cố định hoặc trôi rất chậm; cả phim có khi chỉ vài chục shot, như khoảng 30 shot của The Turin Horse.',
+    'Ít thoại, ít sự kiện, cốt truyện tối giản hoặc mơ hồ; hành động thường ngày như ăn, đi bộ, dọn dẹp được ghi trọn theo thời gian thật.',
+    'Toàn cảnh rộng, nhân vật nhỏ giữa phong cảnh hoặc kiến trúc; khán giả tự chọn chỗ nhìn trong khung thay vì được cận cảnh dẫn dắt.',
+    'Âm thanh môi trường lên hàng đầu: gió, mưa, côn trùng, tiếng xe xa xa; nhạc phim rất ít hoặc chỉ là một mô-típ lặp lại.',
+    'Thời lượng thường dài, từ hơn hai tiếng tới bảy, tám tiếng như Sátántangó hay nhiều phim của Lav Diaz, biến việc xem thành trải nghiệm thể chất.',
+    'Diễn xuất kiệm lời, thường dùng diễn viên không chuyên hoặc một diễn viên gắn bó qua nhiều phim, như Lý Khang Sinh (Lee Kang-sheng) trong mọi phim truyện của Thái Minh Lượng.',
+    'Ranh giới giữa hiện thực và siêu nhiên, phim truyện và tài liệu bị làm mờ: hồn ma ngồi ăn tối cùng người sống ở phim Apichatpong, người thật đóng chính mình ở phim Pedro Costa.',
+  ],
+  techniques: [
+    { id: 'long-take', note: 'Đơn vị cơ bản của dòng phim. Béla Tarr dựng cả bộ phim từ vài chục cú máy dài, mỗi cú là một trường đoạn hoàn chỉnh với chuyển động máy được biên đạo tỉ mỉ.' },
+    { id: 'static-shot', note: 'Chantal Akerman và Thái Minh Lượng đặt máy cố định rất lâu, để người xem nhìn một hành động thường ngày hoặc một căn phòng trống tới khi nó mang nghĩa khác.' },
+    { id: 'tracking-shot', note: 'Máy của Tarr trượt chậm theo nhân vật đi bộ trên đường làng lầy lội, giữa gió và mưa, như cảnh hai người đi dọc phố trong Werckmeister Harmonies (2000).' },
+    { id: 'wide-shot', note: 'Toàn cảnh đặt nhân vật nhỏ giữa thảo nguyên, rừng hay cánh đồng, như đoàn xe đi tìm thi thể giữa đồi Anatolia trong đêm của Nuri Bilge Ceylan.' },
+    { id: 'offscreen-sound', note: 'Âm thanh ngoài khung như tiếng rừng, tiếng mưa, tiếng tivi phòng bên mở rộng thế giới ra ngoài khung hình tĩnh và giữ sự chú ý suốt những cú máy dài.' },
+    { id: 'silence', note: 'Khoảng lặng và tiếng ồn nền thay cho thoại; Goodbye, Dragon Inn gần như không có lời thoại trong suốt thời lượng.' },
+    { id: 'natural-light', note: 'Ánh sáng tự nhiên thay đổi theo thời gian thực trở thành sự kiện, như bình minh lên chậm rãi trong cảnh mở đầu Silent Light (2007) của Carlos Reygadas.' },
+    { id: 'depth-staging', note: 'Trong các cú máy tĩnh của Hầu Hiếu Hiền (Hou Hsiao-hsien), hành động chia lớp tiền cảnh, trung cảnh, hậu cảnh; khán giả tự tìm nơi điều quan trọng đang diễn ra.' },
+  ],
+  keyFilms: [
+    {
+      film: 'Jeanne Dielman, 23 quai du Commerce, 1080 Bruxelles',
+      year: 1975,
+      director: 'Chantal Akerman',
+      note: 'Tiền bối trực tiếp: hơn ba tiếng theo dõi ba ngày của một goá phụ làm việc nhà như nghi thức, máy tĩnh nhìn thẳng, quay phim Babette Mangolte. Năm 2022 được Sight & Sound bình chọn là phim hay nhất mọi thời đại.',
+    },
+    {
+      film: 'Sátántangó',
+      year: 1994,
+      director: 'Béla Tarr',
+      note: 'Phim dài hơn bảy tiếng chuyển thể tiểu thuyết của László Krasznahorkai về một hợp tác xã nông nghiệp tan rã. Mở đầu bằng cú máy dài nhiều phút theo đàn bò lang thang trong ngôi làng bùn lầy.',
+    },
+    {
+      film: 'Goodbye, Dragon Inn',
+      year: 2003,
+      director: 'Tsai Ming-liang',
+      note: 'Đêm cuối của một rạp chiếu bóng cũ ở Đài Bắc đang chiếu Dragon Inn (1967) của Hồ Kim Thuyên. Máy tĩnh nhìn khán phòng gần như vắng, hành lang ẩm ướt, những bóng người lẻ loi.',
+    },
+    {
+      film: 'Uncle Boonmee Who Can Recall His Past Lives',
+      year: 2010,
+      director: 'Apichatpong Weerasethakul',
+      note: 'Một người đàn ông sắp chết vì suy thận ở vùng đông bắc Thái Lan được hồn ma người vợ và đứa con trai đã hoá thành hồn khỉ đến thăm. Cành cọ vàng 2010.',
+    },
+    {
+      film: 'The Turin Horse',
+      year: 2011,
+      director: 'Béla Tarr',
+      note: 'Sáu ngày của một người cha và con gái trong căn nhà đá giữa bão gió, lặp lại việc múc nước, luộc khoai, ăn khoai. Khoảng 30 shot đen trắng do Fred Kelemen quay; Tarr tuyên bố đây là phim cuối cùng của mình.',
+    },
+    {
+      film: 'Once Upon a Time in Anatolia',
+      year: 2011,
+      director: 'Nuri Bilge Ceylan',
+      note: 'Suốt một đêm, cảnh sát, công tố viên và bác sĩ đưa nghi phạm đi tìm thi thể giữa thảo nguyên; đèn pha xe hơi quét qua đồi trong những toàn cảnh dài. Đồng giải Grand Prix Cannes 2011.',
+    },
+    {
+      film: 'The Woman Who Left',
+      year: 2016,
+      director: 'Lav Diaz',
+      note: 'Một phụ nữ ra tù sau 30 năm vì tội không phạm, tìm cách trả thù kẻ đã hãm hại mình ở Philippines năm 1997. Gần bốn tiếng phim đen trắng với máy tĩnh; Sư tử vàng Venice 2016.',
+    },
+  ],
+  people: ['andrei-tarkovsky', 'yasujiro-ozu'],
+  otherFigures: [
+    'Béla Tarr — đạo diễn Sátántangó, Werckmeister Harmonies, The Turin Horse',
+    'Ágnes Hranitzky — dựng phim, đồng đạo diễn nhiều phim của Béla Tarr',
+    `Thái Minh Lượng (Tsai Ming-liang) — đạo diễn Vive L'Amour, Goodbye, Dragon Inn, Stray Dogs`,
+    'Apichatpong Weerasethakul — đạo diễn Tropical Malady, Uncle Boonmee Who Can Recall His Past Lives',
+    'Lav Diaz — đạo diễn Evolution of a Filipino Family, Norte, the End of History, The Woman Who Left',
+    `Pedro Costa — đạo diễn In Vanda's Room, Colossal Youth`,
+    'Lisandro Alonso — đạo diễn Los Muertos, Jauja',
+    'Nuri Bilge Ceylan — đạo diễn Distant, Once Upon a Time in Anatolia, Winter Sleep',
+    'Carlos Reygadas — đạo diễn Japón, Silent Light',
+    'Hầu Hiếu Hiền (Hou Hsiao-hsien) — đạo diễn A City of Sadness, Flowers of Shanghai',
+    'Chantal Akerman — đạo diễn Jeanne Dielman, 23 quai du Commerce, 1080 Bruxelles',
+  ],
+  legacy:
+    `Điện ảnh chậm giành nhiều giải lớn ở các liên hoan phim châu Âu từ giữa thập niên 2000 và mở rộng khái niệm về những gì một bộ phim được phép làm với thời gian. Gus Van Sant thừa nhận ảnh hưởng của Béla Tarr khi làm Gerry (2002) và Elephant (2003); phim của Kelly Reichardt hay Kogonada mang dấu vết của nhịp quan sát ấy. Nhiều đạo diễn làm thêm tác phẩm sắp đặt trong bảo tàng, nơi thời lượng không bị khung giờ chiếu rạp giới hạn. Ở Việt Nam, Bên trong vỏ kén vàng (Inside the Yellow Cocoon Shell, 2023) của Phạm Thiên Ân, với những [[long-take|cú máy dài]] và thời lượng gần ba tiếng, đoạt Camera vàng (Caméra d'Or) tại Cannes.\n\nDòng phim cũng vấp phải phản biện: có nhà phê bình gọi nó là "thụ động hung hăng", đòi khán giả hy sinh mà không trả lại đủ. Giới hạn ấy có thật khi sự chậm trở thành công thức, khi cú máy dài chỉ để chứng tỏ sự kiên nhẫn mà không có gì để nhìn. Ở những tác phẩm tốt nhất, độ chậm là một phương pháp: nó dạy người xem cách nhìn lại.`,
+  references: [
+    { title: 'Slow Cinema', author: 'Tiago de Luca & Nuno Barradas Jorge (biên tập)', year: 2016, kind: 'book' },
+    { title: 'Sculpting in Time', author: 'Andrei Tarkovsky', year: 1986, kind: 'book' },
+    { title: 'Cinema 2: The Time-Image', author: 'Gilles Deleuze', year: 1985, kind: 'book' },
+    { title: 'Intensified Continuity: Visual Style in Contemporary American Film', author: 'David Bordwell', year: 2002, kind: 'article', note: 'Đăng trên Film Quarterly; mô tả xu hướng dựng nhanh mà điện ảnh chậm thường được đặt đối lập.' },
+    { title: 'Slow cinema', kind: 'wiki', url: 'https://en.wikipedia.org/wiki/Slow_cinema' },
+  ],
+} satisfies School;

@@ -1,0 +1,143 @@
+import type { GlossaryTerm } from '../types';
+
+export default [
+  {
+    term: 'Assembly cut',
+    vi: 'Bản ráp',
+    def: 'Bản dựng đầu tiên: người dựng xếp các cảnh đã quay theo đúng thứ tự kịch bản, thường làm song song với thời gian quay. Bản này luôn dài và thô, mục đích là xem bộ phim có đủ vật liệu và câu chuyện có chạy hay không.',
+    group: 'edit',
+  },
+  {
+    term: 'Rough cut',
+    vi: 'Bản dựng thô',
+    def: 'Bản dựng sau assembly, khi đạo diễn và người dựng bắt đầu chọn take, cắt gọt, đảo trật tự cảnh và định hình cấu trúc phim. Âm thanh, nhạc và kỹ xảo vẫn ở dạng tạm (temp); một phim thường qua nhiều bản rough cut.',
+    group: 'edit',
+  },
+  {
+    term: 'Fine cut',
+    vi: 'Bản dựng tinh',
+    def: 'Giai đoạn chỉnh từng điểm cắt đến từng khung hình sau khi cấu trúc phim đã ổn: thêm bớt vài frame, chỉnh nhịp thoại, làm mượt chuyển cảnh. Fine cut được duyệt xong sẽ thành picture lock.',
+    group: 'edit',
+  },
+  {
+    term: 'Picture lock',
+    vi: 'Khoá hình',
+    def: 'Thời điểm bản dựng hình được chốt, không thay đổi độ dài hay điểm cắt nào nữa. Từ đây các khâu âm thanh, nhạc, kỹ xảo và chỉnh màu mới làm bản cuối, vì chỉ lệch một khung hình cũng buộc tất cả phải đồng bộ lại.',
+    group: 'edit',
+  },
+  {
+    term: 'Dailies (rushes)',
+    def: 'Toàn bộ vật liệu quay trong một ngày, được xử lý nhanh để đạo diễn, quay phim và người dựng xem ngay hôm sau. Thời phim nhựa, lab tráng và in gấp qua đêm nên người Anh gọi là rushes; nay DIT xuất file kèm LUT và tiếng đã đồng bộ.',
+    group: 'edit',
+  },
+  {
+    term: 'NLE',
+    vi: 'Dựng phi tuyến',
+    def: 'Non-linear editing: dựng trên máy tính, nơi mọi đoạn hình nằm trong ổ cứng và có thể chèn, xoá, đảo ở bất kỳ vị trí nào trên timeline mà không phải làm lại từ đầu như dựng băng. Avid Media Composer, Adobe Premiere Pro, DaVinci Resolve, Final Cut Pro là các NLE phổ biến.',
+    group: 'edit',
+  },
+  {
+    term: 'Handles',
+    def: 'Phần hình thừa ở trước điểm vào và sau điểm ra của mỗi clip trên bản dựng. Handles cho phép khâu sau nới điểm cắt, làm dissolve hoặc xử lý kỹ xảo; khi giao shot cho VFX hoặc chỉnh màu, người ta thường xin khoảng 8 đến 24 frame mỗi đầu.',
+    group: 'edit',
+    see: ['dissolve'],
+  },
+  {
+    term: 'B-roll',
+    def: 'Hình ảnh phụ trợ dùng để chèn lên lời phỏng vấn hoặc cảnh chính (A-roll): không gian, chi tiết, hành động minh hoạ. B-roll che điểm cắt, tạo nhịp và bổ sung thông tin; tên gọi có từ thời dựng phim nhựa với hai cuộn A và B.',
+    group: 'edit',
+    see: ['cutaway', 'insert-shot', 'establishing-shot'],
+  },
+  {
+    term: 'ASL (average shot length)',
+    vi: 'Độ dài cảnh quay trung bình',
+    def: 'Thời lượng phim chia cho số shot, cho biết nhịp cắt của bộ phim; nhà nghiên cứu Barry Salt phổ biến chỉ số này trong phân tích phong cách. Theo thống kê của David Bordwell, phim Hollywood giai đoạn 1930-1960 có ASL khoảng 8 đến 11 giây, trong khi nhiều phim hành động sau năm 2000 chỉ còn 2 đến 3 giây.',
+    group: 'edit',
+    see: ['long-take', 'continuity-editing', 'slow-cinema'],
+  },
+  {
+    term: 'Pacing / rhythm',
+    vi: 'Tiết tấu, nhịp dựng',
+    def: 'Pacing là tốc độ câu chuyện tiến triển mà khán giả cảm nhận, do độ dài cảnh, lượng thông tin và mức căng thẳng tạo nên. Rhythm là mô thức dài ngắn của các cú cắt nối tiếp nhau, giống phách trong âm nhạc. Một phim có thể cắt nhanh mà pacing vẫn ì nếu câu chuyện giậm chân tại chỗ.',
+    group: 'edit',
+    see: ['montage', 'cross-cutting'],
+  },
+  {
+    term: 'Continuity error',
+    vi: 'Lỗi raccord',
+    def: 'Chi tiết không khớp giữa hai shot nối liền nhau: ly nước đầy lại, điếu thuốc dài ra, tóc đổi bên, ánh sáng đổi hướng. Thư ký trường quay ghi chép và chụp ảnh để ngăn lỗi này; giới làm phim Việt quen gọi theo tiếng Pháp là sai raccord.',
+    group: 'edit',
+    see: ['continuity-editing', 'cutting-on-action'],
+  },
+  {
+    term: 'EDL',
+    def: 'Edit decision list: tệp văn bản liệt kê từng điểm cắt của bản dựng, gồm tên clip nguồn, timecode vào và ra, vị trí trên timeline và kiểu chuyển cảnh. EDL cùng các định dạng mới hơn như XML, AAF dùng để chuyển bản dựng sang phần mềm chỉnh màu, âm thanh hoặc để conform.',
+    group: 'edit',
+  },
+  {
+    term: 'Conform',
+    def: 'Bước dựng lại bản đã khoá hình bằng vật liệu gốc chất lượng cao nhất (RAW, bản scan phim) thay cho các file proxy đã dùng khi dựng, dựa trên EDL hoặc XML. Kết quả là timeline sẵn sàng cho chỉnh màu và xuất bản master.',
+    group: 'edit',
+    see: ['color-grading'],
+  },
+  {
+    term: 'Proxy',
+    def: 'Bản sao độ phân giải thấp, dung lượng nhẹ của vật liệu gốc, dùng để dựng mượt trên máy tính thường. Proxy giữ nguyên tên file và timecode của bản gốc, nên khi dựng xong có thể liên kết ngược về file gốc để conform.',
+    group: 'edit',
+  },
+  {
+    term: 'LUT',
+    vi: 'Bảng tra màu',
+    def: 'Look-up table: bảng tra biến mỗi giá trị màu đầu vào thành một giá trị đầu ra. LUT kỹ thuật chuyển hình log về không gian hiển thị như Rec.709; LUT sáng tạo (show LUT) áp sẵn một "look" để cả đoàn xem trên monitor ngay tại trường quay. 3D LUT thường có lưới 17, 33 hoặc 65 điểm mỗi cạnh.',
+    group: 'edit',
+    see: ['color-grading'],
+  },
+  {
+    term: 'DI (digital intermediate)',
+    def: 'Quy trình scan phim nhựa thành file số, chỉnh màu và hoàn thiện toàn bộ trên máy tính rồi xuất bản chiếu. "O Brother, Where Art Thou?" (2000) thường được nhắc là phim truyện Hollywood đầu tiên chỉnh màu số toàn bộ; ngày nay chữ DI gần như đồng nghĩa với khâu color grading cuối cùng.',
+    group: 'edit',
+    see: ['color-grading', 'roger-deakins'],
+  },
+  {
+    term: 'VFX plate',
+    def: 'Cảnh quay thật dùng làm nền cho kỹ xảo: phông nền, diễn viên trước phông xanh. Clean plate là cùng khung hình đó nhưng không có diễn viên và đạo cụ, dùng để xoá dây cáp, người, thiết bị ở hậu kỳ. Khi quay plate cần ghi lại ống kính, độ cao máy, góc chúc và ánh sáng.',
+    group: 'edit',
+    see: ['motion-control'],
+  },
+  {
+    term: 'Rotoscoping',
+    def: 'Vẽ đường viền quanh một đối tượng qua từng khung hình để tách nó khỏi nền khi không có phông xanh, phục vụ ghép hình hoặc chỉnh màu riêng. Tên gọi bắt nguồn từ máy Rotoscope do Max Fleischer chế tạo khoảng năm 1915, dùng để đồ lại chuyển động người thật thành hoạt hình.',
+    group: 'edit',
+  },
+  {
+    term: 'Compositing',
+    vi: 'Ghép hình',
+    def: 'Ghép nhiều lớp hình từ các nguồn khác nhau (cảnh quay thật, CGI, matte painting, khói lửa quay riêng) thành một khung hình liền lạc về ánh sáng, màu, hạt và độ nét. Nuke là phần mềm chuẩn của ngành; After Effects phổ biến ở dự án nhỏ.',
+    group: 'edit',
+    see: ['superimposition'],
+  },
+  {
+    term: 'Chroma key',
+    vi: 'Phông xanh',
+    def: 'Kỹ thuật quay chủ thể trước phông một màu đồng nhất (xanh lá hoặc xanh dương) rồi dùng phần mềm xoá màu đó để ghép nền khác. Xanh lá được ưa dùng với máy số vì kênh xanh lá sạch nhiễu nhất và phông cần ít đèn hơn; xanh dương dùng khi chủ thể có màu xanh lá và ít hắt màu lên da hơn.',
+    group: 'edit',
+  },
+  {
+    term: 'Matte painting',
+    def: 'Tranh vẽ phong cảnh hoặc kiến trúc dùng để mở rộng bối cảnh mà không phải dựng thật. Trước đây hoạ sĩ vẽ trên kính đặt trước máy quay hoặc ghép quang học; nay vẽ số và dựng thành nhiều lớp 3D để máy quay có thể chuyển động.',
+    group: 'edit',
+    see: ['establishing-shot', 'extreme-wide-shot'],
+  },
+  {
+    term: 'Intertitle',
+    vi: 'Bảng chữ',
+    def: 'Bảng chữ chèn giữa các cảnh quay để truyền lời thoại hoặc lời dẫn, phương tiện kể chuyện chính của phim câm. Phim có tiếng vẫn dùng title card với mục đích tương tự: ghi địa điểm, thời gian, tên chương.',
+    group: 'edit',
+  },
+  {
+    term: 'Lower third',
+    def: 'Dải chữ đồ hoạ đặt ở một phần ba dưới của khung hình, ghi tên và chức danh người đang nói hoặc địa điểm. Quen thuộc ở phim tài liệu, tin tức và video phỏng vấn; nên nằm trong vùng an toàn của khung để không bị cắt trên các màn hình khác nhau.',
+    group: 'edit',
+    see: ['rule-of-thirds'],
+  },
+] satisfies GlossaryTerm[];

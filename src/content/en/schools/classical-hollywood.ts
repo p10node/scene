@@ -1,0 +1,111 @@
+import type { School } from '../../types';
+
+export default {
+  id: 'classical-hollywood',
+  name: 'Classical Hollywood Cinema',
+  nameVi: 'Điện ảnh Hollywood cổ điển',
+  period: '1917–1960',
+  region: 'United States (Hollywood)',
+  tagline: 'The invisible cut, three-point lighting and goal-driven characters: a storytelling grammar standardized to the point that audiences no longer notice it.',
+  summary:
+    "Classical Hollywood cinema is the name, systematized in the 1985 book by David Bordwell, Janet Staiger and Kristin Thompson, for the style and mode of production that dominated American film from roughly 1917 to 1960. It was not a movement with a manifesto but a system: thousands of films from the major studios shared the same set of storytelling rules, taught and repeated until they became the default grammar of world cinema.\n\nIts core is transparency. Every visual choice serves a clear chain of cause and effect, built around a character with a goal who overcomes obstacles and reaches a closed ending, usually with a parallel romantic line. The [[continuity-editing|continuity editing]] system keeps space legible: the establishing shot, the [[180-degree-rule|180-degree rule]], shot/reverse shot, eyeline matches, cutting on action. The audience follows the story without realizing it is watching pieces of film joined together.\n\nThe images were polished to studio standards: three-point lighting to sculpt the star's face, sets built on soundstages, symphonic scores to guide emotion. Within this tight framework, directors such as [[alfred-hitchcock|Alfred Hitchcock]], John Ford and Howard Hawks still left a clear personal stamp, something French critics would later celebrate.",
+  context:
+    'In the mid-1910s, the American film industry shifted its center from the East Coast to Los Angeles, with its year-round sunshine, cheap land and varied terrain. The First World War crippled European cinemas, allowing American films to conquer the global market. By the 1920s the major studios were vertically integrated: they produced, distributed and owned theater chains. The golden age of the studio system had the “Big Five” (MGM, Paramount, Warner Bros., 20th Century-Fox, RKO) and the “Little Three” (Universal, Columbia, United Artists), each keeping stars, directors, writers and cinematographers on long-term contracts and making films on a tightly divided assembly line.\n\nTechnology and regulation shaped the style. Talkies arrived with The Jazz Singer (1927), for a time confining the camera to soundproof booths and pushing dialogue to the center. Three-strip Technicolor appeared in the mid-1930s. The Production Code (Hays Code), drafted in 1930 and strictly enforced from 1934, controlled depictions of sex, crime and religion, forcing filmmakers to speak indirectly through images. The system weakened after the antitrust ruling in United States v. Paramount Pictures (1948) forced the studios to divest their theater chains, along with competition from television in the 1950s.',
+  traits: [
+    'Scenes open with an establishing shot that orients space, then move gradually into medium shots and close-ups as the drama builds, before pulling back to close the scene.',
+    'Continuity editing along the 180-degree axis: shot/reverse shot, eyeline matches, cutting on action, so that the cut slips by without the audience noticing.',
+    'Three-point lighting and star lighting: the key light models the face, the backlight separates hair from background, and close-ups of actresses are often shot through diffusion.',
+    'Causal storytelling built around a character with a clear goal, a deadline, two parallel lines (work and romance) and an ending that closes every question.',
+    'Time is compressed with dissolves, fades and summarizing montage sequences: falling calendar pages, spinning newspaper headlines, trains racing across maps.',
+    'A nearly continuous symphonic score, with themes assigned to characters and places in leitmotif fashion, written by composers such as Max Steiner and Erich Wolfgang Korngold.',
+    'Sets built on soundstages, including many exterior scenes; driving scenes shot in front of rear projection, every element controlled to keep the image clean and beautiful.',
+    'Clearly defined genres such as the western, the musical, screwball comedy, the gangster film and horror, each with its own visual conventions and stars that audiences recognized instantly.',
+  ],
+  techniques: [
+    { id: 'continuity-editing', note: 'The backbone of the style: every editing rule aims to keep space, time and direction of movement coherent across cuts.' },
+    { id: '180-degree-rule', note: 'The camera always stays on one side of the axis between two characters, keeping eyelines and left-right positions stable throughout the scene.' },
+    { id: 'shot-reverse-shot', note: 'The standard way to cover dialogue: over-the-shoulder shots for each speaker in turn, cut to the rhythm of lines and reactions.' },
+    { id: 'eyeline-match', note: "A character looks offscreen, the next shot shows what they see, joining two spaces into one in the viewer's mind." },
+    { id: 'cutting-on-action', note: 'Cutting in the middle of a movement, such as standing up or opening a door, so that the motion hides the cut.' },
+    { id: 'establishing-shot', note: 'Each scene or sequence opens on a wide view of the building, city or room before moving in on the characters.' },
+    { id: 'three-point-lighting', note: "The studio's standard lighting scheme: key, fill and backlight balanced so the face reads clearly, has volume and separates from the background." },
+    {
+      id: 'butterfly-lighting',
+      note: 'Also called Paramount lighting: the key light placed high in front of the face, creating a small shadow under the nose and flattering the cheekbones of female stars such as Marlene Dietrich.',
+    },
+    { id: 'dissolve', note: 'The standard transition to signal the passage of time or a change of location, and the main building block of summarizing montage sequences.' },
+    { id: 'leitmotif', note: 'The score assigns themes to characters and places, such as the Tara theme Max Steiner wrote for Gone with the Wind.' },
+  ],
+  keyFilms: [
+    {
+      film: 'It Happened One Night',
+      year: 1934,
+      director: 'Frank Capra',
+      note: 'The model screwball comedy and the first film to win all five major Oscars. Rapid-fire dialogue, airtight continuity editing and a narrative rhythm entirely in service of the pairing of Clark Gable and Claudette Colbert.',
+    },
+    {
+      film: 'Stagecoach',
+      year: 1939,
+      director: 'John Ford',
+      note: "Ford's first film shot in Monument Valley, balancing majestic wide shots with tightly cut action in the stagecoach chase. According to many accounts, Orson Welles watched it over and over to learn the craft before making Citizen Kane.",
+    },
+    {
+      film: 'Gone with the Wind',
+      year: 1939,
+      director: 'Victor Fleming',
+      note: "The peak of the system under producer David O. Selznick: three-strip Technicolor, overall design by William Cameron Menzies, score by Max Steiner. The film shows how the producer's power could exceed even the director's within the studio system.",
+    },
+    {
+      film: 'Citizen Kane',
+      year: 1941,
+      director: 'Orson Welles',
+      note: "Born within the RKO system yet breaking many of its conventions: Gregg Toland's deep focus, ceilings visible in the frame, a flashback structure told by multiple narrators. It shows the creative latitude the studio system could still accommodate.",
+    },
+    {
+      film: 'Casablanca',
+      year: 1942,
+      director: 'Michael Curtiz',
+      note: 'A typical Warner Bros. product: a script with many writers, stars Humphrey Bogart and Ingrid Bergman, cinematography by Arthur Edeson, score by Max Steiner. Often cited as proof that the studio assembly line could produce a masterpiece.',
+    },
+    {
+      film: "Singin' in the Rain",
+      year: 1952,
+      director: 'Gene Kelly & Stanley Donen',
+      note: "An MGM Technicolor musical about the very period when Hollywood switched to sound. Gene Kelly's dance in the rain is a model of coordinating camera movement, choreography and music.",
+    },
+    {
+      film: 'Rear Window',
+      year: 1954,
+      director: 'Alfred Hitchcock',
+      note: 'The entire film takes place on a single apartment courtyard set built on a Paramount soundstage, told almost entirely from the point of view of a character in a wheelchair; a lesson in eyeline matching and the Kuleshov effect.',
+    },
+    {
+      film: 'The Searchers',
+      year: 1956,
+      director: 'John Ford',
+      note: "A VistaVision western shot by Winton C. Hoch. The doorway opening onto the desert at the beginning and end of the film is one of Hollywood's most famous frame-within-a-frame images.",
+    },
+  ],
+  people: ['alfred-hitchcock', 'orson-welles', 'gregg-toland'],
+  otherFigures: [
+    'D. W. Griffith — director of The Birth of a Nation, Intolerance; systematized many early editing techniques',
+    'John Ford — director of Stagecoach, The Grapes of Wrath, The Searchers',
+    'Howard Hawks — director of Bringing Up Baby, His Girl Friday, The Big Sleep',
+    'Frank Capra — director of It Happened One Night, Mr. Smith Goes to Washington',
+    'Michael Curtiz — director of Casablanca',
+    'William Wyler — director of The Best Years of Our Lives',
+    'Irving Thalberg — head of production at MGM',
+    'David O. Selznick — producer of Gone with the Wind, Rebecca',
+    'James Wong Howe — cinematographer',
+    'Max Steiner — composer of King Kong, Gone with the Wind, Casablanca',
+    'Joseph Breen — head of the Production Code Administration',
+  ],
+  legacy:
+    "Hollywood's continuity grammar became the common standard for feature films, television and advertising worldwide; most filmmaking curricula still start here. The Cahiers du cinéma critics of the 1950s celebrated Hitchcock, Hawks and Ford as auteurs, and the very people who would create the [[french-new-wave|French New Wave]] learned cinema from American films before breaking their rules. André Bazin called it “the genius of the system”, a phrase Thomas Schatz later used as the title of his book.\n\nAs the studio system collapsed, the [[new-hollywood|New Hollywood]] generation both rebelled against and revered the classical masters: [[steven-spielberg|Steven Spielberg]] and [[martin-scorsese|Martin Scorsese]] both cite Ford and Hitchcock as teachers. David Bordwell argues that contemporary American film has not abandoned this system but “intensified” it, with shorter shots, a wider range of focal lengths and more camera movement, while causal logic and continuous space remain intact.",
+  references: [
+    { title: 'The Classical Hollywood Cinema: Film Style and Mode of Production to 1960', author: 'David Bordwell, Janet Staiger & Kristin Thompson', year: 1985, kind: 'book' },
+    { title: 'The Genius of the System: Hollywood Filmmaking in the Studio Era', author: 'Thomas Schatz', year: 1988, kind: 'book' },
+    { title: 'Hitchcock/Truffaut', author: 'François Truffaut', year: 1966, kind: 'book' },
+    { title: 'Classical Hollywood cinema', kind: 'wiki', url: 'https://en.wikipedia.org/wiki/Classical_Hollywood_cinema' },
+  ],
+} satisfies School;

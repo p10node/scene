@@ -1,0 +1,31 @@
+# Changelog
+
+All notable changes to this project are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), the versions
+[semantic versioning](https://semver.org).
+
+## [1.0.0] - 2026-12-06
+
+First public release.
+
+### Added
+
+- 158 techniques in 11 groups, each with a simulation, an article, film examples and history; 14 film
+  movements, 42 filmmakers, 92 milestones, 226 glossary terms and a library of the sources cited.
+- Simulations: a 3D viewfinder with a plan and a side view of the camera, an editing bench for cuts and sound,
+  a time demo and a colour room. A lab to place the camera freely and have the shot named.
+- Techniques by intent, a timeline, a page of every film cited, search (`⌘K` or `/`), light and dark themes.
+- Two languages. A content validator for both.
+- An HTML file for every page with its own title, description, canonical and `hreflang` links, Open Graph tags
+  and structured data; a sitemap; real 404 pages.
+- The source in the open: MIT for the code, CC BY 4.0 for the content. Continuous integration, deployment to
+  Cloudflare Pages and tagged releases.
+
+### Changed
+
+- English is now at the root (`/techniques/dolly-zoom`) and Vietnamese under `/vi` (`/vi/ky-thuat/dolly-zoom`).
+  Before, Vietnamese was at the root and English under `/en`. The old addresses redirect.
+- The site is served by Cloudflare Pages instead of a container behind nginx. Security headers and the
+  Content-Security-Policy moved to `_headers`.
+
+[1.0.0]: https://github.com/p10node/scene/releases/tag/v1.0.0

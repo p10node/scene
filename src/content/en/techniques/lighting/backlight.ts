@@ -1,0 +1,152 @@
+import type { Technique } from '../../../types';
+
+export default {
+  id: 'backlight',
+  category: 'lighting',
+  name: 'Backlight',
+  nameVi: 'Ánh sáng ngược',
+  aliases: ['Back light', 'Rim light', 'Hair light', 'Kicker', 'Contre-jour'],
+  tagline: 'A light placed behind the character draws a bright edge around the hair and shoulders, separating them from the background.',
+  definition:
+    'Backlight is a source placed behind the subject, shining back toward the camera. It does not light the face; it only catches the edges: hair, shoulders, the line of the cheek, creating a thin band of light around the figure. That band separates the character from the background and gives the flat screen image a sense of depth. In the [[three-point-lighting]] setup, the backlight is the third lamp alongside key and fill.\n\nDepending on its position and coverage, crews call it by different names: a hair light hits only the hair, a rim light traces the full outline of the body, a kicker rakes in from behind onto one side of the cheek. Backlight differs from [[silhouette]] in that the front of the subject is still lit, and from a background light, which is aimed at the backdrop rather than the person.',
+  purpose: [
+    'Separating the subject from the background: dark hair against a dark wall merges into one mass without an edge of light. In black and white, where there is no color to layer the image, this is the main tool for creating depth.',
+    'Creating a halo: a glow around the head makes the character look radiant, idealized, at times almost divine. Hollywood used it to build the star image.',
+    'Revealing transparent things: cigarette smoke, rain, dust, breath, mist and windblown hair only light up when lit from behind.',
+    'Suggesting the supernatural or a threat: a strong beam behind a figure hides their face while signaling a great source of energy at their back.',
+    'Maintaining exterior continuity: putting the sun behind the actor keeps the face in soft shade, making it easier to match light between shots filmed hours apart.',
+  ],
+  whenToUse: [
+    "Night scenes or dark interiors, when the character's hair and clothing are almost as dark as the background.",
+    'Scenes with rain, smoke, dust or steam that you want the audience to see.',
+    'Romantic portraits, flashbacks, moments when a character is seen through admiring eyes.',
+    'Daytime exteriors: turn the setup so the sun becomes the backlight and use a bounce board as the key.',
+    'Avoid using it out of habit in realist films: a glow on the hair with no source to explain it makes the scene look like a TV studio set.',
+  ],
+  howTo: [
+    "Place the light behind the subject, opposite the camera across the actor's axis, and raise it so the beam comes down at about 45° from horizontal. A high lamp keeps the stand out of frame and stops the light from shining straight into the lens.",
+    'Choose a fixture that is easy to focus: a 300–650 W tungsten Fresnel or an LED Fresnel for close shots, a 1.2–4 kW HMI for wide shots and night exteriors. An LED tube hung behind the actor gives a long, soft rim.',
+    'For a kicker, move the light to one side behind the subject, about 135–160° off the camera axis, at head height or slightly lower, on the side opposite the key. The light should just graze the cheekbone and jawline without spilling onto the nose.',
+    "Meter with an incident meter held at the back of the actor's head, dome pointed toward the light. Starting levels: equal to the key for light hair, 0.5–1 stop over the key for dark hair; for a stylized blown-out look, 2 stops over or more.",
+    'Kill flare: close the barn doors, set a flag above and in front of the lens, or use a matte box with a top flag. Look at the front element of the lens; if you can still see the lamp reflected in it, you still have flare.',
+    'Check the background: a rim only reads against a background darker than itself. If the background is bright, bring it down with a flag or change the camera angle.',
+    "Add light haze (a hazer) if you want to see the beam; shift the backlight's color slightly from the key, for example with a 1/4 CTB or 1/4 CTO gel, to make the rim separate more clearly.",
+    'On a budget: use the sun as the backlight and bounce light onto the face with white foam core or a 5-in-1 reflector; indoors, sit the actor with their back to a window or clamp a small LED onto a bookshelf behind them.',
+  ],
+  pitfalls: [
+    'A rim that is too hot: hair and shoulders blow out to white and lose all detail, especially on bald or gray-haired actors. Lower the intensity, add diffusion, or raise the light higher.',
+    'Unwanted flare veils the entire frame and washes out the blacks. Always flag the lens first, then decide whether to keep the flare.',
+    "The light or its stand shows in frame, or the subject's shadow stretches toward the camera across the floor. Rig the light high on a boom or a ceiling clamp.",
+    'A kicker spills onto the nose and front of the cheek, creating a second hot spot that competes with the key. Cut the edge of the beam with a flag.',
+    'Unmotivated backlight: the character sits in a dark cellar yet their hair is glowing. If the film is realist, find a plausible source for it, such as a window, a streetlight or a desk lamp behind them.',
+  ],
+  specs: [
+    { label: 'Position', value: 'Behind the subject, opposite the camera, angled down about 45°' },
+    { label: 'Intensity relative to key', value: 'Equal to key up to +1 stop; +2 stops or more for a stylized look' },
+    { label: 'Fixtures', value: '300–650 W Fresnel, 1.2–4 kW HMI, LED tubes' },
+    { label: 'Kicker', value: '135–160° off the camera axis, at head height' },
+    { label: 'Tools', value: 'Barn doors, flags, matte box, hazer, boom for rigging the light' },
+  ],
+  variants: [
+    {
+      name: 'Hair light',
+      text: 'A narrow beam from above and behind onto the top of the head, lighting only the hair. The standard of the Hollywood star portrait and the TV interview.',
+    },
+    {
+      name: 'Rim light',
+      text: 'An edge of light running all the way around the head, shoulders and arms. It usually needs a strong source placed almost directly behind the subject, hidden from the lens by the body.',
+    },
+    {
+      name: 'Kicker',
+      text: 'Rakes in from behind on one side, lower than a hair light, laying a streak of light on the cheekbone and jaw. Common in action scenes, night scenes and on angular faces.',
+    },
+    {
+      name: 'The sun as backlight',
+      text: 'Turn the setup so the actor has their back to the sun, with the face in shade and filled with a bounce board. An approach to exteriors dating back to the silent era.',
+    },
+    {
+      name: 'Backlight through smoke',
+      text: 'A strong source shining through smoke or fog toward the camera turns the air into a volume of light. Associated with Spielberg, Ridley Scott and 1980s commercials.',
+    },
+  ],
+  examples: [
+    {
+      film: 'Casablanca',
+      year: 1942,
+      director: 'Michael Curtiz',
+      craft: 'Cinematography: Arthur Edeson',
+      scene: "Ilsa's close-ups in Rick's café: Ingrid Bergman's face is softly lit from the front, her eyes glistening, while a light behind her rims her hair and shoulders.",
+      why: 'This is classical studio star lighting in its finished form: the backlight separates her from the dark café and wraps the character in an idealizing glow, exactly the way Rick remembers her.',
+    },
+    {
+      film: 'Rashomon',
+      year: 1950,
+      director: 'Akira Kurosawa',
+      craft: 'Cinematography: Kazuo Miyagawa',
+      scene: 'The woodcutter walks deep into the forest. The camera tilts up and points straight at the sun flickering through the canopy, something cinematographers of the time still avoided.',
+      why: 'The sun becomes a giant backlight, and the leaves throw a flickering web of light and shadow over the character, foreshadowing a story in which no one sees the truth clearly. Miyagawa used mirrors to bounce sunlight back onto the faces.',
+    },
+    {
+      film: 'Close Encounters of the Third Kind',
+      year: 1977,
+      director: 'Steven Spielberg',
+      craft: 'Cinematography: Vilmos Zsigmond',
+      scene: 'Little Barry opens the front door in the middle of the night. A blazing orange light floods in through the doorway from outside, nearly swallowing the small figure looking out.',
+      why: 'Extremely strong backlight stands in for showing the UFO: the audience only knows there is something very large out there. Wondrous and frightening at once, this kind of light became a Spielberg signature.',
+    },
+    {
+      film: 'Blade Runner',
+      year: 1982,
+      director: 'Ridley Scott',
+      craft: 'Cinematography: Jordan Cronenweth',
+      scene: "Rachael sits through the Voight-Kampff test in Tyrell's office. Her cigarette smoke curls upward, glowing in a beam of light coming from behind.",
+      why: 'Backlight through smoke gives the space a visible density and keeps the face half revealed, half hidden, in tune with the question running through the whole film: is the person in front of you real.',
+    },
+    {
+      film: 'Casino',
+      year: 1995,
+      director: 'Martin Scorsese',
+      craft: 'Cinematography: Robert Richardson',
+      scene:
+        'Ace Rothstein walks among the gaming tables at the Tangiers. A hard beam from above and behind blows his hair and the shoulders of his suit out to white, while light bouncing off the tabletop fills his face.',
+      why: 'Richardson pushes the backlight far past correct exposure and turns it into a personal signature. The blown-out halo makes the characters look excessively glamorous, like the Las Vegas of the film itself.',
+    },
+    {
+      film: 'The Tree of Life',
+      year: 2011,
+      director: 'Terrence Malick',
+      craft: 'Cinematography: Emmanuel Lubezki',
+      scene: 'The mother plays with her sons on the lawn and in the house in the late afternoon. The wide-angle camera almost always faces the sun, which rims their hair and clothes.',
+      why: "Shooting into the sun keeps the light consistent through improvised scenes and bathes childhood memory in a glow like grace, the film's central theme.",
+    },
+  ],
+  history:
+    "In the early years, films were shot in direct sunlight or under light diffused evenly through glass roofs, producing flat images in which people stuck to the backdrop. Billy Bitzer, D. W. Griffith's cinematographer, is often credited with popularizing shooting against the sun in the 1910s: putting the sun behind the actors to make their hair glow, then using reflectors to bounce light back onto their faces.\n\nWhen studios moved onto enclosed stages with arc lamps and incandescent lights, backlight was standardized as the third lamp of three-point lighting in the 1920s. In black and white it solved a practical problem: separating dark hair from a dark background. The star system of [[classical-hollywood|classical Hollywood]] turned it into a sign of beauty; every leading lady had a glow on her hair no matter where the scene took place.\n\nFrom the 1960s, realist cinematographers such as [[nestor-almendros|Néstor Almendros]] rejected that sourceless hair light and kept backlight only when a window or lamp in the scene justified it. At the same time, another current pushed backlight into an effect: Spielberg and Ridley Scott blasted strong lights through smoke straight at the camera, and [[robert-richardson|Robert Richardson]] let it blow out deliberately. Today, with sensitive sensors, the sun placed behind the actor is the foundation of the natural-light approach pursued by [[emmanuel-lubezki|Emmanuel Lubezki]].",
+  milestones: [
+    { year: '1910s', text: "Billy Bitzer and D. W. Griffith popularize shooting against the sun with reflectors bouncing light onto the actors' faces." },
+    { year: '1920s', text: 'Hollywood studios standardize three-point lighting, and the backlight becomes a familiar lamp on the stage.' },
+    { year: '1950', text: "Rashomon points the camera straight at the sun through the leaves, breaking a taboo of the cinematographer's craft." },
+    { year: '1977', text: 'Close Encounters of the Third Kind uses an extremely strong backlight in place of showing the UFO.' },
+    { year: '1982', text: 'Blade Runner combines backlight with smoke and rain, defining the look of science fiction and commercials for the rest of the decade.' },
+    { year: '2011', text: 'The Tree of Life showcases a natural-light approach that keeps the camera facing the sun.' },
+  ],
+  artistry:
+    "The backlight is the least realistic lamp in the classic trio: in real life, a light source rarely happens to sit right behind our heads. That is exactly why it is the fingerprint of staging. In classical Hollywood, the glow on the hair told the audience: this is a star, look at her. John Alton, in Painting with Light, treated backlight and kicker as basic lights for creating depth in the black-and-white image.\n\nModern criticism sees it both ways. Used by formula, backlight makes every scene look the same and betrays the lighting logic of the space, which is what the generation of realist cinematographers rejected. Used with intent, it is one of the most powerful expressive tools there is: Spielberg's light behind the door, Cronenweth's glowing smoke and Richardson's blown-out halos all turn light into a character. The simple test is to ask what that source is in the world of the film, or what it is saying in place of dialogue.",
+  ratings: { difficulty: 2, impact: 3, ubiquity: 5, cost: 2 },
+  moods: ['elegance', 'romance', 'awe', 'mystery', 'dreamlike'],
+  related: [
+    { id: 'three-point-lighting', note: 'The backlight is the third lamp of this setup, after key and fill.' },
+    { id: 'silhouette', note: 'Drop the key and fill and keep only the light from behind, and backlight becomes silhouette.' },
+    { id: 'lens-flare', note: 'The direct consequence of backlight reaching the lens; it can be a mistake or a choice.' },
+    { id: 'magic-hour', note: 'The low sun at the end of the day is the softest and warmest natural backlight.' },
+    { id: 'natural-light', note: 'Natural-light shooting often puts the sun behind the actor to make the face easier to control.' },
+    { id: 'motivated-lighting', note: 'The cure for unmotivated backlight: give the rim a plausible source in the scene.' },
+    { id: 'low-key-lighting', note: 'Dark scenes need backlight or a kicker so the character does not dissolve into the black background.' },
+  ],
+  references: [
+    { title: 'Painting with Light', author: 'John Alton', year: 1949, kind: 'book' },
+    { title: 'Cinematography: Theory and Practice', author: 'Blain Brown', kind: 'book' },
+    { title: 'A Man with a Camera', author: 'Néstor Almendros', year: 1984, kind: 'book', note: 'A craft memoir setting out the principle of using only light with a plausible source.' },
+    { title: 'Backlighting (lighting design)', kind: 'wiki', url: 'https://en.wikipedia.org/wiki/Backlighting_(lighting_design)' },
+  ],
+} satisfies Technique;

@@ -1,0 +1,116 @@
+import type { Technique } from '../../../types';
+
+export default {
+  id: 'cowboy-shot',
+  category: 'shot-size',
+  name: 'Cowboy Shot',
+  nameVi: 'Cỡ cảnh cao bồi',
+  aliases: ['American shot', 'Plan américain'],
+  tagline: 'A frame cut at mid-thigh so the face and the gun on the hip share one image.',
+  definition:
+    'A cowboy shot frames a character from mid-thigh to the top of the head. The cut falls between the hip and the knee, touching no joint, just low enough to keep the holster, the hand hanging by the hip and the belt. The English name comes from the western, where the audience needs to see the gunfighter\'s eyes and the hand about to draw at the same time.\n\nIt is tighter than the [[medium-wide-shot]], which cuts around the knees, and wider than the [[medium-shot]], which cuts at the waist. The French term "plan américain" is often used for both the mid-thigh and the knee-level sizes. What makes a true cowboy shot is having something worth looking at hip-high: a gun, a sword, a fist, a briefcase, or simply the wide-legged stance of someone ready to act.',
+  purpose: [
+    'Connect intention to instrument: the eyes in the upper part of the frame and the weapon in the lower part form a complete sentence, and the audience waits for the hand to move.',
+    'Create a heroic stance: the upper body fills most of the frame, shoulders open, hips planted, and the character looks confident and ready.',
+    'Hold tension before the shooting starts: two people facing off at this size show the distance between hand and gun, which decides who lives.',
+    'Show off costume and props on the upper body: belt, armor, holster and badge all stay in frame.',
+  ],
+  whenToUse: [
+    'Standoffs, gunfights, the moment before a battle.',
+    'The iconic entrance of a character with a signature weapon or costume.',
+    'A character walking toward camera with their resolve already clear.',
+    'Standing dialogue scenes where the hands have something to do: holding a glass, turning a key, resting on a holster.',
+    'Avoid it when there is nothing worth seeing at hip level: a medium shot is cleaner then.',
+  ],
+  howTo: [
+    "Put the bottom edge of the frame at mid-thigh, about a hand's span below the holster or the tips of the hanging fingers. Don't cut across the hip joint and don't cut right at the knee.",
+    'Lower the camera to between hip and belly height (0.9–1.1 m) and tilt up slightly. The slight low angle makes the character more solid and larger, and brings the weapon closer to the lens.',
+    'On a Super 35 sensor: a 35mm lens at about 3 m, a 50mm at about 4.5 m. Leone and many westerns favored longer lenses (75–100mm) from a distance to compress the background behind the character.',
+    'Have the actor stand slightly angled or with feet shoulder-width apart, the hand a few centimeters from the holster. The hand must stay in frame for the whole shot.',
+    'In a standoff, shoot both sides at the same size, focal length and camera height so the two are evenly matched when intercut.',
+    'Combine in the classic order: a wide shot to set positions, a cowboy shot of each fighter, then progressively closer on hands and eyes.',
+    'On a tight budget: a lowered tripod and a 50mm lens are enough. What matters is the camera height and the cut point, not the gear.',
+  ],
+  pitfalls: [
+    'Cutting too high loses the holster or the hand, and the frame becomes an ordinary medium shot with no reason to exist.',
+    'Placing the camera at eye level and tilting down: the upper body gets squashed and the character loses their stature. Bring the camera down to hip height.',
+    'Using it for a character with nothing at hip level and no intention to act turns the frame into an empty pose.',
+    'Shooting the two sides of a standoff at different sizes or heights makes one of them look weaker by accident.',
+  ],
+  specs: [
+    { label: 'Cut point', value: 'Mid-thigh, below the holster or the fingertips' },
+    { label: 'Lens', value: '35–50mm; 75–100mm to compress the background' },
+    { label: 'Distance', value: '3–4.5 m with a 35–50mm lens (Super 35)' },
+    { label: 'Camera height', value: 'Hip to belly height, 0.9–1.1 m, tilted slightly up' },
+  ],
+  examples: [
+    {
+      film: 'High Noon',
+      year: 1952,
+      director: 'Fred Zinnemann',
+      craft: 'Cinematography: Floyd Crosby',
+      scene: 'Marshal Will Kane walks alone down the empty main street, looking for help before the gang arrives. The star on his chest and the gun on his hip share the frame.',
+      why: 'The frame holds both his anxious face and the gun he will have to use alone. Duty and fear appear in a single image.',
+    },
+    {
+      film: 'A Fistful of Dollars',
+      year: 1964,
+      director: 'Sergio Leone',
+      craft: 'Cinematography: Massimo Dallamano',
+      scene: 'The final showdown: the nameless stranger steps out of the smoke, poncho over his shoulders, and faces Ramón and his gang in the street.',
+      why: 'The mid-thigh frame shows the poncho hiding something at his chest and his hand near the holster. The audience waits for both secrets to be revealed at once.',
+    },
+    {
+      film: 'The Good, the Bad and the Ugly',
+      year: 1966,
+      director: 'Sergio Leone',
+      craft: 'Cinematography: Tonino Delli Colli',
+      scene:
+        'Three gunfighters stand in a triangle on the stone circle in the middle of Sad Hill cemetery. The film cuts between the three men, each seen from the thighs up with a hand hovering by his gun.',
+      why: "The cowboy shot is the middle step in a progression that tightens from wide shot to eyes. It is the moment the audience measures the distance from each man's hand to his gun.",
+    },
+    {
+      film: 'The Matrix',
+      year: 1999,
+      director: 'Lana Wachowski, Lilly Wachowski',
+      craft: 'Cinematography: Bill Pope',
+      scene: 'Neo decides to stop running and turns to face Agent Smith in a subway station. The two stand at opposite ends of the platform, hands by their hips, newspaper blowing past.',
+      why: "The science fiction film borrows the western's gunfight grammar wholesale. The mid-thigh frame tells the audience Neo is no longer the prey.",
+    },
+    {
+      film: 'Wonder Woman',
+      year: 2017,
+      director: 'Patty Jenkins',
+      craft: 'Cinematography: Matthew Jensen',
+      scene: "Diana climbs out of the trench and crosses no man's land, raising her shield and deflecting bullets with her bracelets as she advances.",
+      why: "The frame holds her determined face along with the shield, the armor and the sword on her back. The western's heroic stance is handed to a female warrior.",
+    },
+  ],
+  history:
+    'The thigh-to-knee frame appeared in American films around 1909–1910, when companies such as Vitagraph brought the camera closer to the actors than was customary. French filmmakers called it the "plan américain", the American shot. The popular explanation that the frame was born to include the cowboy\'s holster is a later shorthand: at first it was used in every genre, and the goal was simply to see the actors\' faces more clearly.\n\nEven so, the western is where it found its clearest reason to exist. In the films of John Ford, Howard Hawks and Anthony Mann from the 1930s to the 1950s, gunfighters were often shown from the thighs up because that was the smallest frame that could still hold both face and gun. The English name "cowboy shot" grew out of that practice.\n\nIn the 1960s, [[sergio-leone|Sergio Leone]] turned this size into a step in the gunfight ritual of the Italian western: wide shot, mid-thigh, face close-up, extreme close-ups of eyes and hands, all stretched out to Ennio Morricone\'s music. Since then, action films, superhero films and even science fiction have borrowed the frame whenever they need a heroic stance, even when what hangs at the hip is no longer a revolver.',
+  milestones: [
+    { year: 'c. 1909–1910', text: 'American films begin cutting actors between the thigh and the knee. The French name it the "plan américain".' },
+    { year: '1939', text: "John Ford's Stagecoach brings the western back into the ranks of major films, and the genre's visual grammar with it." },
+    { year: '1952', text: 'High Noon builds the whole film around the image of a lone marshal with a gun on his hip.' },
+    { year: '1964–1966', text: "Sergio Leone's Dollars trilogy makes the mid-thigh frame a step in the gunfight ritual." },
+    { year: '1999', text: 'The Matrix borrows the western gunfight frame for the showdown in a subway station.' },
+  ],
+  artistry:
+    "The cowboy shot is a clear example of a genre shaping a visual grammar of its own. In the western, it condenses the genre's whole moral code into one frame: man and weapon, conscience above, violence below. André Bazin, writing about the western, saw the genre as the epic form of American cinema, and the stance in the mid-thigh frame is the posture of that epic hero.\n\nThat power is also the trap. Because it is so tied to heroic imagery, the cowboy shot easily becomes a ready-made poster pose: a character standing with legs apart, gazing into the distance, for no reason in the story. Superhero films use it so much it has become a reflex. The best uses keep the original logic: there is something at hip level the audience is holding its breath for.",
+  ratings: { difficulty: 2, impact: 4, ubiquity: 3, cost: 1 },
+  moods: ['power', 'tension', 'energy'],
+  related: [
+    { id: 'medium-wide-shot', note: 'Cuts lower, around the knees, and leans more toward space and groups than weapons.' },
+    { id: 'medium-shot', note: 'Cuts at the waist: loses the holster and the hand, closer to the face.' },
+    { id: 'over-the-hip', note: "A standoff variant: the camera sits behind one gunfighter's hip, looking past the holster to the opponent." },
+    { id: 'hip-level', note: 'The familiar companion camera height, bringing the weapon closer to the lens.' },
+    { id: 'low-angle', note: 'Tilting up slightly from hip height makes the character more solid and imposing.' },
+    { id: 'extreme-close-up', note: "The final step in Leone's gunfight sequences: tightening from mid-thigh to the eyes." },
+  ],
+  references: [
+    { title: 'Film Style and Technology: History and Analysis', author: 'Barry Salt', kind: 'book', note: 'Origins of the American shot in the 1909–1913 period.' },
+    { title: 'What Is Cinema?', author: 'André Bazin', kind: 'book', note: 'Essays on the western.' },
+    { title: "The Filmmaker's Eye", author: 'Gustavo Mercado', year: 2010, kind: 'book' },
+    { title: 'American shot', kind: 'wiki', url: 'https://en.wikipedia.org/wiki/American_shot' },
+  ],
+} satisfies Technique;

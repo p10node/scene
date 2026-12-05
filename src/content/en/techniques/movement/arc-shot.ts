@@ -1,0 +1,153 @@
+import type { Technique } from '../../../types';
+
+export default {
+  id: 'arc-shot',
+  category: 'movement',
+  name: 'Arc Shot',
+  nameVi: 'Cú máy vòng cung',
+  aliases: ['Orbit shot', '360-degree shot', 'Circular tracking shot', 'Hero shot'],
+  tagline: 'The camera circles the character like a satellite while the whole world behind them slides across the frame.',
+  definition:
+    'An arc shot is a move in which the camera travels along a circular path around the subject, lens always aimed at the center. The subject stays more or less fixed in position and size within the frame, while the background slides past behind them in the opposite direction. The arc can be as small as 30–90° to change the angle in the middle of a dialogue scene, or it can close into a full 360° orbit, sometimes repeated for several revolutions.\n\nDo not confuse it with a [[pan]]: in a pan the camera stays put and rotates on its own axis to sweep the space; in an arc it leaves its position and rotates around the character. It also differs from an ordinary [[tracking-shot]], which runs in a straight line parallel to the action. Because the distance to the subject never changes, the arc shot makes the character feel like the axis around which everything turns.',
+  purpose: [
+    'Make the character the center of the world: everything revolves around them, so the moment is marked as important, whether it is a kiss, a vow or someone getting back on their feet after a fight.',
+    'Convey intoxication and vertigo: the background spins while two faces hold still, recreating the “world is spinning” sensation of love, alcohol or panic.',
+    'Lay out the whole space and its relationships: one pass around a dinner table shows each face in turn, who sits next to whom, who looks at whom, without a cut.',
+    'Tighten the noose: the circular path suggests being surrounded and hunted, which suits a character who is being cornered.',
+    'Build a heroic pose: a low-angle arc combined with slow motion turns a simple gesture into an iconic moment.',
+  ],
+  whenToUse: [
+    'An emotional climax between two people: a kiss, a dance, a reunion, when you want time to seem to stop around them.',
+    'A group seated around a table or standing in a circle, when you need to introduce several characters in one continuous beat.',
+    'The moment a character makes a decision, or a team assembles before a battle.',
+    'Scenes where a character is surrounded, interrogated, or spinning around looking for a way out.',
+    'Avoid it in ordinary dialogue scenes just to “make it pretty”: circular movement is very easy to spot and quickly turns into a cliché.',
+  ],
+  howTo: [
+    'Choose the arc: 30–90° to quietly switch sides, 180° to reverse the relationship between two characters, 360° for a peak moment. Decide the direction of travel and the end point in advance.',
+    "Lay curved track into a circle with a radius of 2–4 m around the actor's mark and put the dolly on it. The more even the radius, the steadier the subject's focus and size.",
+    'Use a 25–40mm lens if you want the background to slide visibly and show plenty of space; use 50–85mm if you want the background to smear into streaks behind the face. T2.8–T4 is about right.',
+    'Solve the biggest problem of a 360° move: the camera sees in every direction. Rig lights from the ceiling or rely on practicals in the scene, hide stands, and have the crew and boom operator walk around behind the camera.',
+    "Set the speed: 20–40 seconds per revolution for a romantic scene, 8–15 seconds for a dizzying one. To double the speed, put the actors on a turntable rotating against the camera's direction.",
+    'Block the actors so their faces are not hidden for too long: with two people facing each other, one of them will have their back to camera every half turn, so use that moment as an accent.',
+    'Without circular track: use a Steadicam or gimbal, chalk a circle on the floor and side-step along it, keeping one point on the actor at the center of frame.',
+    "Wide exteriors: a drone's orbit mode flies around a locked point automatically, at a radius of 10–50 m.",
+  ],
+  pitfalls: [
+    "Lights, crew or the camera's shadow in shot because someone forgot that a 360° move has no “behind the camera”. Rehearse the full circle on a monitor before rolling.",
+    "Spinning too fast or for too many revolutions makes the audience dizzy and pulls them out of the scene's emotion.",
+    "Cutting in the middle of the arc confuses the 180-degree line: after an arc, the characters' left-right positions may have flipped, and the axis has to be re-established for the following setups.",
+    'An uneven radius (especially on a gimbal) makes the subject drift in the frame and the focus breathe.',
+    'Using it as the default for every group scene and every kiss: the move loses meaning when it is not tied to a turn in the story.',
+  ],
+  specs: [
+    { label: 'Equipment', value: 'Dolly on circular track, Steadicam, gimbal or drone' },
+    { label: 'Radius', value: '2–4 m for interiors; 10–50 m with a drone' },
+    { label: 'Lens', value: '25–40mm (to show space) or 50–85mm (soft background)' },
+    { label: 'Speed', value: '8–40 seconds per revolution depending on the emotion' },
+    { label: 'Arc', value: '30–90° (angle change), 180° (reversal), 360° (climax)' },
+  ],
+  variants: [
+    {
+      name: 'Short arc',
+      text: 'The camera slides 30–90° around the character during a dialogue scene to move from profile to frontal, or from one person to the other. Discreet, almost nobody notices.',
+    },
+    {
+      name: '360° orbit',
+      text: 'One or more full revolutions around the subject. Associated with Michael Ballhaus and Brian De Palma, usually reserved for kisses, dances and round tables.',
+    },
+    {
+      name: 'Hero shot',
+      text: "A low-angle arc shot in slow motion as the character rises or looks up in the middle of the frame. Michael Bay's signature since Bad Boys (1995).",
+    },
+    {
+      name: 'Turntable',
+      text: 'The actors stand on a turntable with a projected background behind them, or the camera runs in the opposite direction. This is how Hitchcock did the kiss in Vertigo and De Palma the dance in Carrie.',
+    },
+    {
+      name: 'Drone orbit',
+      text: 'A drone circles a pre-locked point, often used for a character standing on a mountaintop, a rooftop or the bow of a ship.',
+    },
+  ],
+  examples: [
+    {
+      film: 'Vertigo',
+      year: 1958,
+      director: 'Alfred Hitchcock',
+      craft: 'Cinematography: Robert Burks',
+      scene:
+        'Judy steps out transformed into Madeleine and Scottie takes her in his arms. The camera seems to circle the couple completely, and the hotel room behind them dissolves into the stable at the mission, then returns.',
+      why: 'The two actors stood on a turntable in front of a rear-projection screen. The rotation merges the present with memory: Scottie kisses a living woman while embracing a dead one.',
+    },
+    {
+      film: 'Martha',
+      year: 1974,
+      director: 'Rainer Werner Fassbinder',
+      craft: 'Cinematography: Michael Ballhaus',
+      scene: 'Martha and Helmut pass each other for the first time. The camera runs a full 360° around them just as both of them turn to look back at each other.',
+      why: "A few seconds' encounter becomes destiny. The move made Ballhaus famous; he later took it to Hollywood, where it came to be called the “Ballhaus circle”.",
+    },
+    {
+      film: 'Carrie',
+      year: 1976,
+      director: 'Brian De Palma',
+      craft: 'Cinematography: Mario Tosi',
+      scene: 'Carrie dances with Tommy at the prom. The camera circles them faster and faster, the hall lights smearing into streaks behind them.',
+      why: "The actors stood on a rotating platform turning against the camera, doubling the speed. Carrie's first taste of happiness is giddy to the point of dizziness, and the audience knows it is about to shatter.",
+    },
+    {
+      film: 'Reservoir Dogs',
+      year: 1992,
+      director: 'Quentin Tarantino',
+      craft: 'Cinematography: Andrzej Sekuła',
+      scene: 'Eight men sit around a breakfast table talking about pop songs and tipping. The camera slowly circles behind them, black suit jackets repeatedly wiping across the frame.',
+      why: 'The circle introduces the whole gang without favoring anyone and puts the audience in the position of an eavesdropper walking around the table. Nobody knows yet that one of them is an undercover cop.',
+    },
+    {
+      film: 'Bad Boys',
+      year: 1995,
+      director: 'Michael Bay',
+      craft: 'Cinematography: Howard Atherton',
+      scene: 'Mike and Marcus slowly rise to their feet while the camera, low to the ground, swings around them in slow motion, the sky turning behind them.',
+      why: 'Low angle plus circular path plus slow motion turns two detectives into monuments. Bay repeated the formula in almost every film that followed.',
+    },
+    {
+      film: 'The Avengers',
+      year: 2012,
+      director: 'Joss Whedon',
+      craft: 'Cinematography: Seamus McGarvey',
+      scene: 'In the middle of the battle of New York, six superheroes stand back to back in a circle on a ruined street. The camera flies one full circle around the team.',
+      why: 'It is the first time all six characters share one frame after an entire run of solo films. The orbit gives each of them a frontal beat and declares that they have become a single unit.',
+    },
+  ],
+  history:
+    "As long as cameras weighed dozens of kilos and ran on straight track, a full circle around an actor was a hard problem. In 1958 Hitchcock solved it in Vertigo by inverting the problem: the camera stayed still, the two actors kissed on a turntable, and the background was a prefilmed 360° pan projected on a screen behind them. In the 1960s lighter cameras let the operator run the circle on foot: at the end of A Man and a Woman (1966), Claude Lelouch handheld the camera around the lovers embracing on a station platform.\n\nThe man who turned the circle into a signature was cinematographer Michael Ballhaus. In Fassbinder's Martha (1974) he joined track into a closed ring and ran a full 360° around two characters; in America he repeated it around the piano in The Fabulous Baker Boys (1989). In the same period, [[brian-de-palma|Brian De Palma]], Hitchcock's spiritual disciple, put the orbit into Obsession, Carrie (both 1976) and Body Double (1984) as a way of quoting Vertigo. The arrival of the [[steadicam]] in the mid-1970s meant circling no longer required track.\n\nFrom the 1990s the circle split into two branches. Tarantino used it slow and cold around the breakfast table in Reservoir Dogs (1992); Michael Bay used it low and fast, with slow motion, in Bad Boys (1995) and made it the action genre's “hero shot” formula. [[bullet-time]] in The Matrix (1999) was the extreme step: an orbit around a frozen instant. Today virtual cameras in CGI films and automatic orbit modes on drones have reduced a 360° circle to the press of a button.",
+  milestones: [
+    { year: '1958', text: 'Vertigo: a 360° kiss achieved with a turntable and rear projection.' },
+    { year: '1966', text: 'A Man and a Woman: Claude Lelouch runs the handheld camera around the lovers on a station platform.' },
+    { year: '1974', text: 'Martha: Michael Ballhaus runs a dolly a full circle on round track, beginning the “Ballhaus circle”.' },
+    { year: '1976', text: 'Carrie: De Palma has the camera and a rotating platform turn in opposite directions in the prom scene.' },
+    { year: '1992', text: 'Reservoir Dogs opens with a slow circle around a breakfast table, becoming the template for group scenes around a table.' },
+    { year: '1995', text: 'Bad Boys: Michael Bay defines the low-angle, slow-motion hero shot.' },
+    { year: '2010s', text: 'Drones and gimbals gain automatic orbit modes; virtual cameras in superhero films circle without limits.' },
+  ],
+  artistry:
+    "A circle is a closed shape, so the arc shot carries a meaning a straight line does not: completeness, destiny, or no way out. The best uses all exploit exactly one of those three meanings. Hitchcock and De Palma use the circle as a trance: the character believes they are at the height of happiness while the frame already foretells the collapse. Ballhaus uses it to say that two people have just been locked together.\n\nThe downside is that this move draws enormous attention to itself. Michael Bay's hero shot has been parodied so often that it has become a joke in its own right, and the orbit around a group of heroes is an overfamiliar image of the blockbuster. Critics often distinguish a motivated arc (the space, the relationship or the mood genuinely shifts) from a decorative arc that merely adds movement to a scene lacking substance. A simple test: if the scene loses nothing when the camera stands still, the circle is superfluous.",
+  ratings: { difficulty: 3, impact: 4, ubiquity: 4, cost: 3 },
+  moods: ['romance', 'power', 'energy', 'tension'],
+  related: [
+    { id: 'pan', note: 'Easily confused: a pan rotates the camera on its own axis, an arc moves the camera around the subject.' },
+    { id: 'tracking-shot', note: 'An arc is a tracking shot that runs on a curve instead of a straight line.' },
+    { id: 'steadicam', note: 'Makes it possible to circle an actor without laying circular track.' },
+    { id: 'bullet-time', note: 'The extreme version: an orbit around a nearly frozen instant using a camera array.' },
+    { id: 'drone-shot', note: "A drone's orbit mode is an arc shot on a landscape scale." },
+    { id: '180-degree-rule', note: 'An arc is a legitimate way to cross the line within the shot, but the following coverage must be cut to the new axis.' },
+    { id: 'slow-motion', note: "The hero shot's familiar partner: slow motion stretches the moment the circle is glorifying." },
+  ],
+  references: [
+    { title: 'Cinematography: Theory and Practice', author: 'Blain Brown', kind: 'book' },
+    { title: 'Film Directing Shot by Shot', author: 'Steven D. Katz', year: 1991, kind: 'book', note: 'The section on camera movement along curves and staging around a table.' },
+    { title: 'Michael Bay: What Is Bayhem?', author: 'Every Frame a Painting', year: 2014, kind: 'video', note: "A breakdown of how Michael Bay's hero shot is built." },
+    { title: 'Arc shot', kind: 'wiki', url: 'https://en.wikipedia.org/wiki/Arc_shot' },
+  ],
+} satisfies Technique;

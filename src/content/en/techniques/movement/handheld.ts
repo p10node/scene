@@ -1,0 +1,152 @@
+import type { Technique } from '../../../types';
+
+export default {
+  id: 'handheld',
+  category: 'movement',
+  name: 'Handheld',
+  nameVi: 'Máy cầm tay',
+  aliases: ['Hand-held camera', 'Shaky cam', 'Queasy cam'],
+  tagline: "The frame breathes and trembles with the operator's body, as if someone were standing right there in the scene.",
+  definition:
+    'Handheld is a way of shooting in which the operator holds the camera in their hands or rests it on their shoulder, without a tripod, dolly or any stabilizing system. Every movement of the body goes straight into the image: the frame bobs with each step, trembles slightly with each breath, and its edges drift and correct constantly as the operator follows the actors. The amount of shake ranges from almost imperceptible to violent, deliberately chaotic jolting, usually called shaky cam.\n\nUnlike the [[steadicam]], which also lets the camera follow people but cancels out the shake so the image glides, handheld keeps the trace of the human being behind the lens. Unlike a [[static-shot]] on sticks, it is never completely still. That very imperfection is the content: audiences read it as a sign of documentary, of something really happening.',
+  purpose: [
+    'Create a documentary feel: audiences are used to shaky images in news and documentaries, so they automatically take them as real and unstaged.',
+    'Pull the viewer into the scene: the camera reacts like someone who is present, startling, glancing back, stepping away, so the audience feels they are standing there too.',
+    "Transmit unease and chaos: an unstable frame tenses the viewer's body before the story has supplied a reason.",
+    'Give the actors freedom: with no hard marks and no fixed track, actors can move on instinct while the camera goes looking for them.',
+    'Build intimacy: a shoulder-mounted camera at 1 m, trembling faintly with each breath, gives a closeness that a tripod frame lacks.',
+  ],
+  whenToUse: [
+    'Battles, chases, brawls, riots: situations the characters cannot control.',
+    'Family drama, arguments and psychological crises that need roughness and spontaneity in the performances.',
+    'Mockumentary, found footage, or any scene that wants to borrow the credibility of documentary images.',
+    'Small crews, cramped real locations, tight schedules: handheld is the fastest setup and fits anywhere.',
+    'Avoid it for scenes that need solemnity and control, or when precise composition is part of the meaning.',
+  ],
+  howTo: [
+    'Decide the level of shake before shooting and keep it consistent: a gentle “breathing” for intimacy, visible steps for following, hard jolts for chaos. Set it down as a rule for the whole film.',
+    'Balance the camera on the shoulder: body, battery and handgrips must balance front to back, with 7–12 kg in total being the easiest to hold. A camera that is too light produces fine jitter that looks worse than a heavy one.',
+    'Use a 24–40mm lens. Wide lenses swallow some of the shake and let you get within 0.8–1.5 m; anything over 85mm amplifies every movement and should be used only on purpose.',
+    'Stance: elbows tucked into the ribs, knees slightly bent, walk heel to toe, breathe slowly. When standing still, lean your back against a wall or sit on an apple box.',
+    'Agree on loose blocking: the actors know the zone they can move in, the operator knows the rhythm of the scene. The focus puller pulls wirelessly from a monitor because the distance changes constantly.',
+    'For a harsh, combat look: close the shutter to 90° or 45° so each frame is crisp and motion becomes staccato.',
+    'Long shooting days: use a back-support rig (Easyrig) or rest the camera on a sandbag to keep the breathing of handheld without exhausting the operator.',
+    'Turn off or reduce electronic stabilization if you want to keep the genuine shake; overdone digital stabilization creates warped, floating images that look very fake.',
+  ],
+  pitfalls: [
+    'Using shake to cover weak staging: the audience cannot follow who is hitting whom or who is standing where. Shaky cam only works when the geography of the scene is still readable.',
+    'Fine, high-frequency jitter from a camera that is too light or held with the wrists. Add weight, use the shoulder, and move with the whole body.',
+    'Handholding a telephoto lens for long scenes makes viewers seasick, especially on a big screen.',
+    'Inconsistent levels of shake between shot sizes in one sequence cut together as a mess rather than as energy.',
+    'Forgetting the horizon: handheld still needs a level frame, and unintended tilt looks like a mistake rather than a style.',
+  ],
+  specs: [
+    { label: 'Equipment', value: 'Shoulder-mounted camera with handgrips and shoulder pad; Easyrig for long days' },
+    { label: 'Comfortable weight', value: '7–12 kg, balanced front to back on the shoulder' },
+    { label: 'Lens', value: '24–40mm; avoid over 85mm unless deliberate' },
+    { label: 'Distance', value: '0.8–2 m to the actor' },
+    { label: 'Shutter', value: '180° (natural); 90° or 45° for a harsh look' },
+  ],
+  variants: [
+    {
+      name: '“Breathing” handheld',
+      text: 'A shoulder-mounted camera that is almost still, drifting only slightly with the breath. Used for dialogue and intimate close-ups, where the audience senses life without noticing the camera.',
+    },
+    {
+      name: 'Shaky cam',
+      text: "Heavy shake, jolts, hurried pans, usually combined with fast cutting. Associated with Paul Greengrass's Bourne films and the landing sequence in Saving Private Ryan.",
+    },
+    {
+      name: 'Observational vérité',
+      text: 'The camera follows unstaged events, zooming and reframing while rolling, inherited from the direct cinema documentaries of the 1960s.',
+    },
+    {
+      name: 'Found footage',
+      text: 'The camera is a real object within the story, held by a character. Every shake, focus miss and dropped camera has an in-story reason, as in The Blair Witch Project (1999).',
+    },
+    {
+      name: 'Assisted handheld',
+      text: 'The camera hangs from an Easyrig, rests on a sandbag or is mounted on a soft arm, keeping the organic quality while reducing vertical bounce and sparing the operator.',
+    },
+  ],
+  examples: [
+    {
+      film: 'Breathless',
+      year: 1960,
+      director: 'Jean-Luc Godard',
+      craft: 'Cinematography: Raoul Coutard',
+      scene: 'Michel and Patricia stroll down the Champs-Élysées among real passersby. Coutard holds a Cameflex while sitting in a cart pushed backward ahead of the two actors.',
+      why: 'No track, no lights, no closed street: the film looks as if it were snatched from the sidewalk. That casualness became a manifesto for a light, free cinema.',
+    },
+    {
+      film: 'The Battle of Algiers',
+      year: 1966,
+      director: 'Gillo Pontecorvo',
+      craft: 'Cinematography: Marcello Gatti',
+      scene: 'Demonstrations and raids in the Casbah are shot in grainy black and white, the handheld camera jostling in the crowd, the frame knocked askew.',
+      why: 'The images looked so much like newsreel that the release carried a note stating that not a single foot of documentary footage was used. Handheld here is a strategy of persuasion.',
+    },
+    {
+      film: 'Festen',
+      year: 1998,
+      director: 'Thomas Vinterberg',
+      craft: 'Cinematography: Anthony Dod Mantle',
+      scene: "The father's 60th birthday party. A tiny digital video camera weaves around the banquet table, catching each reaction when the son stands up to make his accusation.",
+      why: 'The Dogme 95 rules required the camera to be handheld. The image looks like a home video, which makes the exposed secret all the more naked.',
+    },
+    {
+      film: 'Saving Private Ryan',
+      year: 1998,
+      director: 'Steven Spielberg',
+      craft: 'Cinematography: Janusz Kamiński',
+      scene: 'The landing on Omaha Beach. The handheld camera runs low across the sand with the soldiers, water and blood splashing the lens, the frame jolting with every explosion.',
+      why: 'Kamiński closed the shutter to 45° and 90° and stripped the lens coatings so the image would resemble combat newsreel. The audience is not allowed to watch the battle from a distance; they are thrown into the middle of it.',
+    },
+    {
+      film: 'The Bourne Ultimatum',
+      year: 2007,
+      director: 'Paul Greengrass',
+      craft: 'Cinematography: Oliver Wood',
+      scene:
+        'Bourne guides a journalist through a packed Waterloo station, evading surveillance teams. The shoulder-mounted camera stays close, whipping between faces, long lenses snatching shots through the crowd.',
+      why: 'The frame is as panicked as the hunted man himself. The style shaped a decade of action films, and also provoked the fiercest debate over shaky cam.',
+    },
+  ],
+  history:
+    "Silent-era cameras were small, so handholding was nothing unusual: Karl Freund strapped the camera to his chest to film the drunken spell in The Last Laugh (1924), and Abel Gance sent the camera hurtling into the snowball fight in Napoléon (1927). Sound put an end to that period. Cameras had to be wrapped in soundproof blimps weighing dozens of kilos, and throughout the [[classical-hollywood|classical Hollywood]] era they were all but nailed to tripods and dollies. The exception was the World War II combat cameramen with their compact Arriflex 35s and Eyemos; their shaky images taught audiences that shake means real.\n\nThe turning point came around 1960. Quiet 16mm cameras and Nagra sync sound recorders allowed two people to follow events: Primary (1960) by Robert Drew's team and Jean Rouch's Chronicle of a Summer (1961) opened the way to [[cinema-verite]]. At the same time the [[french-new-wave|French New Wave]] brought the handheld camera into fiction, with [[raoul-coutard|Raoul Coutard]] shouldering a Cameflex to shoot Breathless. John Cassavetes in America, and then the [[new-hollywood]] generation, took up that language, especially once the Arriflex 35BL and Panaflex of the early 1970s made it possible to shoulder the camera while still recording sync sound.\n\nIn the 1990s handheld became both a manifesto and a fashion. [[dogme-95]] made handholding mandatory; television series such as NYPD Blue brought shaky images into the living room; The Blair Witch Project (1999) built an entire genre out of a home video camera. Saving Private Ryan and the Bourne films made shaky cam the standard for 2000s action cinema, triggering a backlash from audiences and critics. From around 2013, cheap gimbals made smooth images the default, and handheld returned to being a deliberate choice.",
+  milestones: [
+    { year: '1924', text: "The Last Laugh: Karl Freund straps the camera to his body to film a drunk character's point of view." },
+    { year: '1937', text: 'The Arriflex 35 is introduced, a reflex-viewing 35mm camera compact enough to handhold, later carried by cameramen to the front.' },
+    { year: '1960', text: 'Primary and Breathless: the handheld camera changes the direction of documentary and fiction at the same moment.' },
+    { year: '1966', text: 'The Battle of Algiers recreates history with faux-newsreel images.' },
+    { year: '1995', text: 'The Dogme 95 manifesto stipulates that the camera must be handheld.' },
+    { year: '1998', text: 'Saving Private Ryan sets a new standard for combat scenes with handheld camera and a narrow shutter.' },
+    { year: '2000s', text: 'The Bourne films popularize shaky cam in action cinema; the debate over excessive shake erupts.' },
+  ],
+  artistry:
+    'Handheld is the technique most closely tied to an ethical stance. For the practitioners of cinéma vérité, the New Wave and Dogme 95, abandoning the tripod meant abandoning the artifice of the studio, a commitment that the camera would follow life rather than make life perform for it. André Bazin did not write about handheld, but his ideal of respect for reality underpins that way of thinking.\n\nThe paradox is that this “real” effect is entirely a convention: the human eye does not shake when we walk, only the camera does. Once shaky cam became a formula, audiences recognized it as a style like any other, and many critics, David Bordwell among them, pointed out that shake plus fast cutting often conceals impoverished staging rather than creating energy. The best handheld practitioners, from Coutard to the Dardenne brothers, share one trait: the camera shakes, but it always knows what it is looking at.',
+  ratings: { difficulty: 2, impact: 4, ubiquity: 5, cost: 1 },
+  moods: ['realism', 'chaos', 'energy', 'intimacy', 'tension'],
+  related: [
+    { id: 'steadicam', note: 'Also follows the actors but cancels the shake; choosing between them means choosing between glide and grit.' },
+    { id: 'static-shot', note: 'The opposite pole: a frame locked on a tripod, under total control.' },
+    { id: 'follow-shot', note: "A handheld camera trailing the back of a character's neck is the Dardenne brothers' formula." },
+    { id: 'whip-pan', note: 'The whip pan is a reflex move of handheld when switching between two characters.' },
+    { id: 'crash-zoom', note: 'Often paired in the mockumentary style: the camera shakes and zooms hastily to “catch” a detail.' },
+    { id: 'shutter-angle', note: 'A narrow 45–90° shutter makes handheld movement harsh and staccato, as in Saving Private Ryan.' },
+    { id: 'long-take', note: 'Handheld makes it possible to extend a shot on a real location without track.' },
+  ],
+  references: [
+    { title: 'Film Art: An Introduction', author: 'David Bordwell & Kristin Thompson', kind: 'book' },
+    { title: 'Cinematography: Theory and Practice', author: 'Blain Brown', kind: 'book' },
+    {
+      title: 'Cinéma Vérité: Defining the Moment',
+      author: 'Peter Wintonick',
+      year: 1999,
+      kind: 'film',
+      note: 'A documentary about the generation of lightweight cameras and sync sound in the 1960s.',
+    },
+    { title: 'Hand-held camera', kind: 'wiki', url: 'https://en.wikipedia.org/wiki/Hand-held_camera' },
+    { title: 'Shaky camera', kind: 'wiki', url: 'https://en.wikipedia.org/wiki/Shaky_camera' },
+  ],
+} satisfies Technique;

@@ -1,0 +1,126 @@
+import type { GlossaryTerm } from '../types';
+
+export default [
+  {
+    term: 'Tripod',
+    vi: 'Chân máy',
+    def: 'Giá ba chân đỡ máy quay, trong nghề thường gọi là sticks. Chân máy điện ảnh có hai cỡ chính là chân cao (standard legs) và chân thấp (baby legs); đầu chân dạng bát cầu 100 mm, 150 mm hoặc mặt phẳng Mitchell để lắp đầu máy.',
+    group: 'grip',
+    see: ['static-shot', 'pan', 'tilt'],
+  },
+  {
+    term: 'Fluid head',
+    vi: 'Đầu dầu',
+    def: 'Đầu máy dùng lớp dầu nhớt trong khớp xoay để hãm chuyển động, cho cú pan và tilt êm, đều tay. Người bấm máy chỉnh độ hãm (drag) và lực cân bằng (counterbalance) theo trọng lượng máy; đây là loại đầu thông dụng nhất hiện nay.',
+    group: 'grip',
+    see: ['pan', 'tilt'],
+  },
+  {
+    term: 'Geared head',
+    vi: 'Đầu bánh răng',
+    def: 'Đầu máy điều khiển bằng hai tay quay, một cho pan và một cho tilt, truyền động qua bánh răng. Chuyển động rất mượt, lặp lại chính xác và chịu được máy nặng, nhưng cần luyện tập lâu mới thuần; Arrihead và Panahead là hai dòng kinh điển.',
+    group: 'grip',
+    see: ['pan', 'tilt'],
+  },
+  {
+    term: 'Dolly',
+    def: 'Xe đẩy chở máy quay và người bấm máy, chạy trên đường ray (track) hoặc trên sàn phẳng bằng bánh cao su, do dolly grip đẩy. Dolly trường quay như Chapman PeeWee hay Fisher 10 có tay nâng thuỷ lực để đổi độ cao máy ngay trong cảnh. Ray gồm các đoạn thẳng và cong ghép lại, kê cân bằng nêm gỗ và apple box.',
+    group: 'grip',
+    see: ['dolly-in', 'dolly-out', 'tracking-shot', 'dolly-zoom'],
+  },
+  {
+    term: 'Slider',
+    def: 'Thanh ray ngắn, thường dài khoảng 0,6 đến 1,5 m, đặt trên chân máy hoặc mặt bàn, cho máy trượt một đoạn ngắn theo đường thẳng. Dựng nhanh, một người thao tác được, hợp với chuyển động nhẹ khi không đủ chỗ hoặc thời gian trải ray dolly.',
+    group: 'grip',
+    see: ['tracking-shot', 'dolly-in'],
+  },
+  {
+    term: 'Jib',
+    def: 'Cần cẩu nhỏ dạng đòn bẩy: máy ở một đầu, đối trọng ở đầu kia, xoay quanh một trục đặt trên chân hoặc trên dolly. Jib nâng hạ và quét máy trong tầm vài mét; người bấm máy đứng cạnh thao tác trực tiếp hoặc điều khiển qua đầu remote.',
+    group: 'grip',
+    see: ['crane-shot', 'pedestal'],
+  },
+  {
+    term: 'Crane',
+    vi: 'Cẩu',
+    def: 'Tay đòn dài có đối trọng, đưa máy quay lên cao nhiều mét hoặc vươn qua địa hình mà dolly không tới được. Cẩu đời cũ chở cả người bấm máy và focus puller ngồi trên bệ; cẩu hiện nay chủ yếu mang đầu remote điều khiển từ dưới đất.',
+    group: 'grip',
+    see: ['crane-shot', 'establishing-shot'],
+  },
+  {
+    term: 'Technocrane',
+    def: 'Cẩu có tay đòn ống lồng, thò ra thụt vào được ngay trong lúc quay, với máy gắn trên đầu remote ổn định. Nhờ đổi được độ dài tay, máy có thể đi đường thẳng, luồn qua khung cửa hoặc bù quỹ đạo vòng cung của cẩu thường; các cỡ phổ biến dài từ 15 đến 50 feet.',
+    group: 'grip',
+    see: ['crane-shot', 'long-take'],
+  },
+  {
+    term: 'Steadicam',
+    def: 'Hệ ổn định máy quay do Garrett Brown phát minh, ra mắt giữa thập niên 1970: máy đặt trên một trụ cân bằng (sled), nối với cánh tay lò xo gắn vào áo giáp của người vận hành. Cánh tay cô lập máy khỏi nhịp bước chân, cho chuyển động trôi mượt mà vẫn đi được cầu thang, hành lang hẹp, đám đông.',
+    group: 'grip',
+    see: ['steadicam', 'garrett-brown', 'follow-shot', 'long-take'],
+  },
+  {
+    term: 'Gimbal',
+    def: 'Thiết bị ổn định điện tử dùng cảm biến con quay và ba mô-tơ không chổi than để giữ máy thăng bằng theo ba trục pan, tilt, roll. Loại cầm tay như DJI Ronin hay Freefly MoVI nhẹ và rẻ hơn Steadicam nhiều; đầu ổn định cỡ lớn cùng nguyên lý được gắn trên cẩu, ô tô, trực thăng và drone.',
+    group: 'grip',
+    see: ['steadicam', 'handheld', 'tracking-shot'],
+  },
+  {
+    term: 'Easyrig',
+    def: 'Bộ áo đai có cần vươn qua đầu người quay, treo máy bằng một sợi dây có lực kéo điều chỉnh được, dồn trọng lượng từ tay và vai xuống hông. Giúp quay handheld nhiều giờ ở tầm ngực hoặc tầm hông mà đỡ mỏi; nó chỉ đỡ tải chứ không ổn định hình như Steadicam.',
+    group: 'grip',
+    see: ['handheld', 'hip-level'],
+  },
+  {
+    term: 'C-stand',
+    def: 'Chân thép (century stand) có ba chân cao thấp khác nhau để xếp lồng nhiều chân sát nhau, kèm đầu kẹp (grip head) và tay vươn dài khoảng 1 m. Đây là món đồ đa dụng nhất của tổ grip: giữ flag, tấm tản sáng, tấm hắt, đèn nhỏ. Luôn xoay chân cao nhất về phía tải và chặn sandbag lên chân đó.',
+    group: 'grip',
+  },
+  {
+    term: 'Apple box',
+    def: 'Hộp gỗ chắc dùng để kê cao người, đồ đạc, ray dolly hoặc làm ghế ngồi. Bốn cỡ chuẩn dày lần lượt 8, 4, 2 và 1 inch, gọi là full, half, quarter và pancake.',
+    group: 'grip',
+  },
+  {
+    term: 'Sandbag',
+    vi: 'Bao cát',
+    def: 'Túi vải hai ngăn đựng cát hoặc bi thép, vắt lên chân đèn, C-stand, chân máy để chống đổ. Các cỡ thường dùng nặng khoảng 7, 11 và 16 kg (15, 25, 35 pound).',
+    group: 'grip',
+  },
+  {
+    term: 'Car mount',
+    def: 'Bộ gá gắn máy quay lên ô tô: giác hút, gá nắp ca-pô (hood mount), giá treo bên cửa (hostess tray), dùng cho các cảnh quay người lái hoặc hành khách trong lúc xe chạy. Mọi điểm gá đều phải có dây an toàn phụ, và cảnh xe chạy thật cần đoạn đường được kiểm soát.',
+    group: 'grip',
+  },
+  {
+    term: 'Process trailer',
+    def: 'Rơ-moóc sàn thấp chở chiếc xe đóng phim, được kéo bởi một xe đầu kéo có gắn máy quay, đèn và ê-kíp. Diễn viên chỉ giả vờ lái nên tập trung diễn được, còn chiếc xe trông vẫn gần đúng độ cao so với mặt đường; còn gọi là low loader.',
+    group: 'grip',
+    see: ['tracking-shot'],
+  },
+  {
+    term: 'Cable cam',
+    def: 'Hệ thống treo máy quay ổn định trên dây cáp căng giữa các điểm cao, điều khiển bằng tời và máy tính. Bản một dây chạy theo đường thẳng; bản bốn dây như Skycam (do Garrett Brown phát triển) hay Spidercam đưa máy bay tự do trong không gian ba chiều, quen thuộc ở truyền hình thể thao.',
+    group: 'grip',
+    see: ['aerial-shot', 'garrett-brown'],
+  },
+  {
+    term: 'Drone',
+    vi: 'Flycam',
+    def: 'Máy bay không người lái nhiều cánh quạt mang máy quay trên gimbal, điều khiển từ mặt đất, thường do hai người phối hợp: một lái, một điều khiển máy. Drone thay trực thăng và cẩu ở nhiều cảnh trên không tầm thấp; loại FPV nhỏ luồn được qua cửa sổ, hành lang. Bay quay phim phải tuân thủ quy định cấp phép bay của từng nước.',
+    group: 'grip',
+    see: ['drone-shot', 'aerial-shot', 'establishing-shot'],
+  },
+  {
+    term: 'High hat',
+    def: 'Đế gắn đầu máy bắt trên một tấm ván, dùng để đặt máy sát mặt đất hoặc lên mặt bàn, nóc xe, những chỗ chân máy không vào được. Bản thấp hơn nữa gọi là low hat.',
+    group: 'grip',
+    see: ['ground-level', 'low-angle', 'worms-eye-view'],
+  },
+  {
+    term: 'Dutch head',
+    def: 'Khớp phụ gắn giữa đầu máy và máy quay, thêm trục thứ ba để nghiêng máy sang trái hoặc phải quanh trục ống kính, tạo dutch angle hoặc đổi độ nghiêng ngay trong cảnh. Tilt plate là tấm đế nghiêng tương tự, dùng để chúc hoặc ngước máy quá giới hạn của đầu máy.',
+    group: 'grip',
+    see: ['dutch-angle', 'camera-roll'],
+  },
+] satisfies GlossaryTerm[];

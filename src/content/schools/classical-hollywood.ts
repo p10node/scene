@@ -1,0 +1,108 @@
+import type { School } from '../types';
+
+export default {
+  id: 'classical-hollywood',
+  name: 'Classical Hollywood Cinema',
+  nameVi: 'Điện ảnh Hollywood cổ điển',
+  period: '1917–1960',
+  region: 'Hoa Kỳ (Hollywood)',
+  tagline: 'Cú cắt vô hình, ánh sáng ba điểm và nhân vật có mục tiêu: một ngữ pháp kể chuyện chuẩn hoá đến mức khán giả không còn nhận ra nó.',
+  summary:
+    'Điện ảnh Hollywood cổ điển là cách gọi, được hệ thống hoá trong cuốn sách năm 1985 của David Bordwell, Janet Staiger và Kristin Thompson, cho phong cách và phương thức sản xuất thống trị phim Mỹ từ khoảng 1917 tới 1960. Đây không phải một phong trào có tuyên ngôn mà là một hệ thống: hàng nghìn bộ phim của các hãng lớn chia sẻ cùng một bộ quy tắc kể chuyện, được dạy và lặp lại cho tới khi trở thành ngữ pháp mặc định của điện ảnh thế giới.\n\nCốt lõi là sự trong suốt. Mọi lựa chọn hình ảnh phục vụ một câu chuyện nhân quả rõ ràng, xoay quanh nhân vật có mục tiêu, vượt chướng ngại và đi tới cái kết khép lại, thường kèm một tuyến tình cảm song song. Hệ thống [[continuity-editing|dựng liền mạch]] giữ không gian dễ hiểu: cảnh toàn định vị, [[180-degree-rule|quy tắc 180 độ]], đối đáp góc ngược, khớp hướng nhìn, cắt trên hành động. Khán giả theo dõi câu chuyện mà không nhận ra mình đang xem những mảnh phim được nối lại.\n\nHình ảnh được chau chuốt theo chuẩn trường quay: chiếu sáng ba điểm làm nổi gương mặt ngôi sao, bối cảnh dựng trong studio, nhạc nền giao hưởng dẫn dắt cảm xúc. Trong khuôn khổ chặt chẽ ấy, những đạo diễn như [[alfred-hitchcock|Alfred Hitchcock]], John Ford, Howard Hawks vẫn để lại dấu ấn cá nhân rõ rệt, điều mà giới phê bình Pháp về sau tôn vinh.',
+  context:
+    'Giữa thập niên 1910, ngành điện ảnh Mỹ dời trọng tâm từ bờ Đông về Los Angeles, nơi có nắng quanh năm, đất rẻ và địa hình đa dạng. Chiến tranh thế giới thứ nhất làm tê liệt các nền điện ảnh châu Âu, giúp phim Mỹ chiếm lĩnh thị trường toàn cầu. Đến thập niên 1920, các hãng lớn đã liên kết dọc: vừa sản xuất, vừa phát hành, vừa sở hữu chuỗi rạp. Thời hoàng kim của hệ thống studio có "Big Five" (MGM, Paramount, Warner Bros., 20th Century-Fox, RKO) và "Little Three" (Universal, Columbia, United Artists), mỗi hãng giữ ngôi sao, đạo diễn, biên kịch, quay phim theo hợp đồng dài hạn và làm phim như một dây chuyền phân công chặt.\n\nCông nghệ và luật lệ định hình phong cách. Phim nói ra đời với The Jazz Singer (1927), một thời gian buộc máy quay vào buồng cách âm và đẩy thoại lên trung tâm. Technicolor ba màu xuất hiện giữa thập niên 1930. Bộ Quy tắc sản xuất (Hays Code), soạn năm 1930 và được thực thi nghiêm từ 1934, kiểm soát nội dung tình dục, tội phạm, tôn giáo, buộc nhà làm phim nói gián tiếp qua hình ảnh. Hệ thống suy yếu sau phán quyết chống độc quyền United States v. Paramount Pictures (1948) buộc các hãng tách khỏi chuỗi rạp, cùng với sự cạnh tranh của truyền hình trong thập niên 1950.',
+  traits: [
+    'Cảnh mở bằng cảnh toàn định vị không gian, rồi tiến dần vào trung cảnh và cận cảnh khi kịch tính tăng, trước khi lùi ra để kết cảnh.',
+    'Dựng liền mạch theo trục 180 độ: đối đáp góc ngược, khớp hướng nhìn, cắt trên hành động, để cú cắt trôi qua mà khán giả không nhận ra.',
+    'Chiếu sáng ba điểm và ánh sáng ngôi sao: key light nặn khối gương mặt, back light tách tóc khỏi nền, cận cảnh nữ diễn viên thường quay qua kính khuếch tán.',
+    'Kể chuyện nhân quả xoay quanh nhân vật có mục tiêu rõ, có hạn chót, hai tuyến song song (công việc và tình yêu) và cái kết khép lại mọi câu hỏi.',
+    'Thời gian được nén bằng hoà tan, mờ dần và các chuỗi montage tóm tắt: lịch rơi, tít báo quay tròn, đoàn tàu lao qua bản đồ.',
+    'Nhạc nền giao hưởng gần như liên tục, nhân vật và địa điểm có chủ đề riêng theo lối leitmotif, do các nhà soạn nhạc như Max Steiner, Erich Wolfgang Korngold viết.',
+    'Bối cảnh dựng trong trường quay, kể cả nhiều cảnh ngoài trời; cảnh xe chạy quay trước màn chiếu hậu (rear projection), mọi yếu tố được kiểm soát để hình sạch và đẹp.',
+    'Thể loại rõ ràng như western, nhạc kịch, hài screwball, gangster, kinh dị, mỗi loại có quy ước hình ảnh và ngôi sao riêng mà khán giả nhận ra ngay.',
+  ],
+  techniques: [
+    { id: 'continuity-editing', note: 'Xương sống của phong cách: mọi quy tắc dựng nhằm giữ không gian, thời gian và hướng chuyển động mạch lạc qua các cú cắt.' },
+    { id: '180-degree-rule', note: 'Máy luôn ở một phía của trục giữa hai nhân vật, giữ hướng nhìn và vị trí trái phải ổn định suốt cảnh.' },
+    { id: 'shot-reverse-shot', note: 'Cách quay hội thoại chuẩn: cú máy qua vai lần lượt cho từng người, cắt theo nhịp thoại và phản ứng.' },
+    { id: 'eyeline-match', note: 'Nhân vật nhìn ra ngoài khung, cú sau cho thấy thứ họ nhìn, nối hai không gian thành một trong đầu khán giả.' },
+    { id: 'cutting-on-action', note: 'Cắt giữa một cử động, như đứng dậy hay mở cửa, để chuyển động che đi cú cắt.' },
+    { id: 'establishing-shot', note: 'Mỗi cảnh hoặc chuỗi cảnh mở bằng toàn cảnh toà nhà, thành phố hay căn phòng trước khi vào nhân vật.' },
+    { id: 'three-point-lighting', note: 'Hệ thống chiếu sáng chuẩn của trường quay: key, fill, back light cân đối để gương mặt rõ, có khối và tách khỏi nền.' },
+    { id: 'butterfly-lighting', note: 'Còn gọi là Paramount lighting: đèn chính đặt cao trước mặt, tạo bóng nhỏ dưới mũi, tôn gò má các ngôi sao nữ như Marlene Dietrich.' },
+    { id: 'dissolve', note: 'Chuyển cảnh chuẩn để báo thời gian trôi hoặc đổi địa điểm, là thành phần chính của các chuỗi montage tóm tắt.' },
+    { id: 'leitmotif', note: 'Nhạc nền gắn chủ đề cho nhân vật và nơi chốn, như chủ đề Tara mà Max Steiner viết cho Gone with the Wind.' },
+  ],
+  keyFilms: [
+    {
+      film: 'It Happened One Night',
+      year: 1934,
+      director: 'Frank Capra',
+      note: 'Hài screwball mẫu mực và là phim đầu tiên đoạt cả năm giải Oscar chính. Đối đáp nhanh, dựng liền mạch kín kẽ, nhịp kể hoàn toàn phục vụ cặp Clark Gable và Claudette Colbert.',
+    },
+    {
+      film: 'Stagecoach',
+      year: 1939,
+      director: 'John Ford',
+      note: 'Phim đầu tiên Ford quay ở Monument Valley, cân bằng cảnh toàn hùng vĩ với dựng hành động chặt trong cảnh truy đuổi xe ngựa. Theo nhiều tài liệu, Orson Welles xem đi xem lại phim này để học nghề trước khi làm Citizen Kane.',
+    },
+    {
+      film: 'Gone with the Wind',
+      year: 1939,
+      director: 'Victor Fleming',
+      note: 'Đỉnh cao của hệ thống do nhà sản xuất David O. Selznick điều hành: Technicolor ba màu, thiết kế tổng thể của William Cameron Menzies, nhạc Max Steiner. Phim cho thấy quyền lực của nhà sản xuất vượt cả đạo diễn trong hệ thống studio.',
+    },
+    {
+      film: 'Citizen Kane',
+      year: 1941,
+      director: 'Orson Welles',
+      note: 'Ra đời trong hệ thống RKO nhưng phá nhiều quy ước của nó: lấy nét sâu của Gregg Toland, trần nhà lộ trong khung, kết cấu hồi tưởng qua nhiều người kể. Phim cho thấy biên độ sáng tạo mà hệ thống studio vẫn có thể dung chứa.',
+    },
+    {
+      film: 'Casablanca',
+      year: 1942,
+      director: 'Michael Curtiz',
+      note: 'Sản phẩm điển hình của Warner Bros.: kịch bản nhiều người viết, ngôi sao Humphrey Bogart và Ingrid Bergman, quay phim Arthur Edeson, nhạc Max Steiner. Thường được dẫn làm bằng chứng rằng dây chuyền studio có thể tạo ra kiệt tác.',
+    },
+    {
+      film: `Singin' in the Rain`,
+      year: 1952,
+      director: 'Gene Kelly & Stanley Donen',
+      note: 'Nhạc kịch Technicolor của MGM, kể về chính giai đoạn Hollywood chuyển sang phim nói. Cảnh Gene Kelly nhảy dưới mưa là mẫu mực về phối hợp chuyển động máy, vũ đạo và âm nhạc.',
+    },
+    {
+      film: 'Rear Window',
+      year: 1954,
+      director: 'Alfred Hitchcock',
+      note: 'Toàn bộ phim diễn ra trên một bối cảnh sân chung cư dựng trong trường quay Paramount, kể gần như hoàn toàn qua điểm nhìn của nhân vật ngồi xe lăn; một bài học về khớp hướng nhìn và hiệu ứng Kuleshov.',
+    },
+    {
+      film: 'The Searchers',
+      year: 1956,
+      director: 'John Ford',
+      note: 'Western VistaVision, quay phim Winton C. Hoch. Khung cửa mở ra sa mạc ở đầu và cuối phim là một trong những hình ảnh khung trong khung nổi tiếng nhất của Hollywood.',
+    },
+  ],
+  people: ['alfred-hitchcock', 'orson-welles', 'gregg-toland'],
+  otherFigures: [
+    'D. W. Griffith — đạo diễn The Birth of a Nation, Intolerance; hệ thống hoá nhiều thủ pháp dựng sớm',
+    'John Ford — đạo diễn Stagecoach, The Grapes of Wrath, The Searchers',
+    'Howard Hawks — đạo diễn Bringing Up Baby, His Girl Friday, The Big Sleep',
+    'Frank Capra — đạo diễn It Happened One Night, Mr. Smith Goes to Washington',
+    'Michael Curtiz — đạo diễn Casablanca',
+    'William Wyler — đạo diễn The Best Years of Our Lives',
+    'Irving Thalberg — giám đốc sản xuất MGM',
+    'David O. Selznick — nhà sản xuất Gone with the Wind, Rebecca',
+    'James Wong Howe — quay phim',
+    'Max Steiner — nhà soạn nhạc King Kong, Gone with the Wind, Casablanca',
+    'Joseph Breen — người đứng đầu Production Code Administration',
+  ],
+  legacy:
+    'Ngữ pháp liền mạch của Hollywood trở thành chuẩn chung của phim truyện, truyền hình và quảng cáo khắp thế giới; phần lớn giáo trình dạy làm phim vẫn bắt đầu từ đây. Giới phê bình Cahiers du cinéma thập niên 1950 tôn vinh Hitchcock, Hawks, Ford như những tác giả, và chính những người sẽ làm nên [[french-new-wave|Làn sóng mới Pháp]] học điện ảnh qua phim Mỹ trước khi phá các quy tắc của nó. André Bazin gọi đó là "thiên tài của hệ thống", cụm từ mà Thomas Schatz về sau dùng làm tên sách.\n\nKhi hệ thống studio tan rã, thế hệ [[new-hollywood|Hollywood mới]] vừa nổi loạn vừa tôn kính các bậc thầy cổ điển: [[steven-spielberg|Steven Spielberg]], [[martin-scorsese|Martin Scorsese]] đều nhắc tới Ford, Hitchcock như người thầy. David Bordwell cho rằng phim Mỹ đương đại không từ bỏ hệ thống này mà "tăng cường" nó, với cú máy ngắn hơn, tiêu cự đa dạng hơn và máy chuyển động nhiều hơn, còn logic nhân quả và không gian liền mạch vẫn nguyên vẹn.',
+  references: [
+    { title: 'The Classical Hollywood Cinema: Film Style and Mode of Production to 1960', author: 'David Bordwell, Janet Staiger & Kristin Thompson', year: 1985, kind: 'book' },
+    { title: 'The Genius of the System: Hollywood Filmmaking in the Studio Era', author: 'Thomas Schatz', year: 1988, kind: 'book' },
+    { title: 'Hitchcock/Truffaut', author: 'François Truffaut', year: 1966, kind: 'book' },
+    { title: 'Classical Hollywood cinema', kind: 'wiki', url: 'https://en.wikipedia.org/wiki/Classical_Hollywood_cinema' },
+  ],
+} satisfies School;

@@ -1,0 +1,133 @@
+import type { GlossaryTerm } from '../types';
+
+export default [
+  {
+    term: 'Boom',
+    vi: 'Cần boom',
+    def: 'Cần dài cầm tay gắn micro định hướng (shotgun) ở đầu, do boom operator giơ phía trên hoặc phía dưới khung hình, hướng micro vào miệng diễn viên đang nói. Đây là cách thu thoại tự nhiên nhất trên trường quay; việc khó là bám sát thoại mà không để micro hay bóng cần lọt vào khung.',
+    group: 'sound',
+  },
+  {
+    term: 'Lavalier',
+    vi: 'Micro cài áo',
+    def: 'Micro nhỏ giấu trong trang phục hoặc tóc diễn viên, thường nối với bộ phát không dây, gọi tắt là lav. Lav giữ được thoại ở cảnh rộng hoặc nơi ồn mà boom không vào gần được, đổi lại âm thanh kém tự nhiên hơn và dễ dính tiếng vải sột soạt.',
+    group: 'sound',
+  },
+  {
+    term: 'Room tone',
+    def: 'Đoạn thu chừng 30 giây đến 1 phút "sự im lặng" của bối cảnh, khi cả đoàn đứng yên và thiết bị vẫn bật như lúc quay. Mỗi căn phòng có nền âm riêng; người dựng thoại dùng room tone để lấp các khoảng trống giữa những đoạn cắt và làm nền cho thoại ADR.',
+    group: 'sound',
+    see: ['silence'],
+  },
+  {
+    term: 'Wild track',
+    vi: 'Tiếng thu rời',
+    def: 'Âm thanh thu tại hiện trường mà không chạy máy quay: câu thoại bị hỏng tiếng được diễn viên nói lại ngay sau cảnh, tiếng cửa, tiếng xe, không khí bối cảnh. Thu wild track ngay tại chỗ thường khớp không gian hơn và rẻ hơn làm lại trong phòng thu.',
+    group: 'sound',
+  },
+  {
+    term: 'ADR',
+    vi: 'Lồng tiếng lại',
+    def: 'Automated dialogue replacement: diễn viên vào phòng thu, xem lại cảnh của mình và nói lại thoại cho khớp khẩu hình, thay cho tiếng hiện trường bị ồn hoặc để sửa lời, sửa diễn xuất. Người mix sau đó thêm room tone và âm vang để thoại ADR khớp với không gian của cảnh.',
+    group: 'sound',
+  },
+  {
+    term: 'Foley',
+    vi: 'Tiếng động',
+    def: 'Tiếng động do nghệ sĩ foley diễn lại trong phòng thu đồng bộ với hình: bước chân, quần áo cọ xát, cầm nắm đồ vật. Tên gọi lấy theo Jack Foley, người đặt nền móng cho nghề này ở hãng Universal từ cuối thập niên 1920.',
+    group: 'sound',
+    see: ['foley'],
+  },
+  {
+    term: 'Ambience',
+    vi: 'Âm nền môi trường',
+    def: 'Lớp âm nền liên tục của một không gian: gió, côn trùng, xe cộ xa, tiếng máy lạnh; còn gọi là atmos hoặc backgrounds. Ambience cho khán giả biết cảnh diễn ra ở đâu, lúc nào, và nối các cú cắt hình thành một không gian liền mạch.',
+    group: 'sound',
+    see: ['diegetic-sound', 'sound-bridge'],
+  },
+  {
+    term: 'Walla',
+    def: 'Tiếng đám đông rì rầm không rõ lời, dùng làm nền cho cảnh nhà hàng, đường phố, buổi tiệc. Thường do một nhóm diễn viên lồng tiếng (loop group) thu ở hậu kỳ để kiểm soát được mật độ, ngôn ngữ và sắc thái của đám đông.',
+    group: 'sound',
+  },
+  {
+    term: 'Sound design',
+    vi: 'Thiết kế âm thanh',
+    def: 'Việc sáng tạo và tổ chức toàn bộ thế giới âm thanh của bộ phim, từ chế tạo những âm chưa từng tồn tại tới quyết định khán giả nghe gì, khi nào. Chức danh sound designer xuất hiện từ cuối thập niên 1970: Walter Murch là người đầu tiên được ghi danh như vậy, ở "Apocalypse Now" (1979). Ben Burtt, dù ở "Star Wars" (1977) chỉ được ghi danh phụ trách thoại đặc biệt và hiệu ứng âm thanh, cũng góp phần định hình nghề này.',
+    group: 'sound',
+    see: ['walter-murch'],
+  },
+  {
+    term: 'Score',
+    vi: 'Nhạc phim',
+    def: 'Nhạc được soạn riêng cho bộ phim, khán giả nghe thấy còn nhân vật thì không. Nhạc sĩ viết theo bản dựng đã khoá hình để từng điểm nhấn của nhạc rơi đúng vào hành động trên màn ảnh.',
+    group: 'sound',
+    see: ['non-diegetic-sound', 'leitmotif'],
+  },
+  {
+    term: 'Source music',
+    vi: 'Nhạc trong cảnh',
+    def: 'Nhạc có nguồn phát nằm trong thế giới của phim: radio, ban nhạc ở quán bar, nhân vật tự hát; còn gọi là diegetic music. Khi mix, nó được xử lý cho giống phát ra từ nguồn đó, ví dụ bóp dải tần như loa nhỏ hoặc thêm âm vang của căn phòng.',
+    group: 'sound',
+    see: ['diegetic-sound'],
+  },
+  {
+    term: 'Re-recording mix',
+    vi: 'Hoà âm',
+    def: 'Công đoạn cuối của hậu kỳ âm thanh, thường gọi gọn là mix: trộn thoại, tiếng động và nhạc thành bản âm thanh hoàn chỉnh trong một phòng có kích thước và hệ loa như rạp chiếu. Re-recording mixer cân âm lượng, vị trí trong không gian, EQ và âm vang của hàng trăm track để mọi thứ phục vụ câu chuyện.',
+    group: 'sound',
+  },
+  {
+    term: 'Stem',
+    def: 'Bản mix con của từng nhóm âm thanh, phổ biến nhất là ba stem: thoại, nhạc và tiếng động (dialogue, music, effects). Phát cùng lúc, các stem cộng lại đúng bằng bản mix đầy đủ. Giữ riêng từng stem giúp sửa bản mix, làm trailer và làm bản lồng tiếng nước ngoài.',
+    group: 'sound',
+  },
+  {
+    term: 'M&E',
+    def: 'Music and effects: bản âm thanh chỉ gồm nhạc và tiếng động, không có thoại, giao cho nhà phát hành nước ngoài để lồng tiếng sang ngôn ngữ khác. Một bản M&E đạt chuẩn phải "đầy": mọi tiếng động vốn dính trong track thoại gốc như bước chân, tiếng quần áo đều phải được làm lại bằng foley.',
+    group: 'sound',
+    see: ['foley'],
+  },
+  {
+    term: 'Sync sound',
+    vi: 'Thu tiếng đồng bộ',
+    def: 'Thu thoại và âm thanh ngay tại hiện trường cùng lúc với hình, thay vì lồng tiếng toàn bộ ở hậu kỳ. Tiếng thường được ghi trên máy thu riêng (double-system) rồi đồng bộ với hình bằng slate hoặc timecode.',
+    group: 'sound',
+    see: ['cinema-verite', 'diegetic-sound'],
+  },
+  {
+    term: 'Timecode',
+    def: 'Mã thời gian gắn cho từng khung hình theo dạng giờ:phút:giây:khung, chuẩn SMPTE. Khi máy quay và máy thu âm chạy chung một timecode (jam sync), phần mềm dựng tự khớp hình với tiếng; timecode cũng là hệ toạ độ chung của EDL, VFX và phòng mix.',
+    group: 'sound',
+  },
+  {
+    term: 'Dolby Atmos',
+    def: 'Định dạng âm thanh vòm ra mắt năm 2012 với phim "Brave" của Pixar, bổ sung dàn loa trần và khái niệm object: mỗi âm là một đối tượng có toạ độ trong không gian ba chiều, được bộ xử lý của rạp tính toán ra loa phù hợp. Hệ thống rạp hỗ trợ tới 128 track và 64 đường loa độc lập.',
+    group: 'sound',
+  },
+  {
+    term: 'LFE',
+    def: 'Low-frequency effects: kênh ".1" trong các định dạng 5.1, 7.1, chỉ chứa âm trầm dưới khoảng 120 Hz và phát qua loa siêu trầm (subwoofer). Dùng cho tiếng nổ, động đất, động cơ, những âm mà khán giả cảm nhận bằng cơ thể nhiều hơn bằng tai.',
+    group: 'sound',
+  },
+  {
+    term: 'Dynamic range (audio)',
+    vi: 'Dải động âm thanh',
+    def: 'Khoảng chênh lệch giữa âm nhỏ nhất và âm lớn nhất của bản mix. Bản mix cho rạp có dải động rộng, tiếng thì thầm và tiếng nổ cách nhau rất xa; bản cho tivi, điện thoại phải nén dải động lại để thoại không chìm khi xem ở nhà.',
+    group: 'sound',
+    see: ['silence'],
+  },
+  {
+    term: 'Sound perspective',
+    vi: 'Phối cảnh âm thanh',
+    def: 'Cảm giác về khoảng cách và vị trí của nguồn âm, tạo bởi âm lượng, tỉ lệ âm trực tiếp so với âm vang và dải tần. Cảnh cận thường đi với giọng gần, khô; cảnh rộng với giọng xa, vang hơn. Phá quy ước này, ví dụ cảnh rất rộng mà giọng thì thầm sát tai, là một lựa chọn phong cách.',
+    group: 'sound',
+    see: ['offscreen-sound', 'diegetic-sound'],
+  },
+  {
+    term: 'Worldizing',
+    def: 'Kỹ thuật phát lại âm thanh đã thu sạch (nhạc, thoại) qua loa trong một không gian thật rồi thu lại, để nó mang âm vang và độ méo của không gian đó. Walter Murch đặt tên và phát triển kỹ thuật này, nổi tiếng nhất là phần nhạc radio trong "American Graffiti" (1973).',
+    group: 'sound',
+    see: ['walter-murch', 'diegetic-sound'],
+  },
+] satisfies GlossaryTerm[];

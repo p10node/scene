@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://scene.p10node.org/sitemap.xml

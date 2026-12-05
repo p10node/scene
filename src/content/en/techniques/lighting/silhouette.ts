@@ -1,0 +1,148 @@
+import type { Technique } from '../../../types';
+
+export default {
+  id: 'silhouette',
+  category: 'lighting',
+  name: 'Silhouette',
+  nameVi: 'Hình bóng ngược sáng',
+  aliases: ['Silhouette lighting', 'Contre-jour'],
+  tagline: 'The character becomes a black shape with a crisp outline, cut out against a blazing sky or a bright doorway behind.',
+  definition:
+    "Silhouette is a lighting approach in which the subject stands between the camera and a much brighter background while the side facing the lens receives almost no light. The camera is exposed for the background, so people and objects sink into a flat black mass: no facial features, no costume color, no texture, only an outline. Every piece of information has to travel through shape, posture and movement.\n\nIt is the extreme case of [[backlight]]: ordinary backlight only traces a thin edge around the hair and shoulders while the face stays properly lit, whereas silhouette drops the front light entirely. It also differs from a cast shadow, the character's shadow thrown onto a wall or the ground, and from [[low-key-lighting]], where the face is still modeled by a key light.",
+  purpose: [
+    'Concealing identity: the audience knows someone is there but not who they are or what they are thinking. The stranger at the door, the killer at the end of the corridor, the witness whose face must stay hidden all suit a silhouette.',
+    'Turning a character into a symbol: once personal detail disappears, the figure becomes a sign. A rider on the horizon is no longer an individual but death, fate or legend.',
+    "Forcing the eye to read shape: a black outline against a bright background is the highest-contrast area in the frame, and the viewer's eye goes there before anything else.",
+    'Creating emotional distance: without the eyes, emotion cannot be read, so the audience is pushed back to observe, which suits scenes of solitude, separation or contemplation.',
+    'Aestheticizing violence and the body: fights, love scenes and nudity rendered in silhouette keep the movement while stripping away the graphic detail.',
+  ],
+  whenToUse: [
+    'The first appearance of a villain or a mysterious character, when their identity needs to be withheld.',
+    'Opening or closing images that need the compression of a poster: a figure against the sunset, on a hilltop, in a doorway.',
+    'Action scenes that want to emphasize choreography and rhythm rather than gore.',
+    'Locations that already have a strong bright background: a large window, a bunker hatch, an LED screen, haze lit from behind.',
+    'Avoid it when the scene lives on facial performance; cut to a shot with light on the face as soon as the audience needs to read emotion.',
+  ],
+  howTo: [
+    'Find or build a bright background: the sky when the sun is low, a window, a doorway, a white cloth or white wall lit evenly, or thin smoke with a powerful light placed behind it. The cleaner and more even the background, the sharper the outline.',
+    'Place the subject between the camera and the background, at least 2–3 m from the background so the light on it does not bounce back onto the person. Kill every key and fill on the camera side.',
+    'Block reflected light: set up negative fill (black solids, 1.2 × 1.2 m floppies) on both sides of and behind the camera. In a white-walled room, bounce alone is enough to reveal facial detail and break the silhouette.',
+    'Meter for the background: take a spot reading on the bright part of the background and place it at normal exposure or 1 stop over. The subject needs to sit at least 4–5 stops below the background; on the waveform, the body should hug the bottom.',
+    'Block for the outline: turn the actor into profile so the nose, lips and chin read; separate the arms from the torso and separate two people from each other. Two overlapping silhouettes merge into one unreadable mass.',
+    "Stop down to T5.6–T8 if you want both the figure's outline and the background sharp; when shooting wide open, focus on the edge of the subject, not on the background.",
+    'On a budget: shoot just before sunset with the actor standing on high ground, or place the actor in front of a window and switch off the room lights. On a phone, tap the sky to lock exposure, then drag the brightness slider down.',
+  ],
+  pitfalls: [
+    'The halfway silhouette: the face is a murky gray with faint detail, which looks underexposed rather than intentional. Either go fully black or light the face properly.',
+    'An unreadable shape: the actor faces the lens, arms pressed to the body, or overlaps another object. Always check the outline on a black-and-white monitor.',
+    'A blown-out background with no tonal value left: the sunset sky turns into a flat white patch. Expose to hold the background color and accept a completely black subject.',
+    'Flare and veiling glare: a strong source shining straight into the lens lays a haze over the blacks. Use a matte box, hide the source behind the actor, or shift the camera angle a few degrees.',
+    "Overuse: silhouettes are so beautiful that they easily become empty cover art. If the scene has nothing to hide and needs no symbol, the audience just feels robbed of the actor's face.",
+  ],
+  specs: [
+    { label: 'Background/subject contrast', value: 'At least 4–5 stops' },
+    { label: 'Metering', value: 'Spot meter on the background, placed at normal exposure or +1 stop' },
+    { label: 'Camera-side light', value: 'All off, plus negative fill (black solids, floppies)' },
+    { label: 'Pose', value: 'Profile, arms and legs separated from the body' },
+    { label: 'Aperture', value: 'T5.6–T8 for a crisp outline' },
+  ],
+  variants: [
+    {
+      name: 'Full silhouette',
+      text: 'The subject is pure black with no detail left. Graphically powerful, best for wide shots and symbolic images.',
+    },
+    {
+      name: 'Semi-silhouette',
+      text: 'A little detail survives: an edge on the cheek, a glint in the eye, the line of a collar. The audience still recognizes the character, but the mood is dark and closed.',
+    },
+    {
+      name: 'Silhouette through a screen',
+      text: 'The figure is projected onto a curtain, shoji paper, frosted glass or a shower curtain. The light sits on the same side as the character, behind the screen; it is close to shadow puppetry.',
+    },
+    {
+      name: 'Silhouette in smoke or fog',
+      text: 'A strong light placed behind a layer of smoke turns the whole space into a bright background, and anyone standing in front becomes a black shape with a halo. A staple of film noir and science fiction.',
+    },
+  ],
+  examples: [
+    {
+      film: 'The Night of the Hunter',
+      year: 1955,
+      director: 'Charles Laughton',
+      craft: 'Cinematography: Stanley Cortez',
+      scene: 'Two children hide in a hayloft in the middle of the night. Far off on the horizon, the preacher Harry Powell rides slowly past, a tiny silhouette, singing a hymn as he goes.',
+      why: 'The pursuer is reduced to a faceless sign, as relentless as a nightmare. The flat, paper-cut quality of the silhouette also matches the dark fairy-tale tone of the whole film.',
+    },
+    {
+      film: 'The Seventh Seal',
+      year: 1957,
+      director: 'Ingmar Bergman',
+      craft: 'Cinematography: Gunnar Fischer',
+      scene:
+        'At the end of the film, Death leads the knight and his companions hand in hand in a dance along a hillside. The whole procession is just small silhouettes printed against a brooding sky.',
+      why: 'Stripped of faces, the characters become humanity at large, walking toward death. It is one of the most quoted images in European cinema.',
+    },
+    {
+      film: 'Apocalypse Now',
+      year: 1979,
+      director: 'Francis Ford Coppola',
+      craft: 'Cinematography: Vittorio Storaro',
+      scene: "Lieutenant Colonel Kilgore's helicopter squadron takes off at dawn. Each aircraft appears as a black shape against the red-orange disc of the rising sun.",
+      why: "The silhouette turns the war machine into a swarm of giant insects, beautiful and horrifying at once, in keeping with the film's view of the war as a fever dream.",
+    },
+    {
+      film: 'E.T. the Extra-Terrestrial',
+      year: 1982,
+      director: 'Steven Spielberg',
+      craft: 'Cinematography: Allen Daviau',
+      scene: 'Elliott pedals his bike with E.T. in the basket; the bike lifts off the ground and flies across a huge full moon. Boy, bike and alien are nothing but a silhouette.',
+      why: 'The silhouette erases every effects detail and keeps the purest idea: a child taking flight. The image later became the logo of Amblin Entertainment.',
+    },
+    {
+      film: 'Kill Bill: Vol. 1',
+      year: 2003,
+      director: 'Quentin Tarantino',
+      craft: 'Cinematography: Robert Richardson',
+      scene: 'In the middle of the fight at the House of Blue Leaves, the lights suddenly go out. The Bride and the Crazy 88 keep sword fighting as black shapes against a blue gridded wall.',
+      why: 'The violence turns into pure choreography and graphics, recalling a shadow-puppet stage. This visual breather also refreshes a very long fight.',
+    },
+    {
+      film: 'Skyfall',
+      year: 2012,
+      director: 'Sam Mendes',
+      craft: 'Cinematography: Roger Deakins',
+      scene: 'Bond follows the assassin Patrice up a glass tower in Shanghai. The two men struggle in the dark in front of giant LED advertising screens playing images of blue jellyfish.',
+      why: 'The only light source is the background, so the two opponents are almost impossible to tell apart. The fight becomes a dance of two shadows in a maze of reflecting glass.',
+    },
+  ],
+  history:
+    'The name comes from Étienne de Silhouette, the French Controller-General of Finances in 1759, known for his austerity policies. His name was attached to the cheapest form of portrait of the day: a profile cut from black paper. Long before cinema, shadow puppetry in China, Java and Turkey told entire stories with silhouettes on a lit screen.\n\nCinema inherited that tradition very early. In 1926 Lotte Reiniger completed The Adventures of Prince Achmed, the oldest surviving animated feature, made entirely from black paper cutouts. In live action, cast shadows and silhouettes were familiar tools of [[german-expressionism|German Expressionism]] and later [[film-noir]]: the final shot of The Big Combo (1955), photographed by John Alton, with two figures standing in fog in front of a searchlight, is practically a visual definition of the whole genre. John Ford used a dark doorway to frame his Western hero in The Searchers (1956).\n\nColor film gave the silhouette new backgrounds: the blazing red sunset sky of Gone with the Wind (1939), and later the sun of Apocalypse Now and the moon of E.T. In the digital era, sensors with wide dynamic range mean a silhouette no longer happens on its own when shooting into the light; the cinematographer has to deliberately expose for the background and crush the shadows in the grade. The bright backgrounds changed too: LED screens and billboards replaced the sky, as in Skyfall (2012).',
+  milestones: [
+    { year: '1759', text: 'Étienne de Silhouette serves as French Controller-General of Finances; his name later becomes the term for the black paper-cut portrait.' },
+    { year: '1926', text: 'Lotte Reiniger releases The Adventures of Prince Achmed, an animated feature made entirely from paper-cut silhouettes.' },
+    { year: '1939', text: "Gone with the Wind sets Scarlett's silhouette against a blazing red Technicolor sky at Tara, a model for countless posters to come." },
+    { year: '1955', text: 'The Big Combo ends on two silhouettes in fog, an iconic film noir image shot by John Alton.' },
+    { year: '1957', text: 'The Dance of Death on the hillside in The Seventh Seal becomes an emblem of European art cinema.' },
+    { year: '1982', text: 'E.T. flies across the moon; the silhouette is chosen as the Amblin Entertainment logo.' },
+    { year: '2012', text: 'Skyfall stages an entire fight in silhouette against LED screens, a digital bright background in place of the sky.' },
+  ],
+  artistry:
+    "Silhouette is lighting in its most minimal form: only two values remain, bright and black. That forces filmmakers back to the most basic element of the image, which is shape. A good silhouette reads in half a second and stays in the memory for a long time, which is why it dominates posters and studio logos. It is also a test of blocking: if an actor's pose cannot tell the story once all detail is gone, the problem lies in the staging, not the lights.\n\nIts limits lie within that same strength. A silhouette takes away the face, cinema's most important expressive tool, so it only holds up for short stretches; sustained too long, the scene turns cold and distant. It also slides easily into cliché: the couple before the sunset, the hero on the hilltop. The best practitioners, from [[ingmar-bergman|Bergman]] to [[roger-deakins|Roger Deakins]], tie the silhouette to a reason in the story: the character is being concealed, is losing their identity, or is becoming a legend.",
+  ratings: { difficulty: 2, impact: 4, ubiquity: 4, cost: 1 },
+  moods: ['mystery', 'isolation', 'awe', 'dread', 'elegance'],
+  related: [
+    { id: 'backlight', note: 'Same light direction from behind, but backlight only rims the subject while the face is still lit; silhouette drops the front light entirely.' },
+    { id: 'low-key-lighting', note: 'Part of the same family of dark, high-contrast images; low-key keeps part of the face, silhouette does not.' },
+    { id: 'chiaroscuro', note: 'Chiaroscuro models form through gradations of light and shadow; silhouette flattens form into a two-tone plane.' },
+    { id: 'magic-hour', note: 'The sky just after sunset is the most beautiful and cheapest silhouette background.' },
+    { id: 'profile-shot', note: 'Profile gives the most readable facial outline and is almost mandatory for a close silhouette.' },
+    { id: 'frame-within-frame', note: 'Doorways, hatches and archways serve as both bright background and inner frame, the combination used in The Searchers.' },
+    { id: 'negative-space', note: 'The empty bright background around the silhouette is the negative space that makes the figure stand out.' },
+  ],
+  references: [
+    { title: 'Painting with Light', author: 'John Alton', year: 1949, kind: 'book', note: 'Lighting manual by the celebrated film noir cinematographer who shot the final image of The Big Combo.' },
+    { title: 'Cinematography: Theory and Practice', author: 'Blain Brown', kind: 'book' },
+    { title: 'Visions of Light', year: 1992, kind: 'film', note: 'Documentary about the art of cinematography, with a section on John Alton and film noir lighting.' },
+    { title: 'Silhouette', kind: 'wiki', url: 'https://en.wikipedia.org/wiki/Silhouette' },
+  ],
+} satisfies Technique;

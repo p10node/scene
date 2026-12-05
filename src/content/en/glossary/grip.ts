@@ -1,0 +1,126 @@
+import type { GlossaryTerm } from '../../types';
+
+export default [
+  {
+    term: 'Tripod',
+    vi: 'Chân máy',
+    def: 'A three-legged support for the camera, usually called sticks on set. Cinema tripods come in two main sizes, standard legs and baby legs; the top is a 100 mm or 150 mm bowl or a Mitchell flat base for mounting the head.',
+    group: 'grip',
+    see: ['static-shot', 'pan', 'tilt'],
+  },
+  {
+    term: 'Fluid head',
+    vi: 'Đầu dầu',
+    def: "A camera head that uses viscous fluid in its pivots to dampen movement, giving smooth, even pans and tilts. The operator sets the drag and counterbalance to suit the camera's weight; it is the most common type of head today.",
+    group: 'grip',
+    see: ['pan', 'tilt'],
+  },
+  {
+    term: 'Geared head',
+    vi: 'Đầu bánh răng',
+    def: 'A camera head driven by two hand wheels, one for pan and one for tilt, through a gear train. Movement is very smooth, precisely repeatable and handles heavy cameras, but it takes long practice to master; the Arrihead and Panahead are the two classic lines.',
+    group: 'grip',
+    see: ['pan', 'tilt'],
+  },
+  {
+    term: 'Dolly',
+    def: 'A wheeled cart carrying the camera and operator, running on track or on smooth floors on rubber wheels, pushed by the dolly grip. Studio dollies such as the Chapman PeeWee or Fisher 10 have a hydraulic arm to change camera height within a shot. Track is built from straight and curved sections, leveled with wooden wedges and apple boxes.',
+    group: 'grip',
+    see: ['dolly-in', 'dolly-out', 'tracking-shot', 'dolly-zoom'],
+  },
+  {
+    term: 'Slider',
+    def: 'A short rail, usually about 0.6 to 1.5 m long, set on a tripod or tabletop, that lets the camera glide a short distance in a straight line. Quick to rig and manageable by one person, it suits subtle moves when there is not enough room or time to lay dolly track.',
+    group: 'grip',
+    see: ['tracking-shot', 'dolly-in'],
+  },
+  {
+    term: 'Jib',
+    def: 'A small lever-style crane: camera at one end, counterweight at the other, pivoting on a base mounted on a tripod or dolly. A jib raises, lowers and sweeps the camera over a range of a few meters; the operator stands beside it and works the camera directly or through a remote head.',
+    group: 'grip',
+    see: ['crane-shot', 'pedestal'],
+  },
+  {
+    term: 'Crane',
+    vi: 'Cẩu',
+    def: "A long counterweighted arm that lifts the camera many meters high or reaches over terrain a dolly cannot cross. Older cranes carried the operator and focus puller seated on a platform; today's cranes mostly carry a remote head controlled from the ground.",
+    group: 'grip',
+    see: ['crane-shot', 'establishing-shot'],
+  },
+  {
+    term: 'Technocrane',
+    def: 'A crane with a telescoping arm that can extend and retract during the shot, with the camera on a stabilized remote head. Because the arm length can change, the camera can travel in a straight line, thread through a doorway or cancel out the arc of a conventional crane; common sizes run from 15 to 50 feet.',
+    group: 'grip',
+    see: ['crane-shot', 'long-take'],
+  },
+  {
+    term: 'Steadicam',
+    def: "A camera stabilizing system invented by Garrett Brown and introduced in the mid-1970s: the camera sits on a balanced sled connected to a spring-loaded arm attached to the operator's vest. The arm isolates the camera from the operator's footsteps, giving floating, fluid movement that can still climb stairs and move through narrow corridors and crowds.",
+    group: 'grip',
+    see: ['steadicam', 'garrett-brown', 'follow-shot', 'long-take'],
+  },
+  {
+    term: 'Gimbal',
+    def: 'An electronic stabilizer that uses gyro sensors and three brushless motors to keep the camera level on the pan, tilt and roll axes. Handheld models such as the DJI Ronin or Freefly MoVI are much lighter and cheaper than a Steadicam; large stabilized heads on the same principle are mounted on cranes, cars, helicopters and drones.',
+    group: 'grip',
+    see: ['steadicam', 'handheld', 'tracking-shot'],
+  },
+  {
+    term: 'Easyrig',
+    def: "A harness vest with an arm reaching over the operator's head that hangs the camera from a line with adjustable tension, shifting the weight from arms and shoulders down to the hips. It makes hours of handheld at chest or hip height far less tiring; it only carries the load and does not stabilize the image like a Steadicam.",
+    group: 'grip',
+    see: ['handheld', 'hip-level'],
+  },
+  {
+    term: 'C-stand',
+    def: "A steel century stand with three legs of different heights so several stands can nest closely, fitted with a grip head and an arm about 1 m long. It is the grip department's most versatile tool: holding flags, diffusion, bounce boards and small lights. Always turn the tallest leg toward the load and put the sandbag on that leg.",
+    group: 'grip',
+  },
+  {
+    term: 'Apple box',
+    def: 'A sturdy wooden box used to raise people, furniture or dolly track, or as a seat. The four standard sizes are 8, 4, 2 and 1 inch thick, called full, half, quarter and pancake.',
+    group: 'grip',
+  },
+  {
+    term: 'Sandbag',
+    vi: 'Bao cát',
+    def: 'A two-pocket canvas bag filled with sand or steel shot, draped over light stands, C-stands and tripods to keep them from tipping. Common sizes weigh about 7, 11 and 16 kg (15, 25, 35 pounds).',
+    group: 'grip',
+  },
+  {
+    term: 'Car mount',
+    def: 'Rigging that attaches the camera to a car: suction cups, hood mounts, side-door hostess trays, used for shots of the driver or passengers while the car is moving. Every mounting point needs a backup safety line, and real driving shots require a controlled stretch of road.',
+    group: 'grip',
+  },
+  {
+    term: 'Process trailer',
+    def: 'A low-bed trailer carrying the picture car, towed by a vehicle rigged with the camera, lights and crew. The actors only pretend to drive, so they can focus on performance, while the car still sits at roughly the right height above the road; also called a low loader.',
+    group: 'grip',
+    see: ['tracking-shot'],
+  },
+  {
+    term: 'Cable cam',
+    def: 'A system that suspends a stabilized camera on cables strung between high points, controlled by winches and a computer. Single-cable versions run in a straight line; four-cable versions such as Skycam (developed by Garrett Brown) or Spidercam fly the camera freely in three-dimensional space, a familiar sight in sports broadcasting.',
+    group: 'grip',
+    see: ['aerial-shot', 'garrett-brown'],
+  },
+  {
+    term: 'Drone',
+    vi: 'Flycam',
+    def: "A remotely piloted multirotor aircraft carrying a camera on a gimbal, usually flown by a two-person team: one pilots, one operates the camera. Drones replace helicopters and cranes for many low-altitude aerial shots; small FPV drones can thread through windows and corridors. Filming flights must comply with each country's flight permit rules.",
+    group: 'grip',
+    see: ['drone-shot', 'aerial-shot', 'establishing-shot'],
+  },
+  {
+    term: 'High hat',
+    def: 'A head mount bolted to a board, used to place the camera right at ground level or on tabletops and car roofs, places a tripod cannot reach. An even lower version is called a low hat.',
+    group: 'grip',
+    see: ['ground-level', 'low-angle', 'worms-eye-view'],
+  },
+  {
+    term: 'Dutch head',
+    def: "An accessory fitted between the head and the camera, adding a third axis to tilt the camera left or right around the lens axis, creating a Dutch angle or changing the tilt within a shot. A tilt plate is a similar angled base, used to point the camera down or up beyond the head's limits.",
+    group: 'grip',
+    see: ['dutch-angle', 'camera-roll'],
+  },
+] satisfies GlossaryTerm[];

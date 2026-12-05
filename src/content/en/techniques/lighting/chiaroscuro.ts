@@ -1,0 +1,138 @@
+import type { Technique } from '../../../types';
+
+export default {
+  id: 'chiaroscuro',
+  category: 'lighting',
+  name: 'Chiaroscuro',
+  nameVi: 'Sáng tối tương phản',
+  aliases: ['Clair-obscur', 'Tenebrism', 'Tenebrismo'],
+  tagline: 'Faces and hands emerge from deep black as in a Caravaggio painting, the line between light and dark sharp as a knife.',
+  definition:
+    'Chiaroscuro (Italian: chiaro means light, scuro means dark) is a painting term for the use of strong contrast between light and dark to create three-dimensional form and drama. In cinema, it describes lighting in which one or a few strongly directional sources fall on the subject while the rest sinks into deep shadow; the boundary between light and dark is harsh, and the arrangement of light and shadow is designed like a painting.\n\nChiaroscuro is a form of [[low-key-lighting]], but with the emphasis on form: the light is not only sparse but sculptural, dividing the frame into deliberate masses of light and dark. The extreme form, almost nothing but black and a single shaft of light, is called tenebrism and is associated with Caravaggio. [[rembrandt-lighting]] is a portrait lighting style named after one of the masters of chiaroscuro.',
+  purpose: [
+    'Dramatization: harsh contrast pushes every moment to maximum tension, like the climax of a religious painting.',
+    'Sculptural modeling: directional light makes faces, hands and fabric stand out like statues, giving the flat screen pronounced depth.',
+    'Moral symbolism: light and dark become metaphors for good and evil, knowing and not knowing, the parts of a character that are acknowledged and those kept hidden.',
+    'Evoking painting and the past: classical light and shadow place the story in a long visual tradition, creating a solemn, antique feel.',
+  ],
+  whenToUse: [
+    'Period films, painter biopics, scenes recreating spaces before electricity, lit by candles, torches or windows.',
+    'Film noir, crime films and stories of powerful families, where characters live between the law and the shadows.',
+    'Religious scenes, rituals, moments of awakening or confession.',
+    'Black-and-white films, where the contrast between light and dark takes over the layering role of color.',
+    'Avoid it for films that need an everyday, intimate feel or documentary-style realism: its staging is too obvious.',
+  ],
+  howTo: [
+    "Sketch the pattern of light and dark before placing a single lamp: decide where the main mass of light is, where the blacks are, and what path the viewer's eye will follow.",
+    "Use a single, strongly directional key, usually from the side or high to one side, like the high window in Caravaggio's paintings. A 1–2 kW Fresnel or spotted LED, possibly through a thin layer of diffusion to take the edge off the shadow line.",
+    'Kill all bounce: dark walls, floors and ceilings or black cloth over them, negative fill on the shadow side. The lighting ratio is usually 8:1 or higher.',
+    'Cut the beam tightly with snoots, grids, flags and barn doors so the light falls only on the face, the hands or the key object.',
+    'Direct the actors to the light: mark exact positions and head angles so the face lands in the light at the right moment.',
+    'For candle or torch scenes: use fast lenses (T1.3–T2) or a sensitive sensor, and add small warm lights hidden behind objects to boost the real sources.',
+    'On a low budget: a small LED with a snoot made from a tube of black card, a dark room, blackout curtains, actors in dark costumes. Chiaroscuro needs few lights but a lot of material to block light.',
+  ],
+  pitfalls: [
+    'Darkness without form: black fills the frame but the light has no composition, and the image is simply underexposed.',
+    'The shadow line falling in the wrong place on the face, cutting across the eyes or letting the nose shadow cover the mouth. Check every position the actor takes in the blocking.',
+    'Spill from walls and floor turning the blacks gray and flattening depth. Black out the surfaces around the subject.',
+    'Turning into a copy of an old master: beautiful but static and decorative. The light must serve the drama, not just recreate a style.',
+  ],
+  specs: [
+    { label: 'Lighting ratio', value: '8:1 or higher, shadows nearly black' },
+    { label: 'Main source', value: 'A single hard directional key, from the side or high to one side' },
+    { label: 'Light control', value: 'Snoots, grids, flags, negative fill, blacked-out surfaces' },
+    { label: 'Candlelit scenes', value: 'T1.3–T2 lenses or a sensitive sensor, small hidden supplementary lights' },
+  ],
+  variants: [
+    {
+      name: 'Tenebrism',
+      text: "Caravaggio's extreme form: a nearly pure black background, a single shaft of light picking out the figure as if under a stage spotlight.",
+    },
+    {
+      name: 'Expressionist chiaroscuro',
+      text: 'Large, distorted cast shadows, harsh diagonals; the light expresses psychology rather than describing space. Associated with German Expressionism and film noir.',
+    },
+    {
+      name: 'Candlelit chiaroscuro',
+      text: 'Soft, warm light from candles or fire, falling off quickly into darkness, recalling the paintings of Georges de La Tour. Associated with period films shot with real light sources.',
+    },
+  ],
+  examples: [
+    {
+      film: 'Citizen Kane',
+      year: 1941,
+      director: 'Orson Welles',
+      craft: 'Cinematography: Gregg Toland',
+      scene: 'In a dark projection room, reporters discuss the word “Rosebud.” They appear only as black shapes cutting across the projector beam, and the man in charge never shows his face.',
+      why: '[[gregg-toland|Gregg Toland]] uses light and shadow to turn the investigation into a maze: the people searching for the truth about Kane have no faces themselves.',
+    },
+    {
+      film: 'Ivan the Terrible, Part I',
+      year: 1944,
+      director: 'Sergei Eisenstein',
+      craft: 'Cinematography: Andrei Moskvin (interiors), Eduard Tisse (exteriors)',
+      scene: "In the palace, Tsar Ivan's giant shadow is cast across the walls and vaulted ceiling, far larger than the man himself.",
+      why: "The light speaks of power through form: the shadow is Ivan's ambition and paranoia, engulfing the entire space around him.",
+    },
+    {
+      film: 'The Godfather',
+      year: 1972,
+      director: 'Francis Ford Coppola',
+      craft: 'Cinematography: Gordon Willis',
+      scene: "Don Vito's study on the wedding day: blinds drawn, yellow light falling from above, the face emerging from dark wood, the eye sockets sunk in shadow.",
+      why: "Against the sun-drenched wedding outside, [[gordon-willis|Gordon Willis]]'s room of light and shadow is where real power operates, hidden from the light.",
+    },
+    {
+      film: 'Barry Lyndon',
+      year: 1975,
+      director: 'Stanley Kubrick',
+      craft: 'Cinematography: John Alcott',
+      scene: "The gambling scenes and dinner parties lit only by candles. The characters' faces are warm and soft, fading into the darkness behind like an 18th-century painting.",
+      why: '[[stanley-kubrick|Kubrick]] used f/0.7 Zeiss lenses originally developed for NASA to shoot by real candlelight, showing that chiaroscuro can arise from the very light sources of the era being recreated.',
+    },
+    {
+      film: 'Caravaggio',
+      year: 1986,
+      director: 'Derek Jarman',
+      craft: 'Cinematography: Gabriel Beristain',
+      scene: 'The painter poses his models for his canvases in a dark studio, a shaft of light from high to one side falling on bodies and drapery.',
+      why: "This British film directly recreates Caravaggio's tenebrism and makes lighting itself the subject: watching the film is watching how light creates an image.",
+    },
+    {
+      film: 'The Lighthouse',
+      year: 2019,
+      director: 'Robert Eggers',
+      craft: 'Cinematography: Jarin Blaschke',
+      scene: 'Two lighthouse keepers in a cramped room, their deeply lined faces lit harshly by oil lamps, surrounded by solid black.',
+      why: 'Black and white in a near-square aspect ratio with harsh contrast pushes chiaroscuro to the point of sculpture: every crease of skin and bead of sweat stands out in relief, and the stifling space slides gradually into hallucination.',
+    },
+  ],
+  history:
+    "Chiaroscuro took shape in Italian Renaissance painting: Leonardo da Vinci used gradations of light and dark to create form, and in the early 17th century Caravaggio pushed it into tenebrism, figures blazing out of black backgrounds. Rembrandt in the Netherlands and Georges de La Tour in France carried the tradition on, one with introspective portrait light, the other with candlelight. In the 19th and early 20th centuries, theater with directional electric lighting, especially Max Reinhardt's productions in Berlin, brought this play of light and shadow to the stage.\n\nCinema took it up through [[german-expressionism|German Expressionism]] in the 1920s; many of its cinematographers and directors had worked in Reinhardt's theatrical world. When they emigrated to Hollywood, chiaroscuro entered horror films and then became the signature of 1940s [[film-noir|film noir]]. Citizen Kane (1941) and Ivan the Terrible (1944) showed that this approach could serve political epic and portraits of power alike.\n\nColor made chiaroscuro rare for two decades, until Gordon Willis on The Godfather (1972) and John Alcott on Barry Lyndon (1975) proved it had a place in color film. Today, period films, crime films and the new wave of black-and-white films continue to use it, with the advantage of digital sensors that can shoot at extremely low light levels.",
+  milestones: [
+    { year: 'c. 1600', text: 'Caravaggio develops tenebrism in Rome, laying the foundation for dramatic light and shadow.' },
+    { year: '1920s', text: 'German Expressionism carries chiaroscuro from the stage into cinema.' },
+    { year: '1941', text: 'Citizen Kane combines chiaroscuro with deep focus, strongly influencing film noir.' },
+    { year: '1944', text: 'Ivan the Terrible uses giant cast shadows to express power and paranoia.' },
+    { year: '1972', text: 'The Godfather brings chiaroscuro into Hollywood color drama.' },
+    { year: '1975', text: 'Barry Lyndon shoots candlelit scenes with f/0.7 lenses, recreating the light and shadow of 18th-century painting.' },
+  ],
+  artistry:
+    "Chiaroscuro is where cinema comes closest to painting. It treats the frame as a surface to be composed in light and dark, and light as the main storytelling tool rather than a means of seeing. The best uses, from Toland to Willis, tie light and shadow to meaning: who is given the light, who is swallowed by darkness, and why.\n\nIts limit is its staginess. The audience always senses the cinematographer's hand, so chiaroscuro suits stylized films better than realist ones. It also slides easily into decoration: a film intent only on recreating Caravaggio paintings will be beautiful but inert. Chiaroscuro works when the light moves with the drama, when a character steps out of or retreats into darkness just as the story turns.",
+  ratings: { difficulty: 4, impact: 5, ubiquity: 3, cost: 3 },
+  moods: ['mystery', 'power', 'dread', 'elegance', 'tension'],
+  related: [
+    { id: 'low-key-lighting', note: 'Chiaroscuro is the most sculptural and harshest form of low-key.' },
+    { id: 'rembrandt-lighting', note: 'A portrait lighting style named after a master of chiaroscuro, distilling the principle into a single face.' },
+    { id: 'split-lighting', note: 'Dividing the face into light and dark halves, a simple expression of chiaroscuro.' },
+    { id: 'hard-vs-soft-light', note: 'Classic chiaroscuro relies on hard sources and sharp shadow edges.' },
+    { id: 'silhouette', note: 'The extreme: the subject becomes a solid dark shape against a bright background.' },
+    { id: 'black-and-white', note: 'Black and white is the natural medium of chiaroscuro, where contrast takes the place of color.' },
+  ],
+  references: [
+    { title: 'Painting with Light', author: 'John Alton', year: 1949, kind: 'book' },
+    { title: 'Film Art: An Introduction', author: 'David Bordwell, Kristin Thompson', kind: 'book' },
+    { title: 'Visions of Light', year: 1992, kind: 'film', note: 'Documentary on the art of cinematography, with extensive analysis of light and shadow in black-and-white films and The Godfather.' },
+    { title: 'Chiaroscuro', kind: 'wiki', url: 'https://en.wikipedia.org/wiki/Chiaroscuro' },
+  ],
+} satisfies Technique;

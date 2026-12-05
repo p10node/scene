@@ -1,0 +1,147 @@
+import type { Technique } from '../../../types';
+
+export default {
+  id: 'dutch-angle',
+  category: 'angle',
+  name: 'Dutch Angle',
+  nameVi: 'Góc máy nghiêng',
+  aliases: ['Dutch tilt', 'Canted angle', 'Oblique angle', 'German angle'],
+  tagline: 'The camera rotates around the lens axis so the horizon tilts: the world in frame seems about to slide out of place.',
+  definition:
+    "A Dutch angle is a shot in which the camera body is rotated around the lens axis (the roll axis), so the horizon is no longer parallel to the bottom edge of the frame. Typical tilts run 10–30°; under 10° is a subtle cant, over 40° is extreme. Camera height can be anything, but Dutch angles often pair with low angles and wide lenses. In the frame, columns, door frames and bodies all become diagonals, and the floor slopes to one side.\n\nDon't confuse it with a [[tilt]], which pivots the camera up or down around the horizontal axis while the horizon stays level. It also differs from a [[camera-roll]], in which the camera rotates continuously during the take: a Dutch angle is a tilt set in advance and held for the entire shot.",
+  purpose: [
+    'Signaling that something is wrong: people are used to a level horizon, so a canted frame instantly says this world is off-kilter, even before anything happens.',
+    'Externalizing a disturbed mind: drunkenness, fever, paranoia, disorientation. The canted frame is the view of a mind that has lost its balance.',
+    'Escalating tension: increasing the tilt shot by shot makes the audience feel the scene sliding toward collapse.',
+    'Graphic energy: diagonals are more dynamic than horizontals and verticals, so a canted frame suits action, music videos and a comic-book style.',
+    "Reversal: a tilt isn't always frightening. The 1960s Batman TV series used it as a joke, and in a world that is already warped, it is the level frame that unsettles.",
+  ],
+  whenToUse: [
+    'The moment a character realizes they have been deceived or set up, or that the reality around them is not what they thought.',
+    'Subjective shots of someone drunk, drugged, or just coming to after an injury.',
+    'A confrontation about to explode: shoot both sides with tilts in opposite directions so the two faces seem to crash into each other.',
+    'The domain of a villain, or a rotten world you want to set apart from the rest of the film.',
+    'Avoid using it as an overall style without an internal reason: after a few minutes, the audience stops feeling uneasy and just feels a crick in the neck.',
+  ],
+  howTo: [
+    'Choose gear for the roll axis: a Dutch head (a third axis mounted on a fluid head), a ball head, or a gimbal set off-level in roll. Without one, shorten one tripod leg or go handheld with a dipped shoulder.',
+    'Commit to a decisive tilt: 5–10° for a vague sense of wrongness, 15–25° for a clear statement, over 30° for a climax. Avoid 2–4°, which looks like you forgot to check the bubble level.',
+    "Choose locations with strong verticals such as columns, door frames, buildings and wall edges. Against a blank wall or open sky, the audience can't see the tilt.",
+    "Recompose along the diagonal: place the character along the frame's diagonal and recheck headroom and lead room. An 18–35mm lens stretches the diagonals and makes the tilt more visible.",
+    'In dialogue scenes, assign a tilt direction to each character and keep it consistent: A tilts left, B tilts right. Note it in the shot list so both sides match in the edit.',
+    'Plan a progression for the scene or the whole film: start level, tilt gradually as pressure builds, return to level when the character regains control.',
+    'Post-production option: shoot 4K for a 1080p deliverable and rotate the frame in the edit. Rotating a 16:9 frame by 15° requires roughly a 1.4x punch-in to hide the black corners.',
+  ],
+  pitfalls: [
+    'Tilting too little, so it looks like a leveling mistake. If you tilt, go at least 8–10°, or level the camera completely.',
+    'Tilting every shot: the effect wears off within minutes and the film is remembered for that very flaw, as with Battlefield Earth.',
+    'Changing tilt direction at random between shots of the same character, making the cutting feel jumpy without adding meaning.',
+    'Moving a canted camera without rehearsal: a pan on a tilted head traces a diagonal arc, and a dolly makes the floor slide strangely. Rehearse and check on the monitor.',
+    "Using a canted frame to rescue a scene that lacks drama. An angle only amplifies tension that already exists; it doesn't create it.",
+  ],
+  specs: [
+    { label: 'Tilt (roll)', value: '5–10° subtle; 15–30° clear; over 40° extreme' },
+    { label: 'Camera height', value: 'Any; often paired with a low angle at 0.5–1.2 m' },
+    { label: 'Lens', value: '18–35mm to stretch the diagonals' },
+    { label: 'Equipment', value: 'Dutch head (third axis), ball head, gimbal set off-level in roll, or one shortened tripod leg' },
+    { label: 'Post', value: 'A 15° rotation on a 16:9 frame needs roughly a 1.4x punch-in' },
+  ],
+  variants: [
+    {
+      name: 'Subtle cant',
+      text: "Off by 5–10°, usually in medium shots and close-ups. The audience can't name it but senses the scene is slightly wrong, which suits suspicion and simmering paranoia.",
+    },
+    {
+      name: 'Opposing tilts',
+      text: 'The two sides of a dialogue scene tilt in opposite directions. Each cut is a collision of two diagonals, the way Carol Reed and Spike Lee use it for confrontations.',
+    },
+    {
+      name: 'Progressive tilt',
+      text: 'The tilt grows as the scene unfolds, or the camera rolls into the cant within the shot. At that point the Dutch angle becomes a camera roll.',
+    },
+    {
+      name: 'Tilt plus low angle',
+      text: 'The camera looks up and tilts at the same time on a wide lens, so ceiling and faces lean together. A familiar form in film noir, Universal horror and comics.',
+    },
+  ],
+  examples: [
+    {
+      film: 'Bride of Frankenstein',
+      year: 1935,
+      director: 'James Whale',
+      craft: 'Cinematography: John J. Mescall',
+      scene: 'The creation of the bride in the laboratory. Canted close-ups of Frankenstein and Pretorius follow one another in rapid succession amid sparking machinery.',
+      why: "Opposing tilts cut at speed make the two scientists' frenzy seem to infect the film itself. An early Hollywood example of systematic use.",
+    },
+    {
+      film: 'The Third Man',
+      year: 1949,
+      director: 'Carol Reed',
+      craft: 'Cinematography: Robert Krasker',
+      scene: 'Postwar Vienna in ruins. A great many shots, from the faces of locals watching Holly Martins to night-time alleys, are canted.',
+      why: 'In a city divided into four zones and living off the black market, no surface can be trusted to be level. The canted frame becomes the normal state of that world, and the film is the most cited example of the technique.',
+    },
+    {
+      film: 'Do the Right Thing',
+      year: 1989,
+      director: 'Spike Lee',
+      craft: 'Cinematography: Ernest Dickerson',
+      scene:
+        "Radio Raheem and Buggin' Out come into Sal's pizzeria demanding that pictures of Black people go up on the wall. The two sides argue in wide-angle close-ups tilted in opposite directions.",
+      why: 'Over the hottest day of summer, the frame has been slipping gradually. By this confrontation, the tilt peaks and the audience knows there is no turning back.',
+    },
+    {
+      film: 'Mission: Impossible',
+      year: 1996,
+      director: 'Brian De Palma',
+      craft: 'Cinematography: Stephen H. Burum',
+      scene: 'Ethan Hunt meets Kittridge in a Prague restaurant. As Ethan realizes he is being treated as a traitor, the close-ups drop lower and tilt more and more.',
+      why: "The tilt increases with each line of dialogue, tracking the character's realization. A seated conversation becomes as suffocating as a chase.",
+    },
+    {
+      film: 'Battlefield Earth',
+      year: 2000,
+      director: 'Roger Christian',
+      craft: 'Cinematography: Giles Nuttgens',
+      scene: 'Almost the entire film, from dialogue scenes to action, is shot in canted frames.',
+      why: 'The most famous counterexample. When every shot is tilted, the tilt signals nothing, and critics treat the film as a lesson in copying a form without understanding its function.',
+    },
+    {
+      film: 'Slumdog Millionaire',
+      year: 2008,
+      director: 'Danny Boyle',
+      craft: 'Cinematography: Anthony Dod Mantle',
+      scene: 'The kids are chased by police through the alleys of a Mumbai slum. Small handheld digital cameras follow them, many frames tilted hard to one side.',
+      why: 'Here the tilt speaks not of unease but of speed and vitality. The diagonals make the run feel like a downhill rush, matching the cutting and the music.',
+    },
+  ],
+  history:
+    "The canted frame has its roots in [[german-expressionism|German Expressionism]]. In The Cabinet of Dr. Caligari (1920), what tilts is mainly the set: slanted walls, warped windows, streets painted as diagonals, while the camera itself stays mostly level. During the 1920s, German and Soviet filmmakers began tilting the camera itself; Dziga Vertov's Man with a Movie Camera (1929) is one of the best-known early examples. The name “Dutch” is often said to be a corruption of “Deutsch” (German), though its exact origin is not reliably documented.\n\nThe technique traveled to Hollywood with émigré artists and the influence of German cinema. Universal's horror cycle used it early, most notably in Bride of Frankenstein (1935), and 1940s [[film-noir]] turned the canted frame into a sign of a decadent world. The high point is The Third Man (1949): Carol Reed and Robert Krasker tilted the camera so often that, according to a frequently told anecdote, director William Wyler sent Reed a spirit level to put on his camera next time.\n\nFrom the 1960s on, the canted frame split into two branches. The comic branch began with the Batman TV series (1966), where the villains' lairs were always shot askew. The serious branch continued with [[spike-lee|Spike Lee]], [[brian-de-palma|Brian De Palma]] and Terry Gilliam, then spread through music videos and 1990s action films. After the failure of Battlefield Earth (2000), many critics came to see its overuse as a sign of inexperience.",
+  milestones: [
+    { year: '1920', text: 'The Cabinet of Dr. Caligari builds an entire world out of slanted lines in the set design, the aesthetic groundwork for the canted frame.' },
+    { year: '1929', text: 'Man with a Movie Camera tilts the camera itself, one of the most cited early examples.' },
+    { year: '1935', text: 'Bride of Frankenstein uses a run of canted close-ups in the laboratory scene, bringing the technique into Hollywood horror.' },
+    { year: '1949', text: 'The Third Man tilts the camera throughout; Robert Krasker wins the Oscar for black-and-white cinematography.' },
+    { year: '1966', text: "The Batman TV series shoots the villains' lairs in canted frames, opening a playful branch of the technique." },
+    { year: '1989', text: 'Do the Right Thing uses canted frames that intensify with the heat and the conflict over one summer day in Brooklyn.' },
+    { year: '2000', text: 'Battlefield Earth tilts almost every shot and becomes the classic counterexample.' },
+  ],
+  artistry:
+    "The Dutch angle is one of the most conspicuous techniques there is: the audience needs no training to see that the frame is tipping over. That conspicuousness is a strength when a film needs to say outright that order has been lost, as in Carol Reed's Vienna, and a weakness when it stands in for real drama. Roger Ebert, writing about Battlefield Earth, remarked in essence that the director had learned from better films that directors sometimes tilt their cameras, but had not learned why.\n\nThe filmmakers who use it well treat the tilt as a variable with a progression, not a look. Spike Lee lets it rise with the temperature; De Palma lets it rise with the character's realization; Reed keeps it constant but changes direction constantly so each cut is a collision. What they share: their films still have level frames as reference points. Without those reference points, the viewer's eye corrects itself after a few minutes and the tilt stops meaning anything.",
+  ratings: { difficulty: 2, impact: 4, ubiquity: 3, cost: 1 },
+  moods: ['unease', 'tension', 'chaos', 'subjectivity', 'energy'],
+  related: [
+    { id: 'camera-roll', note: 'The camera rotates around the lens axis during the shot; a Dutch angle is a fixed tilt on that same axis.' },
+    { id: 'tilt', note: 'Easily confused by name: a tilt pivots up or down around the horizontal axis, and the horizon stays level.' },
+    { id: 'low-angle', note: 'A familiar pairing: looking up and tilting at once makes a character both threatening and precarious.' },
+    { id: 'wide-angle-lens', note: 'A wide lens stretches the diagonals and makes the tilt more visible, especially in close-ups.' },
+    { id: 'diagonal-composition', note: 'A Dutch angle is the fastest way to turn every horizontal and vertical in a scene into a diagonal.' },
+    { id: 'handheld', note: "A handheld camera tilts naturally with the operator's shoulder; many modern films combine the two for a sense of chaos." },
+  ],
+  references: [
+    { title: "The Filmmaker's Eye", author: 'Gustavo Mercado', year: 2010, kind: 'book', note: 'Has a dedicated chapter on the canted shot with compositional analysis.' },
+    { title: 'Film Art: An Introduction', author: 'David Bordwell & Kristin Thompson', kind: 'book' },
+    { title: 'Cinematography: Theory and Practice', author: 'Blain Brown', kind: 'book' },
+    { title: 'Dutch angle', kind: 'wiki', url: 'https://en.wikipedia.org/wiki/Dutch_angle' },
+  ],
+} satisfies Technique;

@@ -1,0 +1,100 @@
+import type { School } from '../types';
+
+export default {
+  id: 'soviet-montage',
+  name: 'Soviet Montage',
+  nameVi: 'Trường phái dựng phim Xô viết',
+  period: '1924–1930',
+  region: 'Liên Xô',
+  tagline: 'Hai cú máy va vào nhau sinh ra ý nghĩa thứ ba: dựng phim trở thành vũ khí tư tưởng của nước Nga cách mạng.',
+  summary:
+    'Trường phái dựng phim Xô viết là nhóm đạo diễn và nhà lý luận hoạt động tại Liên Xô giữa thập niên 1920, những người coi dựng phim là bản chất của điện ảnh. Với họ, một cú máy đứng riêng chỉ là nguyên liệu; ý nghĩa chỉ xuất hiện khi nó được đặt cạnh cú máy khác. Từ các thí nghiệm của Lev Kuleshov về [[kuleshov-effect|hiệu ứng Kuleshov]] tới lý thuyết va chạm của [[sergei-eisenstein|Sergei Eisenstein]], họ biến bàn dựng thành nơi bộ phim thật sự được viết ra.\n\nCác thành viên không chung một học thuyết. Eisenstein xem [[montage]] là xung đột: hai hình ảnh đối nghịch va vào nhau để bật ra một khái niệm trong đầu khán giả, như cảnh công nhân bị thảm sát dựng xen với cảnh mổ bò trong Strike (1925). Vsevolod Pudovkin ví cú máy như viên gạch, xếp nối để dẫn cảm xúc người xem theo một mạch liền. Dziga Vertov bác bỏ cả kịch bản lẫn diễn viên, đòi một "Kino-Glaz" (Mắt-Điện ảnh) ghi lại đời sống rồi tái tổ chức nó trên bàn dựng.\n\nĐiểm chung là nhịp dựng nhanh, cú máy ngắn, cận cảnh dồn dập, bố cục chéo đầy lực và quần chúng thay cho ngôi sao làm nhân vật chính. Eisenstein còn phân loại các kiểu dựng theo độ dài cú máy, nhịp chuyển động trong khung, sắc độ cảm xúc, các "bội âm" của hình ảnh và cuối cùng là dựng trí tuệ, nơi hai hình ảnh cụ thể gợi ra một ý niệm trừu tượng.',
+  context:
+    'Sau Cách mạng Tháng Mười 1917 và nội chiến, công nghiệp điện ảnh Nga gần như sụp đổ: nhiều nhà sản xuất và ngôi sao di cư, thiết bị hỏng, phim nhựa phải nhập khẩu và luôn khan hiếm. Năm 1919 chính quyền Xô viết quốc hữu hoá ngành điện ảnh và lập trường điện ảnh quốc gia tại Moskva, tiền thân của VGIK. Thiếu phim nhựa, xưởng của Kuleshov học trên các phim có sẵn, thường được nhắc tới nhất là Intolerance (1916) của D. W. Griffith: học viên xem đi xem lại tới khi thuộc cấu trúc từng cảnh rồi sắp xếp lại các trường đoạn trên giấy theo hàng trăm cách, để nghiên cứu cách cú cắt tạo nghĩa. Lãnh đạo Bolshevik coi điện ảnh là công cụ tuyên truyền hữu hiệu cho một dân số phần lớn mù chữ và nói nhiều thứ tiếng, nên phim câm kể bằng hình ảnh thuần tuý có lợi thế.\n\nThời kỳ Chính sách Kinh tế Mới (NEP, 1921–1928) cho phép một không khí thử nghiệm tương đối cởi mở, chịu ảnh hưởng của chủ nghĩa Kiến tạo, Vị lai và sân khấu của Vsevolod Meyerhold, nơi Eisenstein từng học. Các dịp kỷ niệm của nhà nước đặt hàng những bộ phim lớn: Battleship Potemkin cho 20 năm cách mạng 1905, October cho 10 năm Cách mạng Tháng Mười. Cuối thập niên 1920, kế hoạch 5 năm của Stalin siết chặt văn hoá, phim âm thanh xuất hiện, và năm 1934 chủ nghĩa hiện thực xã hội chủ nghĩa trở thành học thuyết chính thức. Dựng phim thử nghiệm bị phê phán là "chủ nghĩa hình thức", khép lại phong trào.',
+  traits: [
+    'Cú máy ngắn và nhịp dựng nhanh: nhiều đoạn chỉ vài khung hình mỗi cú, cắt dồn theo nhịp như âm nhạc để tạo cú sốc thị giác.',
+    'Va chạm giữa các cú máy: đối lập hướng chuyển động, cỡ cảnh, khối sáng tối và tốc độ để sinh ra xung lực thay vì sự liền mạch vô hình.',
+    'Ẩn dụ bằng dựng phim: hình ảnh ngoài truyện chen vào để bình luận, như con công máy gắn với Kerensky trong October hay ba tượng sư tử đá như đứng dậy trong Battleship Potemkin.',
+    'Quần chúng làm nhân vật chính: đám đông công nhân, thuỷ thủ, nông dân thay cho ngôi sao, nhiều vai do người không chuyên đóng theo nguyên tắc chọn người theo ngoại hình (typage).',
+    'Bố cục chéo và góc máy lạ đầy lực, gần với nhiếp ảnh và đồ hoạ Kiến tạo: cột buồm, nòng pháo, bậc thang cắt khung hình thành các khối hình học.',
+    'Thời gian co giãn trên bàn dựng: hành động được lặp lại từ nhiều góc để kéo dài, như cảnh bậc thang Odessa dài hơn nhiều so với thời gian thực.',
+    'Vertov đẩy phim tư liệu thành thử nghiệm thuần hình ảnh: chồng hình, chia màn hình, dừng hình, quay chậm, để lộ cả người quay và người dựng trong phim.',
+  ],
+  techniques: [
+    { id: 'montage', note: 'Trung tâm của mọi lý thuyết: Eisenstein dựng va chạm, Pudovkin dựng nối, Vertov dựng tư liệu. Cảnh bậc thang Odessa là bài học kinh điển về nhịp và xung đột.' },
+    { id: 'kuleshov-effect', note: 'Theo lời kể của Kuleshov và Pudovkin, cùng một gương mặt vô cảm của diễn viên Ivan Mozzhukhin được ghép với các hình ảnh khác nhau, và khán giả đọc ra những cảm xúc khác nhau.' },
+    { id: 'cross-cutting', note: 'Strike dựng xen cảnh lính đàn áp công nhân với cảnh lò mổ, biến dựng song song thành phép so sánh tư tưởng chứ không chỉ để tạo hồi hộp như Griffith.' },
+    { id: 'close-up', note: 'Gương mặt, bàn tay, hàng ủng lính dồn xuống bậc thang được cắt rời khỏi không gian và dùng như những "chữ" trong câu dựng.' },
+    { id: 'low-angle', note: 'Thuỷ thủ, công nhân, cột buồm và nòng pháo được quay từ dưới lên, ngước nhìn như tượng đài, gần với nhiếp ảnh góc lạ của Aleksandr Rodchenko cùng thời.' },
+    { id: 'superimposition', note: 'Man with a Movie Camera chồng hình người quay phim khổng lồ lên đám đông, chồng con mắt lên ống kính, biến máy quay thành nhân vật.' },
+    { id: 'split-screen', note: 'Vertov chia đôi khung hình để Nhà hát Bolshoi như gập lại vào chính nó, một trong những thí nghiệm hình ảnh nổi tiếng nhất của Man with a Movie Camera.' },
+    { id: 'freeze-frame', note: 'Chuyển động đột ngột đứng hình rồi chuyển sang cảnh Elizaveta Svilova cắt chính những khung hình đó trên bàn dựng, phơi bày quá trình làm phim.' },
+    { id: 'contrapuntal-sound', note: 'Tuyên bố về âm thanh năm 1928 của Eisenstein, Pudovkin và Grigori Alexandrov đòi dùng âm thanh đối âm với hình, chống lại lối thoại đồng bộ chỉ để minh hoạ.' },
+  ],
+  keyFilms: [
+    {
+      film: 'Strike',
+      year: 1925,
+      director: 'Sergei Eisenstein',
+      note: 'Phim dài đầu tay của Eisenstein, quay phim Eduard Tisse. Kết phim dựng xen cuộc thảm sát công nhân với cảnh giết bò trong lò mổ, ví dụ sớm và trực diện của dựng ẩn dụ.',
+    },
+    {
+      film: 'Battleship Potemkin',
+      year: 1925,
+      director: 'Sergei Eisenstein',
+      note: 'Cuộc binh biến trên chiến hạm năm 1905. Cảnh bậc thang Odessa, với cỗ xe nôi lăn xuống giữa loạt đạn, kéo dài thời gian bằng dựng và là một trong những đoạn phim được phân tích nhiều nhất lịch sử điện ảnh.',
+    },
+    {
+      film: 'Mother',
+      year: 1926,
+      director: 'Vsevolod Pudovkin',
+      note: 'Chuyển thể tiểu thuyết của Maxim Gorky, quay phim Anatoli Golovnya. Pudovkin dựng cảm xúc theo lối nối tiếp, như dòng băng tan trên sông xen với đoàn biểu tình, hình ảnh của sức sống bùng lên.',
+    },
+    {
+      film: 'October',
+      year: 1928,
+      director: 'Sergei Eisenstein & Grigori Alexandrov',
+      note: 'Dựng lại Cách mạng Tháng Mười cho dịp kỷ niệm 10 năm. Eisenstein đẩy dựng trí tuệ tới cực điểm: Kerensky xen với con công máy, chuỗi tượng thần từ tượng Chúa tới tượng gỗ thô để chất vấn khái niệm "Thượng đế".',
+    },
+    {
+      film: 'Man with a Movie Camera',
+      year: 1929,
+      director: 'Dziga Vertov',
+      note: 'Không kịch bản, không diễn viên, không bảng chữ. Mikhail Kaufman quay đời sống ở nhiều thành phố Xô viết, Elizaveta Svilova dựng thành một ngày đô thị, một bản giao hưởng hình ảnh tự phơi bày cách nó được làm ra.',
+    },
+    {
+      film: 'Earth',
+      year: 1930,
+      director: 'Alexander Dovzhenko',
+      note: 'Phim về tập thể hoá nông nghiệp ở Ukraina, dựng chậm và trữ tình hơn hẳn Eisenstein: cánh đồng lúa, trái cây dưới mưa, gương mặt nông dân tĩnh lặng, cho thấy montage cũng có thể là thơ.',
+    },
+    {
+      film: 'The Extraordinary Adventures of Mr. West in the Land of the Bolsheviks',
+      year: 1924,
+      director: 'Lev Kuleshov',
+      note: 'Phim hài châm biếm của xưởng Kuleshov, nhại phim Mỹ qua chuyến đi Moskva của một người Mỹ đầy định kiến; nơi các học trò như Pudovkin, người đóng một vai trong phim, thực hành lý thuyết dựng trên phim truyện.',
+    },
+  ],
+  people: ['sergei-eisenstein'],
+  otherFigures: [
+    'Lev Kuleshov — đạo diễn, nhà lý luận, người lập xưởng thí nghiệm dựng phim',
+    'Vsevolod Pudovkin — đạo diễn Mother, The End of St. Petersburg, Storm Over Asia',
+    'Dziga Vertov — đạo diễn loạt thời sự Kino-Pravda, Man with a Movie Camera',
+    'Alexander Dovzhenko — đạo diễn Arsenal, Earth',
+    'Eduard Tisse — quay phim của Eisenstein từ Strike tới Alexander Nevsky',
+    'Elizaveta Svilova — dựng phim cho Vertov',
+    'Mikhail Kaufman — quay phim Man with a Movie Camera, em trai Vertov',
+    'Esfir Shub — đạo diễn phim tư liệu dựng từ phim lưu trữ, The Fall of the Romanov Dynasty',
+    'Grigori Alexandrov — đồng đạo diễn October, đồng tác giả tuyên bố về âm thanh 1928',
+    'Anatoli Golovnya — quay phim của Pudovkin',
+  ],
+  legacy:
+    'Từ cuối thập niên 1920, Battleship Potemkin được chiếu và bàn luận rộng rãi ở châu Âu và Mỹ. Hollywood tiếp thu lối dựng Xô viết dưới dạng "montage sequence", chuỗi cú máy ngắn tóm tắt thời gian, mà Slavko Vorkapich là người thực hiện nổi tiếng nhất. [[alfred-hitchcock|Alfred Hitchcock]] nhiều lần giải thích hiệu ứng Kuleshov khi nói về cách ông dựng cảnh nhìn, và cảnh tắm trong Psycho (1960) là bài học dựng va chạm bằng hàng chục cú máy ngắn. [[brian-de-palma|Brian De Palma]] trích dẫn trực tiếp cỗ xe nôi Odessa trong cảnh nhà ga của The Untouchables (1987).\n\nVertov để lại di sản riêng cho phim tư liệu: [[cinema-verite|cinéma vérité]] là cách dịch tên Kino-Pravda sang tiếng Pháp, và [[jean-luc-godard|Jean-Luc Godard]] lập Nhóm Dziga Vertov cuối thập niên 1960. Ngày nay, từ phim quảng cáo, video âm nhạc tới chuỗi luyện tập trong phim thể thao, ý tưởng rằng nghĩa nằm ở chỗ nối giữa hai hình ảnh vẫn là nền tảng của mọi bàn dựng.',
+  references: [
+    { title: 'Film Form: Essays in Film Theory', author: 'Sergei Eisenstein', year: 1949, kind: 'book', note: 'Tuyển tập tiểu luận do Jay Leyda biên dịch, gồm các bài về dựng va chạm và các phương pháp dựng.' },
+    { title: 'Film Technique and Film Acting', author: 'V. I. Pudovkin', kind: 'book' },
+    { title: 'Kino: A History of the Russian and Soviet Film', author: 'Jay Leyda', year: 1960, kind: 'book' },
+    { title: 'The Cinema of Eisenstein', author: 'David Bordwell', year: 1993, kind: 'book' },
+    { title: 'Soviet montage theory', kind: 'wiki', url: 'https://en.wikipedia.org/wiki/Soviet_montage_theory' },
+  ],
+} satisfies School;
