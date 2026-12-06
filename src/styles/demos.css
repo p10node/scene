@@ -147,6 +147,11 @@
   height: 0.9rem;
   fill: currentColor;
 }
+.vf-play[aria-pressed="true"] {
+  background: var(--card-ink);
+  color: var(--card);
+  border-color: var(--card-ink);
+}
 .vf-scrub {
   flex: 1;
   min-width: 3rem;

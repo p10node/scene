@@ -4,6 +4,18 @@ All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), the versions
 [semantic versioning](https://semver.org).
 
+## [Unreleased]
+
+### Added
+
+- Sound in the editing and sound simulations (all nine sound techniques, and J-cut/L-cut, smash cut,
+  shot/reverse shot, split screen, continuity editing, standard cut and montage). Real recordings play in step
+  with the playhead: a train, a door, footsteps, room tone, Grieg, Joplin and Sousa, LibriVox voices. Sound
+  is off until the viewer presses the speaker button next to Play.
+- Every recording is in the public domain or under CC0, credited in `LICENSE-CONTENT.md`.
+  `scripts/sounds.ts` records the source, its licence and the cut of each file and can rebuild them;
+  `bun run check` fails if a source is declared under any other licence.
+
 ## [1.1.0] - 2026-12-06
 
 ### Added

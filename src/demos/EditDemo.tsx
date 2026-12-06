@@ -2,6 +2,7 @@ import { type PointerEvent, useEffect, useId, useRef, useState } from 'react';
 import { num, tx } from '../i18n';
 import type { AudioClip, EditSpec, Layer, Shot } from './editSpecs';
 import { dx } from './i18n';
+import { preload, SoundTrack, setSound, useSoundLive, useSoundOn, wakeSound } from './sound';
 import { useAutoplay } from './useAutoplay';
 
 const SHIRT = { A: '#D67E2C', B: '#505BA6' } as const;
@@ -220,6 +221,9 @@ export function EditDemo({ spec }: { spec: EditSpec }) {
   const clock = useRef(0);
   const run = useRef(playing);
   run.current = playing;
+  const soundOn = useSoundOn();
+  const live = useSoundLive();
+  const track = useRef<SoundTrack | null>(null);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: rewind when the technique changes
   useEffect(() => {
@@ -228,15 +232,40 @@ export function EditDemo({ spec }: { spec: EditSpec }) {
   }, [spec]);
 
   useEffect(() => {
+    if (soundOn) preload(spec.audio);
+  }, [soundOn, spec]);
+
+  // The recordings follow the playhead while sound is on; picture then follows the audio clock (tick).
+  useEffect(() => {
+    if (!live || !playing || !spec.audio.length) return;
+    const tr = new SoundTrack(spec.audio);
+    track.current = tr;
+    tr.start(clock.current);
+    const visibility = () => (document.hidden ? tr.stop() : tr.start(clock.current));
+    document.addEventListener('visibilitychange', visibility);
+    return () => {
+      document.removeEventListener('visibilitychange', visibility);
+      tr.stop();
+      track.current = null;
+    };
+  }, [live, playing, spec]);
+
+  useEffect(() => {
     let raf = 0;
     let last = performance.now();
+    const loop = spec.dur + 0.6;
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
       if (!run.current || document.hidden) return;
-      clock.current = (clock.current + dt) % (spec.dur + 0.6);
-      setT(Math.min(spec.dur - 0.001, clock.current));
+      let next = track.current?.position() ?? clock.current + dt;
+      if (next >= loop) {
+        next %= loop;
+        track.current?.start(next);
+      }
+      clock.current = next;
+      setT(Math.min(spec.dur - 0.001, next));
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
@@ -259,6 +288,7 @@ export function EditDemo({ spec }: { spec: EditSpec }) {
     const px = ((e.clientX - r.left) / r.width) * TL_W;
     clock.current = Math.max(0, Math.min(spec.dur - 0.001, ((px - TL_X0) / (TL_W - TL_X0 - 4)) * spec.dur));
     setT(clock.current);
+    track.current?.start(clock.current);
   };
 
   return (
@@ -308,11 +338,38 @@ export function EditDemo({ spec }: { spec: EditSpec }) {
         </svg>
       </div>
       <div className="vf-bar" style={{ paddingTop: 0 }}>
-        <button type="button" className="vf-play" onClick={() => setPlaying((p) => !p)} aria-label={playing ? tx('Tạm dừng', 'Pause') : tx('Chạy', 'Play')}>
+        <button
+          type="button"
+          className="vf-play"
+          onClick={() => {
+            wakeSound();
+            setPlaying((p) => !p);
+          }}
+          aria-label={playing ? tx('Tạm dừng', 'Pause') : tx('Chạy', 'Play')}
+        >
           <svg viewBox="0 0 16 16" aria-hidden="true">
             <path d={playing ? 'M4 3h3v10H4zM9 3h3v10H9z' : 'M4 2.5v11l9-5.5z'} />
           </svg>
         </button>
+        {spec.audio.length > 0 && (
+          <button
+            type="button"
+            className="vf-play"
+            aria-pressed={soundOn}
+            onClick={() => {
+              setSound(!soundOn);
+              // turning sound on is asking to hear it: a paused simulation starts
+              if (!soundOn) setPlaying(true);
+            }}
+            aria-label={tx('Âm thanh', 'Sound')}
+            title={soundOn ? tx('Tắt tiếng', 'Mute') : tx('Bật tiếng', 'Unmute')}
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M1.5 5.5h3l4-3v11l-4-3h-3z" />
+              <path d={soundOn ? 'M11 5.2a4 4 0 0 1 0 5.6M12.9 3.3a6.6 6.6 0 0 1 0 9.4' : 'M10.8 6l3.8 4M14.6 6l-3.8 4'} fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" />
+            </svg>
+          </button>
+        )}
         <span className="num" style={{ color: 'var(--card-ink-2)' }}>
           {num(t)} / {num(spec.dur)} {tx('giây · bấm vào dòng thời gian để tua', 's · click the timeline to scrub')}
         </span>

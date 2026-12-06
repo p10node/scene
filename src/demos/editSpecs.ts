@@ -1,4 +1,6 @@
 /** Illustration scripts for the editing and sound groups: storyboard-style frames + a timeline. */
+import type { SoundId } from './audio';
+import type { SoundClip } from './sound';
 
 export interface Shot {
   bg: 'int' | 'ext' | 'night' | 'black' | 'white';
@@ -23,10 +25,9 @@ export interface Clip {
   to: number;
   tag: string;
 }
-export interface AudioClip {
+/** A clip on an audio track, and the recording it plays (src/demos/audio, see scripts/sounds.ts). */
+export interface AudioClip extends SoundClip {
   track: number;
-  from: number;
-  to: number;
   label: string;
   kind: 'dialogue' | 'music' | 'fx' | 'room';
 }
@@ -90,7 +91,16 @@ const int = (who: Shot['who'], size: Shot['size'], extra: Partial<Shot> = {}): S
 const ext = (who: Shot['who'], size: Shot['size'], extra: Partial<Shot> = {}): Shot => ({ bg: 'ext', who, size, ...extra });
 const night = (who: Shot['who'], size: Shot['size'], extra: Partial<Shot> = {}): Shot => ({ bg: 'night', who, size, ...extra });
 const FACE: Shot = int('A', 'close');
-const talk = (track: number, from: number, to: number, label: string): AudioClip => ({ track, from, to, label, kind: 'dialogue' });
+/** Dialogue. voice-a (a man) and voice-b (a woman) hold separate phrases: voice-a at 0, 2.5 and 4.5 s, voice-b at 0, 5.5 and 7.5 s. */
+const talk = (track: number, from: number, to: number, label: string, sound: SoundId, offset = 0): AudioClip => ({
+  track,
+  from,
+  to,
+  label,
+  kind: 'dialogue',
+  sound,
+  offset,
+});
 
 export const EDIT_SPECS: Record<string, EditSpec> = {
   'standard-cut': build(
@@ -99,7 +109,8 @@ export const EDIT_SPECS: Record<string, EditSpec> = {
       { d: 3, tag: 'B', shot: FACE },
     ],
     {
-      audio: [talk(0, 0, 6, 'Lời thoại chạy liền')],
+      // offset 1: the man is mid-sentence when the picture cuts at 3 s
+      audio: [talk(0, 0, 6, 'Lời thoại chạy liền', 'talk', 1)],
       watch: 'Hình đổi tức thì từ khung này sang khung khác; âm thanh chạy liền nên mắt không thấy vấp.',
     },
   ),
@@ -129,7 +140,7 @@ export const EDIT_SPECS: Record<string, EditSpec> = {
       shot,
     })),
     {
-      audio: [{ track: 0, from: 0, to: 5.4, label: 'Một bản nhạc xuyên suốt', kind: 'music' }],
+      audio: [{ track: 0, from: 0, to: 5.4, label: 'Một bản nhạc xuyên suốt', kind: 'music', sound: 'happy', fade: [0.01, 0.5] }],
       watch: 'Chuỗi hình ngắn nén nhiều ngày thành vài giây, được buộc lại bằng một bản nhạc.',
     },
   ),
@@ -151,7 +162,7 @@ export const EDIT_SPECS: Record<string, EditSpec> = {
       { d: 3, tag: 'A', shot: int('A', 'close', { look: 1 }) },
     ],
     {
-      audio: [talk(0, 0, 2.2, 'A nói'), talk(1, 2.2, 7, 'B nói'), talk(0, 7, 9, 'A nói')],
+      audio: [talk(0, 0, 2.2, 'A nói', 'voice-a'), talk(1, 2.2, 7, 'B nói', 'voice-b'), talk(0, 7, 9, 'A nói', 'voice-a', 2.5)],
       labels: [
         { from: 2.2, to: 3, text: 'J-cut: tiếng của B đến trước hình B' },
         { from: 6, to: 7, text: 'L-cut: hình đã về A, tiếng B còn kéo dài' },
@@ -166,8 +177,8 @@ export const EDIT_SPECS: Record<string, EditSpec> = {
     ],
     {
       audio: [
-        { track: 0, from: 0, to: 3.4, label: 'Gần như im lặng', kind: 'room' },
-        { track: 0, from: 3.4, to: 6, label: 'Tiếng động lớn', kind: 'fx' },
+        { track: 0, from: 0, to: 3.4, label: 'Gần như im lặng', kind: 'room', sound: 'night', fade: [0.3, 0.01] },
+        { track: 0, from: 3.4, to: 6, label: 'Tiếng động lớn', kind: 'fx', sound: 'train', fade: [0.005, 0.3] },
       ],
       watch: 'Từ tối và tĩnh sang sáng và ồn, không một nhịp chuyển: cú cắt như cái tát.',
     },
@@ -186,7 +197,7 @@ export const EDIT_SPECS: Record<string, EditSpec> = {
       shot: i % 2 ? int('B', 'close', { x: 0.12, look: -1 }) : int('A', 'close', { x: -0.12, look: 1 }),
     })),
     {
-      audio: [talk(0, 0, 1.6, 'A'), talk(1, 1.6, 3.2, 'B'), talk(0, 3.2, 4.8, 'A'), talk(1, 4.8, 6.4, 'B')],
+      audio: [talk(0, 0, 1.6, 'A', 'voice-a', 2.5), talk(1, 1.6, 3.2, 'B', 'voice-b', 5.5), talk(0, 3.2, 4.8, 'A', 'voice-a', 4.5), talk(1, 4.8, 6.4, 'B', 'voice-b', 7.5)],
       watch: 'Hai khung đối xứng luân phiên: A nhìn sang phải, B nhìn sang trái, như đang nhìn nhau.',
     },
   ),
@@ -250,7 +261,7 @@ export const EDIT_SPECS: Record<string, EditSpec> = {
     dur: 6,
     video: [{ from: 0, to: 6, tag: 'A' }],
     video2: [{ from: 0, to: 6, tag: 'B' }],
-    audio: [talk(0, 0, 6, 'Cuộc gọi điện thoại')],
+    audio: [talk(0, 0, 6, 'Cuộc gọi điện thoại', 'phone')],
     render: () => ({
       layers: [
         { shot: int('A', 'close', { look: 1 }), half: 'L' },
@@ -267,7 +278,7 @@ export const EDIT_SPECS: Record<string, EditSpec> = {
       { d: 1.4, tag: 'D', shot: int('B', 'close', { x: 0.12, look: -1 }), label: 'Cận B, hướng nhìn đối lại' },
       { d: 1.6, tag: 'A', shot: int('AB', 'wide'), label: 'Trở về toàn cảnh' },
     ],
-    { audio: [talk(0, 0, 7.9, 'Thoại liền mạch qua mọi cú cắt')], watch: 'Rộng trước, cận sau, hướng nhìn khớp nhau: khán giả luôn biết ai đang ở đâu.' },
+    { audio: [talk(0, 0, 7.9, 'Thoại liền mạch qua mọi cú cắt', 'talk')], watch: 'Rộng trước, cận sau, hướng nhìn khớp nhau: khán giả luôn biết ai đang ở đâu.' },
   ),
   'axial-cut': build(
     [
@@ -296,14 +307,14 @@ export const EDIT_SPECS: Record<string, EditSpec> = {
 
   /* ───────── Sound ───────── */
   'diegetic-sound': build([{ d: 6, tag: 'A', shot: int('A', 'med', { x: -0.4, icon: 'radio' }) }], {
-    audio: [{ track: 0, from: 0, to: 6, label: 'Nhạc phát ra từ chiếc radio', kind: 'fx' }],
+    audio: [{ track: 0, from: 0, to: 6, label: 'Nhạc phát ra từ chiếc radio', kind: 'fx', sound: 'radio', fade: [0.2, 0.4] }],
     labels: [{ from: 0, to: 6, text: 'Nguồn âm nằm trong thế giới phim: nhân vật cũng nghe thấy' }],
     watch: 'Âm thanh có nguồn trong cảnh, dù nguồn đó có lọt vào khung hay không.',
   }),
   'non-diegetic-sound': build([{ d: 6, tag: 'A', shot: (p) => ext('A', 'wide', { x: lerp(-0.6, 0.6, p) }) }], {
     audio: [
-      { track: 0, from: 0, to: 6, label: 'Tiếng gió, bước chân', kind: 'room' },
-      { track: 1, from: 0, to: 6, label: 'Nhạc nền', kind: 'music' },
+      { track: 0, from: 0, to: 6, label: 'Tiếng gió, bước chân', kind: 'room', sound: 'walk', gain: 0.8, fade: [0.3, 0.4] },
+      { track: 1, from: 0, to: 6, label: 'Nhạc nền', kind: 'music', sound: 'score', fade: [0.4, 0.6] },
     ],
     labels: [{ from: 0, to: 6, text: 'Rãnh nhạc này chỉ khán giả nghe được' }],
     watch: 'Nhạc nền đến từ bên ngoài câu chuyện: nhân vật không hề biết nó tồn tại.',
@@ -314,7 +325,7 @@ export const EDIT_SPECS: Record<string, EditSpec> = {
       { d: 2.4, tag: 'B', shot: { bg: 'int', icon: 'door' } },
     ],
     {
-      audio: [{ track: 0, from: 1, to: 4.4, label: 'Tiếng gõ cửa', kind: 'fx' }],
+      audio: [{ track: 0, from: 1, to: 4.4, label: 'Tiếng gõ cửa', kind: 'fx', sound: 'knock' }],
       labels: [
         { from: 1, to: 3.6, text: 'Âm đến trước: nguồn âm còn ở ngoài khung' },
         { from: 3.6, to: 6, text: 'Hình xác nhận điều tai đã nghe' },
@@ -329,8 +340,8 @@ export const EDIT_SPECS: Record<string, EditSpec> = {
     ],
     {
       audio: [
-        { track: 0, from: 0, to: 3, label: 'Tiếng phòng', kind: 'room' },
-        { track: 1, from: 1.7, to: 6, label: 'Tiếng tàu hoả', kind: 'fx' },
+        { track: 0, from: 0, to: 3, label: 'Tiếng phòng', kind: 'room', sound: 'room', fade: [0.3, 0.02] },
+        { track: 1, from: 1.7, to: 6, label: 'Tiếng tàu hoả', kind: 'fx', sound: 'train', fade: [0.005, 0.5] },
       ],
       labels: [{ from: 1.7, to: 3, text: 'Âm của cảnh sau tràn sang cảnh trước' }],
       watch: 'Âm thanh bắc cầu qua cú cắt, kéo khán giả sang cảnh mới trước khi hình kịp đổi.',
@@ -343,7 +354,7 @@ export const EDIT_SPECS: Record<string, EditSpec> = {
       { d: 2, tag: 'C', shot: night('A', 'med') },
     ],
     {
-      audio: [{ track: 0, from: 0, to: 6, label: 'Tiếng hiện trường', kind: 'room' }, talk(1, 0.4, 5.6, 'Giọng kể')],
+      audio: [{ track: 0, from: 0, to: 6, label: 'Tiếng hiện trường', kind: 'room', sound: 'country', fade: [0.3, 0.4] }, talk(1, 0.4, 5.6, 'Giọng kể', 'narrator')],
       labels: [{ from: 0.4, to: 5.6, text: 'Giọng nói không thuộc về cảnh nào trong hình' }],
       watch: 'Một giọng kể phủ lên nhiều cảnh, nói điều hình ảnh không tự nói được.',
     },
@@ -357,28 +368,38 @@ export const EDIT_SPECS: Record<string, EditSpec> = {
     ],
     {
       audio: [
-        { track: 0, from: 2, to: 3.6, label: 'Mô-típ', kind: 'music' },
-        { track: 0, from: 5.6, to: 7.2, label: 'Mô-típ', kind: 'music' },
+        { track: 0, from: 2, to: 3.6, label: 'Mô-típ', kind: 'music', sound: 'motif', fade: [0.01, 0.25] },
+        { track: 0, from: 5.6, to: 7.2, label: 'Mô-típ', kind: 'music', sound: 'motif', fade: [0.01, 0.25] },
       ],
       watch: 'Một nét nhạc gắn với một nhân vật hay mối nguy, lặp lại mỗi khi nó có mặt.',
     },
   ),
   'contrapuntal-sound': build([{ d: 6, tag: 'A', shot: night('A', 'close') }], {
-    audio: [{ track: 0, from: 0, to: 6, label: 'Một bản nhạc vui tươi', kind: 'music' }],
+    audio: [{ track: 0, from: 0, to: 6, label: 'Một bản nhạc vui tươi', kind: 'music', sound: 'happy', fade: [0.01, 0.4] }],
     labels: [{ from: 0, to: 6, text: 'Hình u ám, nhạc tươi vui: hai lớp nghĩa cãi nhau' }],
     watch: 'Âm thanh nói ngược lại hình ảnh, và chính độ vênh đó tạo ra nghĩa thứ ba.',
   }),
   silence: build([{ d: 6.5, tag: 'A', shot: int('AB', 'med') }], {
     audio: [
-      { track: 0, from: 0, to: 2.5, label: 'Thoại', kind: 'dialogue' },
-      { track: 1, from: 0, to: 2.5, label: 'Tiếng phòng', kind: 'room' },
-      { track: 1, from: 4.7, to: 6.5, label: 'Âm thanh trở lại', kind: 'fx' },
+      { track: 0, from: 0, to: 2.5, label: 'Thoại', kind: 'dialogue', sound: 'talk' },
+      { track: 1, from: 0, to: 2.5, label: 'Tiếng phòng', kind: 'room', sound: 'room', fade: [0.2, 0.02] },
+      { track: 1, from: 4.7, to: 6.5, label: 'Âm thanh trở lại', kind: 'fx', sound: 'thunder', fade: [0.005, 0.3] },
     ],
     labels: [{ from: 2.5, to: 4.7, text: 'Mọi âm thanh rút đi' }],
     watch: 'Khoảng trống trên cả hai rãnh tiếng: im lặng là một lựa chọn, không phải sự thiếu vắng.',
   }),
   foley: build([{ d: 6, tag: 'A', shot: (p) => ext('A', 'wide', { x: lerp(-0.8, 0.8, p) }) }], {
-    audio: Array.from({ length: 12 }, (_, i) => ({ track: 0, from: i * 0.5 + 0.05, to: i * 0.5 + 0.25, label: '', kind: 'fx' as const })),
+    // steps holds six footsteps, one every 0.5 s
+    audio: Array.from({ length: 12 }, (_, i) => ({
+      track: 0,
+      from: i * 0.5 + 0.05,
+      to: i * 0.5 + 0.38,
+      label: '',
+      kind: 'fx' as const,
+      sound: 'steps' as const,
+      offset: (i % 6) * 0.5,
+      fade: [0.003, 0.06] as [number, number],
+    })),
     labels: [{ from: 0, to: 6, text: 'Mỗi vạch là một tiếng bước chân thu lại trong phòng thu' }],
     watch: 'Tiếng động được diễn lại và đặt khớp từng khung với cử động trên hình.',
   }),

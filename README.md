@@ -98,11 +98,13 @@ bun run pages           # serve dist/ the way Cloudflare Pages will, on PAGES_PO
 | `bun run build`         | content index, `tsc`, `vite build`, one HTML file per page, `_headers` and `_redirects` |
 | `bun run preview`       | serves the built app with Vite (no headers, no redirects)                               |
 | `bun run pages`         | serves `dist/` with Cloudflare's local Pages runtime                                    |
-| `bun run check`         | `typecheck`, `lint` and `content:check` in a row (what CI runs)                         |
+| `bun run check`         | `typecheck`, `lint`, `content:check` and `sounds:check` in a row (what CI runs)         |
 | `bun run typecheck`     | content index, then `tsc -b`                                                            |
 | `bun run lint`          | Biome; `bun run format` applies its fixes                                               |
 | `bun run content:check` | validates every article in both languages                                               |
 | `bun run content:index` | writes `src/content/generated/*.json` (not committed)                                   |
+| `bun run sounds`        | downloads the source recordings and rebuilds `src/demos/audio/*.mp3` (needs ffmpeg)     |
+| `bun run sounds:check`  | each sound file has a recipe and a credit; each source is declared CC0 or public domain |
 
 ## How it is put together
 
@@ -118,6 +120,8 @@ A static site: Vite, React 19, TypeScript and three.js, built with Bun. There is
 | `src/content/load.ts`         | loads a full article on demand: each one is its own chunk                                          |
 | `src/engine/`                 | camera maths (`rig.ts`), the three.js stage (`stage.ts`), the move of every technique (`shots.ts`) |
 | `src/demos/`                  | the 3D viewfinder, the rig diagram, the editing bench, the time demo, the colour room              |
+| `src/demos/sound.ts`          | plays the recordings of the editing bench in step with the playhead (Web Audio)                    |
+| `scripts/sounds.ts`           | the source, licence and cut of every recording in `src/demos/audio/`, and the script that makes it |
 | `src/pages/`                  | the pages                                                                                          |
 | `src/entry-server.tsx`        | the app rendered to HTML at build time, for `scripts/prerender.ts`                                 |
 | `src/i18n/`                   | the two languages and their addresses                                                              |
@@ -222,6 +226,7 @@ The [release workflow](.github/workflows/release.yml) builds the site and attach
 
 - Code, including the simulations: [MIT](LICENSE).
 - Articles, glossary, timeline and the text of the site: [CC BY 4.0](LICENSE-CONTENT.md). Credit "Scene, p10node".
+- Sounds of the simulations: public domain and CC0 recordings, credited in [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
 - Typefaces (Big Shoulders Display, Literata, JetBrains Mono): SIL Open Font License.
 
 ## Contact

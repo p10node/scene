@@ -22,8 +22,10 @@
     "lint": "biome check .",
     "format": "biome check --write .",
     "content:check": "bun scripts/validate-content.ts",
-    "check": "bun run typecheck && bun run lint && bun run content:check",
-    "content:index": "bun scripts/build-index.ts"
+    "check": "bun run typecheck && bun run lint && bun run content:check && bun run sounds:check",
+    "content:index": "bun scripts/build-index.ts",
+    "sounds": "bun scripts/sounds.ts",
+    "sounds:check": "bun scripts/sounds.ts --check"
   },
   "dependencies": {
     "@fontsource-variable/big-shoulders-display": "^5.3.0",
