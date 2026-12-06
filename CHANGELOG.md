@@ -4,6 +4,31 @@ All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), the versions
 [semantic versioning](https://semver.org).
 
+## [1.1.0] - 2026-12-06
+
+### Added
+
+- The HTML file of every page now holds the page itself, rendered at build time, not only its `<head>`: search
+  engines read the whole article without running JavaScript, and the first screen no longer waits for the
+  bundle. In the browser React hydrates that HTML.
+- Favicons as files (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`): Google Search fetches the icon of
+  a site as a file to show it next to a result. Before, the icon was embedded in the page as a data URI.
+- Structured data: the author, the publisher's logo and the dates of every article.
+- The two fonts of the first screen are preloaded.
+
+### Changed
+
+- `lastmod` in the sitemap is the date of the last commit of the page's content. Before, it was the day of the
+  build for every page.
+- Indexable pages allow a snippet of any length and a large image preview in search results.
+- The Content-Security-Policy no longer allows `data:` images: nothing uses them now.
+
+### Fixed
+
+- In the glossary, a "see also" link to a movement or a filmmaker led to a page that does not exist.
+- In a list of related techniques, a note that names a filmmaker put a link inside the link of the row, which
+  is not valid HTML. The name is now plain text there.
+
 ## [1.0.0] - 2026-12-06
 
 First public release.
@@ -28,4 +53,5 @@ First public release.
 - The site is served by Cloudflare Pages instead of a container behind nginx. Security headers and the
   Content-Security-Policy moved to `_headers`.
 
+[1.1.0]: https://github.com/p10node/scene/releases/tag/v1.1.0
 [1.0.0]: https://github.com/p10node/scene/releases/tag/v1.0.0

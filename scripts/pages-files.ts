@@ -38,8 +38,9 @@ for (const file of new Glob('**/*.html').scanSync({ cwd: DIST })) {
  *
  *   script-src   the site's own bundle (including the lazy chunk of each article) and the inline script above.
  *   style-src    the site's stylesheets. React sets style="" through the CSSOM, which the CSP does not
- *                block, so 'unsafe-inline' is not needed.
- *   img-src      data: for the SVG favicon embedded in index.html.
+ *                block, so 'unsafe-inline' is not needed. The static HTML of a page has no style=""
+ *                either: scripts/prerender.ts moves those into a stylesheet under /assets/.
+ *   img-src      the site's own files only (the favicons, og.png).
  *   font-src     self-hosted fonts (fontsource); data: for the small subsets Vite inlines into the CSS.
  *   connect-src  the site itself only. There is no outside API; YouTube/Wikipedia links are plain <a>.
  */
@@ -49,7 +50,7 @@ const csp = [
   "form-action 'self'",
   "frame-ancestors 'self'",
   "object-src 'none'",
-  "img-src 'self' data:",
+  "img-src 'self'",
   "font-src 'self' data:",
   "style-src 'self'",
   ['script-src', "'self'", ...hashes].join(' '),

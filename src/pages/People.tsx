@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { DocSkeleton } from '../components/Skeleton';
-import { PageHead, Patch, Point, Prose, rich, usePageMeta } from '../components/ui';
+import { PageHead, Patch, Point, Prose, plain, rich, usePageMeta } from '../components/ui';
 import { useFitSticky } from '../components/useFitSticky';
 import { films as allFilms, categoryById, eventsForPerson, type Film, fold, href, people, personById, schoolById, schoolsOfPerson, techniqueById } from '../content';
 import { loadPerson, usePromise } from '../content/load';
@@ -145,7 +145,7 @@ function PersonBody({ p, films, schools, events }: { p: Person; films: Film[]; s
                   <b>
                     <Patch color={c?.patch} /> {t?.name ?? r.id.replace(/-/g, ' ')}
                   </b>
-                  <span>{rich(r.note)}</span>
+                  <span>{plain(r.note)}</span>
                   <small className="cap">{catName(c)}</small>
                 </Link>
               );

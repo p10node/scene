@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { PageHead, Patch, rich, usePageMeta } from '../components/ui';
-import { categoryById, fold, glossary, href, slug, techniqueById } from '../content';
+import { categoryById, fold, glossary, href, resolve, slug, techniqueById } from '../content';
 import { GLOSSARY_GROUPS } from '../content/taxonomy';
 import type { GlossaryGroup } from '../content/types';
 import { getLocale, tx } from '../i18n';
@@ -86,10 +86,12 @@ export function Glossary() {
                         <div className="chips" style={{ marginTop: '0.45rem' }}>
                           {g.see.map((id) => {
                             const t = techniqueById.get(id);
+                            // "see" also names movements and people: each goes to its own kind of page
+                            const target = resolve(id);
                             return (
-                              <Link key={id} to={href.technique(id)} className="chip">
+                              <Link key={id} to={target?.href ?? href.technique(id)} className="chip">
                                 <Patch color={t ? categoryById.get(t.category)?.patch : undefined} />
-                                {t?.name ?? id.replace(/-/g, ' ')}
+                                {target?.label ?? id.replace(/-/g, ' ')}
                               </Link>
                             );
                           })}

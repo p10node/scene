@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { Link, useParams } from 'react-router';
 import { DocSkeleton } from '../components/Skeleton';
-import { PageHead, Patch, Prose, rich, usePageMeta } from '../components/ui';
+import { PageHead, Patch, Prose, plain, rich, usePageMeta } from '../components/ui';
 import { useFitSticky } from '../components/useFitSticky';
 import { categoryById, eventsForSchool, href, personById, schoolById, schools, techniqueById } from '../content';
 import { loadSchool, usePromise } from '../content/load';
@@ -141,7 +141,7 @@ function SchoolBody({ s, events }: { s: School; events: TimelineEvent[] }) {
                   <b>
                     <Patch color={c?.patch} /> {t?.name ?? r.id.replace(/-/g, ' ')}
                   </b>
-                  <span>{rich(r.note)}</span>
+                  <span>{plain(r.note)}</span>
                   <small className="cap">{catName(c)}</small>
                 </Link>
               );

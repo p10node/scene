@@ -18,7 +18,11 @@ jobs:
     name: Check and build
     runs-on: ubuntu-latest
     steps:
+      # The whole history: scripts/prerender.ts dates every page (sitemap lastmod, structured data) by the
+      # commits of its content. In a shallow clone they would all carry the date of the last commit.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - uses: oven-sh/setup-bun@v2
         with:

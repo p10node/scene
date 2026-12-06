@@ -87,7 +87,8 @@ function makeBundle(locale: Locale, data: ContentIndex): Bundle {
       if (!f.uses.some((u) => u.technique.id === t.id)) f.uses.push({ technique: t, index });
     });
   }
-  const filmList = [...films.values()].sort((a, b) => a.year - b.year || a.title.localeCompare(b.title));
+  // 'en' is named so that the order is the same in the prerender and in every browser, whatever its language
+  const filmList = [...films.values()].sort((a, b) => a.year - b.year || a.title.localeCompare(b.title, 'en'));
   return {
     locale,
     techniques,

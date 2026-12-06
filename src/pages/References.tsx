@@ -30,7 +30,7 @@ function collect(refs: ReferenceIndex): Agg[] {
   for (const t of techniques()) add(refs.techniques[t.id] ?? [], t.name, href.technique(t.id));
   for (const s of schools()) add(refs.schools[s.id] ?? [], schoolTitle(s), href.school(s.id));
   for (const p of people()) add(refs.people[p.id] ?? [], p.name, href.person(p.id));
-  return [...m.values()].sort((a, b) => b.cited.length - a.cited.length || a.ref.title.localeCompare(b.ref.title));
+  return [...m.values()].sort((a, b) => b.cited.length - a.cited.length || a.ref.title.localeCompare(b.ref.title, 'en'));
 }
 
 export function References() {

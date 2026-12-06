@@ -20,6 +20,12 @@ export interface PageMeta {
 
 export { SITE_NAME, SITE_URL };
 
+/**
+ * <meta name="robots"> of every page that should be indexed. The max-* values lift Google's default
+ * limits on the result shown for the page: a snippet of any length and a large image preview.
+ */
+export const ROBOTS_INDEX = 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
+
 const T = (l: Locale, vi: string, en: string) => (l === 'en' ? en : vi);
 
 /** Cuts at a word boundary, at most n characters. */

@@ -23,9 +23,9 @@ export function Films() {
   const list = useMemo(() => {
     const fq = fold(q.trim());
     const out = films().filter((f) => (!dec || Math.floor(f.year / 10) * 10 === dec) && (!fq || fold(`${f.title} ${f.director}`).includes(fq)));
-    if (order === 'title') out.sort((a, b) => a.title.localeCompare(b.title));
+    if (order === 'title') out.sort((a, b) => a.title.localeCompare(b.title, 'en'));
     else if (order === 'uses') out.sort((a, b) => b.uses.length - a.uses.length || a.year - b.year);
-    else out.sort((a, b) => a.year - b.year || a.title.localeCompare(b.title));
+    else out.sort((a, b) => a.year - b.year || a.title.localeCompare(b.title, 'en'));
     return out;
   }, [q, order, dec]);
 

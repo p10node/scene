@@ -5,7 +5,7 @@ import { prefetchTechnique } from '../content/load';
 import type { TechniqueMeta } from '../content/types';
 import { tx } from '../i18n';
 import { catName } from '../i18n/labels';
-import { fullTitle, type PageMeta, SITE_URL } from '../seo/meta';
+import { fullTitle, type PageMeta, ROBOTS_INDEX, SITE_URL } from '../seo/meta';
 
 const LINK = /\[\[([^\]|]+)(?:\|([^\]]*))?\]\]/g;
 
@@ -31,6 +31,14 @@ export function rich(text: string): ReactNode[] {
   }
   if (last < text.length) out.push(text.slice(last));
   return out;
+}
+
+/**
+ * The same text with [[id]] / [[id|label]] as plain words, for text that is itself inside a link:
+ * a link inside a link is not valid HTML, and a browser reading the static page closes the outer one early.
+ */
+export function plain(text: string): string {
+  return text.replace(LINK, (_, id: string, label?: string) => label || resolve(id)?.label || id);
 }
 
 export function Prose({ text, className = '' }: { text: string; className?: string }) {
@@ -149,6 +157,6 @@ export function usePageMeta(meta?: PageMeta) {
     set('meta[property="og:title"]', meta('og:title', true), 'content', title);
     set('meta[property="og:description"]', meta('og:description', true), 'content', description);
     set('meta[property="og:url"]', meta('og:url', true), 'content', url);
-    set('meta[name="robots"]', meta('robots'), 'content', noindex ? 'noindex' : 'index, follow');
+    set('meta[name="robots"]', meta('robots'), 'content', noindex ? 'noindex' : ROBOTS_INDEX);
   }, [title, description, noindex]);
 }

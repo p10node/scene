@@ -5,6 +5,7 @@ import type { Stage } from '../engine/stage';
 import { num, tx } from '../i18n';
 import { dx } from './i18n';
 import { type DiagramHandle, RigDiagram } from './RigDiagram';
+import { useAutoplay } from './useAutoplay';
 
 const ASPECTS = [
   { v: 1.37, label: '1.37' },
@@ -127,7 +128,7 @@ export function Viewfinder({ shot, slate, bare, children, onCycle, aspect: force
   const clock = useRef(0);
   const live = useRef({ playing: true, visible: true, shot, aspect: 1.85, onCycle, scrubbing: false });
 
-  const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [playing, setPlaying] = useAutoplay();
   const shotAspect = shot.aspect;
   const [aspect, setAspect] = useState(forcedAspect ?? shotAspect ?? 1.85);
   const [grid, setGrid] = useState(false);

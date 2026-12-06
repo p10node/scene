@@ -3,30 +3,65 @@ import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-ro
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Patch } from './components/ui';
 import { hasLocale, href, loadLocale, type SearchHit, search } from './content';
+import { loadFilmScenes, loadPerson, loadReferences, loadSchool, loadTechnique } from './content/load';
 import { CATEGORIES } from './content/taxonomy';
 import { DEFAULT_LOCALE, LOCALES, type Locale, localeFromPath, path, SEGMENTS, type Section, setLocale, switchPath, tx } from './i18n';
 import { catName } from './i18n/labels';
 import { NotFound } from './pages/NotFound';
 import { CONTACT_EMAIL, REPOSITORY_URL, SITE_URL } from './site';
 
-/** Each page is its own chunk, loaded when its route is entered. */
-function page<K extends string>(load: () => Promise<Record<K, ComponentType>>, name: K) {
-  return lazy(() => load().then((m) => ({ default: m[name] })));
+interface PageRoute {
+  /** Missing = the home page. */
+  section?: Section;
+  /** The address ends with the id of one entry: /techniques/dolly-zoom. */
+  detail?: boolean;
+  Page: ComponentType;
+  /** The chunk of the page. */
+  load: () => Promise<unknown>;
+  /** What the page shows besides the index: the full article, the scene descriptions, the sources. */
+  data?: (id: string) => Promise<unknown>;
 }
-const Home = page(() => import('./pages/Home'), 'Home');
-const Explore = page(() => import('./pages/Explore'), 'Explore');
-const TechniquePage = page(() => import('./pages/Technique'), 'TechniquePage');
-const Category = page(() => import('./pages/Category'), 'Category');
-const Lab = page(() => import('./pages/Lab'), 'Lab');
-const Moods = page(() => import('./pages/Moods'), 'Moods');
-const Timeline = page(() => import('./pages/Timeline'), 'Timeline');
-const Schools = page(() => import('./pages/Schools'), 'Schools');
-const SchoolPage = page(() => import('./pages/Schools'), 'SchoolPage');
-const People = page(() => import('./pages/People'), 'People');
-const PersonPage = page(() => import('./pages/People'), 'PersonPage');
-const Films = page(() => import('./pages/Films'), 'Films');
-const Glossary = page(() => import('./pages/Glossary'), 'Glossary');
-const References = page(() => import('./pages/References'), 'References');
+
+/** Each page is its own chunk, loaded when its route is entered. */
+function page<K extends string>(load: () => Promise<Record<K, ComponentType>>, name: K, at: Pick<PageRoute, 'section' | 'detail' | 'data'> = {}): PageRoute {
+  return { ...at, load, Page: lazy((): Promise<{ default: ComponentType }> => load().then((m) => ({ default: m[name] }))) };
+}
+
+const ROUTES: PageRoute[] = [
+  page(() => import('./pages/Home'), 'Home'),
+  page(() => import('./pages/Explore'), 'Explore', { section: 'techniques' }),
+  page(() => import('./pages/Technique'), 'TechniquePage', { section: 'techniques', detail: true, data: loadTechnique }),
+  page(() => import('./pages/Category'), 'Category', { section: 'category', detail: true }),
+  page(() => import('./pages/Lab'), 'Lab', { section: 'lab' }),
+  page(() => import('./pages/Moods'), 'Moods', { section: 'moods' }),
+  page(() => import('./pages/Moods'), 'Moods', { section: 'moods', detail: true }),
+  page(() => import('./pages/Timeline'), 'Timeline', { section: 'timeline' }),
+  page(() => import('./pages/Schools'), 'Schools', { section: 'schools' }),
+  page(() => import('./pages/Schools'), 'SchoolPage', { section: 'schools', detail: true, data: loadSchool }),
+  page(() => import('./pages/People'), 'People', { section: 'people' }),
+  page(() => import('./pages/People'), 'PersonPage', { section: 'people', detail: true, data: loadPerson }),
+  page(() => import('./pages/Films'), 'Films', { section: 'films', data: loadFilmScenes }),
+  page(() => import('./pages/Glossary'), 'Glossary', { section: 'glossary' }),
+  page(() => import('./pages/References'), 'References', { section: 'references', data: loadReferences }),
+];
+
+/**
+ * Loads what the page at this address needs before it can render whole: its chunk and its article.
+ *
+ * scripts/prerender.ts awaits this before writing the HTML of a page, and main.tsx awaits it before
+ * hydrating that HTML, so both render the same thing. The index of the language has to be loaded
+ * first (loadLocale). A failure is left to the page, which shows it when it renders.
+ */
+export async function preloadRoute(pathname: string): Promise<void> {
+  const l = localeFromPath(pathname);
+  const [segment, id, ...rest] = pathname
+    .slice(l === DEFAULT_LOCALE ? 0 : l.length + 1)
+    .split('/')
+    .filter(Boolean);
+  const route = rest.length ? undefined : ROUTES.find((r) => (r.section && SEGMENTS[l][r.section]) === segment && !!r.detail === (id !== undefined));
+  if (!route) return;
+  await Promise.allSettled([route.load(), route.data?.(id ?? '')]);
+}
 
 const nav = (): { section: Section; label: string }[] => [
   { section: 'techniques', label: tx('Kỹ thuật', 'Techniques') },
@@ -299,12 +334,17 @@ function Footer() {
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
+  const landed = useRef(false);
   // biome-ignore lint/correctness/useExhaustiveDependencies: run again when the path changes
   useEffect(() => {
     if (!hash) {
-      window.scrollTo(0, 0);
+      // The page the visitor landed on is already in the static HTML: the browser may have restored the
+      // scroll position of a reload or of a step back in history. Go to the top only when moving on.
+      if (landed.current) window.scrollTo(0, 0);
+      landed.current = true;
       return;
     }
+    landed.current = true;
     // lazy page: wait for the target element to appear (about 2 seconds at most)
     const id = decodeURIComponent(hash.slice(1));
     let tries = 0;
@@ -338,25 +378,13 @@ function Alternates() {
 }
 
 function routesFor(l: Locale) {
-  const p = l === DEFAULT_LOCALE ? '' : `/${l}`;
-  const s = SEGMENTS[l];
+  const base = l === DEFAULT_LOCALE ? '' : `/${l}`;
   return (
     <Fragment key={l}>
-      <Route path={p || '/'} element={<Home />} />
-      <Route path={`${p}/${s.techniques}`} element={<Explore />} />
-      <Route path={`${p}/${s.techniques}/:id`} element={<TechniquePage />} />
-      <Route path={`${p}/${s.category}/:id`} element={<Category />} />
-      <Route path={`${p}/${s.lab}`} element={<Lab />} />
-      <Route path={`${p}/${s.moods}`} element={<Moods />} />
-      <Route path={`${p}/${s.moods}/:id`} element={<Moods />} />
-      <Route path={`${p}/${s.timeline}`} element={<Timeline />} />
-      <Route path={`${p}/${s.schools}`} element={<Schools />} />
-      <Route path={`${p}/${s.schools}/:id`} element={<SchoolPage />} />
-      <Route path={`${p}/${s.people}`} element={<People />} />
-      <Route path={`${p}/${s.people}/:id`} element={<PersonPage />} />
-      <Route path={`${p}/${s.films}`} element={<Films />} />
-      <Route path={`${p}/${s.glossary}`} element={<Glossary />} />
-      <Route path={`${p}/${s.references}`} element={<References />} />
+      {ROUTES.map(({ section, detail, Page }) => {
+        const at = section ? `${base}/${SEGMENTS[l][section]}${detail ? '/:id' : ''}` : base || '/';
+        return <Route key={at} path={at} element={<Page />} />;
+      })}
     </Fragment>
   );
 }

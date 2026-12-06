@@ -16,13 +16,19 @@ function pick<T>(files: Record<string, () => Promise<T>>, rel: string) {
 }
 
 const cache = new Map<string, Promise<unknown>>();
+/** The value of every promise that has resolved, so that a render can read it without waiting (see usePromise). */
+const settled = new WeakMap<Promise<unknown>, unknown>();
 function once<T>(key: string, load: () => Promise<T>): Promise<T> {
   let p = cache.get(key) as Promise<T> | undefined;
   if (!p) {
-    p = load();
-    cache.set(key, p);
-    // network error: allow a retry next time
-    p.catch(() => cache.delete(key));
+    const made = load();
+    p = made;
+    cache.set(key, made);
+    made.then(
+      (value) => settled.set(made, value),
+      // network error: allow a retry next time
+      () => cache.delete(key),
+    );
   }
   return p;
 }
@@ -64,16 +70,26 @@ export const prefetchTechnique = (id: string) => {
   loadTechnique(id).catch(() => undefined);
 };
 
-/** The value of a cached promise; undefined while pending, an Error on failure. */
+/**
+ * The value of a cached promise; undefined while pending, an Error on failure.
+ *
+ * A promise that has already resolved gives its value in the first render. scripts/prerender.ts and
+ * main.tsx load the article of the page before rendering (preloadRoute in App.tsx), so the static
+ * HTML holds the whole article and the first render in the browser produces the same HTML.
+ */
 export function usePromise<T>(get: () => Promise<T>, key: string): T | Error | undefined {
-  const [state, setState] = useState<{ key: string; value: T | Error } | undefined>();
+  const [state, setState] = useState<{ key: string; value: T | Error } | undefined>(() => {
+    const p = get();
+    // a failure is reported by the effect below; without a handler here it would count as unhandled
+    p.catch(() => undefined);
+    return settled.has(p) ? { key, value: settled.get(p) as T } : undefined;
+  });
   // biome-ignore lint/correctness/useExhaustiveDependencies: key stands for get
   useEffect(() => {
     let live = true;
-    get().then(
-      (value) => live && setState({ key, value }),
-      (e: unknown) => live && setState({ key, value: e instanceof Error ? e : new Error(String(e)) }),
-    );
+    // the same value as in the first render keeps the same state: no second render
+    const set = (value: T | Error) => live && setState((s) => (s?.key === key && s.value === value ? s : { key, value }));
+    get().then(set, (e: unknown) => set(e instanceof Error ? e : new Error(String(e))));
     return () => {
       live = false;
     };

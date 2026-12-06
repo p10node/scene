@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { Dots, Patch, Point, Prose, patchStyle, rich, usePageMeta, youtube } from '../components/ui';
+import { Dots, Patch, Point, Prose, patchStyle, plain, rich, usePageMeta, youtube } from '../components/ui';
 import { useFitSticky } from '../components/useFitSticky';
 import { backlinks, categoryById, eventsFor, filmKey, href, moodById, neighbors, peopleUsing, schoolsUsing, techniqueById, techniquesIn, untranslated } from '../content';
 import { loadTechnique, prefetchTechnique, usePromise } from '../content/load';
@@ -318,7 +318,7 @@ function Body({ meta, t }: { meta: TechniqueMeta; t: Technique }) {
                 <b>
                   <Patch color={oc?.patch} /> {o?.name ?? r.id.replace(/-/g, ' ')}
                 </b>
-                <span>{rich(r.note)}</span>
+                <span>{plain(r.note)}</span>
                 <small className="cap">{catName(oc)}</small>
               </Link>
             );

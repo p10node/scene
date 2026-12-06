@@ -2,6 +2,7 @@ import { type PointerEvent, useEffect, useId, useRef, useState } from 'react';
 import { num, tx } from '../i18n';
 import type { AudioClip, EditSpec, Layer, Shot } from './editSpecs';
 import { dx } from './i18n';
+import { useAutoplay } from './useAutoplay';
 
 const SHIRT = { A: '#D67E2C', B: '#505BA6' } as const;
 const SKIN = '#C29682';
@@ -215,7 +216,7 @@ const ROW = 17;
 
 export function EditDemo({ spec }: { spec: EditSpec }) {
   const [t, setT] = useState(0);
-  const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [playing, setPlaying] = useAutoplay();
   const clock = useRef(0);
   const run = useRef(playing);
   run.current = playing;

@@ -2,6 +2,7 @@ import { type ChangeEvent, useEffect, useRef, useState } from 'react';
 import { num, tx } from '../i18n';
 import { dx } from './i18n';
 import type { TimePanel, TimeScene, TimeSpec } from './timeSpecs';
+import { useAutoplay } from './useAutoplay';
 
 type C = CanvasRenderingContext2D;
 interface Scene {
@@ -512,7 +513,7 @@ function draw(c: C, spec: TimeSpec, t: number, cw: number) {
 export function TimeDemo({ spec }: { spec: TimeSpec }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [t, setT] = useState(0);
-  const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [playing, setPlaying] = useAutoplay();
   const clock = useRef(0);
   const run = useRef(playing);
   run.current = playing;

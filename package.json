@@ -1,6 +1,6 @@
 {
   "name": "scene",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A handbook of film language: 158 filmmaking techniques, each with a live simulation, in Vietnamese and English.",
   "private": true,
   "license": "MIT",
@@ -15,7 +15,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "bun run content:index && tsc -b && vite build && bun scripts/prerender.ts && bun scripts/pages-files.ts",
+    "build": "bun run content:index && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir node_modules/.cache/scene-ssr && bun scripts/prerender.ts && bun scripts/pages-files.ts",
     "preview": "vite preview",
     "pages": "bun scripts/pages-dev.ts",
     "typecheck": "bun run content:index && tsc -b",

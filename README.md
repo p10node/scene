@@ -119,11 +119,12 @@ A static site: Vite, React 19, TypeScript and three.js, built with Bun. There is
 | `src/engine/`                 | camera maths (`rig.ts`), the three.js stage (`stage.ts`), the move of every technique (`shots.ts`) |
 | `src/demos/`                  | the 3D viewfinder, the rig diagram, the editing bench, the time demo, the colour room              |
 | `src/pages/`                  | the pages                                                                                          |
+| `src/entry-server.tsx`        | the app rendered to HTML at build time, for `scripts/prerender.ts`                                 |
 | `src/i18n/`                   | the two languages and their addresses                                                              |
 | `src/seo/meta.ts`             | title and description of every page, in both languages                                             |
 | `src/site.ts`                 | name, address, repository and contact of the site                                                  |
 | `scripts/validate-content.ts` | checks the articles: fields, lengths, `[[id]]` links, Wikipedia-only URLs, untranslated text       |
-| `scripts/prerender.ts`        | after `vite build`: one HTML file per page, `sitemap.xml`, the 404 pages                           |
+| `scripts/prerender.ts`        | after `vite build`: one HTML file per page with its content, `sitemap.xml`, the 404 pages          |
 | `scripts/pages-files.ts`      | `_headers` (security headers, Content-Security-Policy, caching) and `_redirects`                   |
 | `docs/`                       | the writing guide and the translation guide                                                        |
 
@@ -160,8 +161,15 @@ addresses (`/ky-thuat/…`, `/en/techniques/…`) redirect to the new ones.
 ## Search engines
 
 The app is a single-page app, but every address is also a real HTML file, written at build time by
-`scripts/prerender.ts`: its own title and description, a canonical link, `hreflang` links between the two
-languages, Open Graph tags and structured data (WebSite, Article, ProfilePage, CollectionPage, BreadcrumbList).
+`scripts/prerender.ts`:
+
+- In `<head>`: its own title and description, a canonical link, `hreflang` links between the two languages,
+  Open Graph tags and structured data (WebSite, Article, ProfilePage, CollectionPage, BreadcrumbList).
+- In `<body>`: the page itself, rendered by the app (`src/entry-server.tsx`), so the whole article is there
+  without JavaScript. In the browser React hydrates that HTML instead of building the page again.
+- The dates in the sitemap (`lastmod`) and in the structured data are those of the commits of the page's
+  content, not the day of the build. This needs the whole git history (`fetch-depth: 0` in CI).
+
 An address that does not exist answers with a real 404, in the language of its folder.
 
 ## Deploying
@@ -179,6 +187,7 @@ dist/
   _headers                security headers, Content-Security-Policy, caching
   _redirects              the addresses used before 1.0.0
   sitemap.xml, robots.txt, og.png
+  favicon.ico, favicon.svg, apple-touch-icon.png, icon-512.png
 ```
 
 Pages are `name.html`, not `name/index.html`, because Cloudflare Pages serves `name.html` at `/name` and would

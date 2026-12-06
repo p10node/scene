@@ -95,6 +95,9 @@ bun run build && bun run pages     # the built site, served the way Cloudflare P
 - The site sends a strict Content-Security-Policy (`scripts/pages-files.ts`): no inline styles in HTML, no
   scripts or fonts from other hosts. `bun run pages` serves the build with those headers, so a violation shows
   up in the browser console.
+- Every page is rendered to HTML at build time (`scripts/prerender.ts`) and hydrated in the browser. The first
+  render of a component must give the same HTML in both places: read `window`, `localStorage` or a media query
+  in an effect, not while rendering. `style={{ … }}` is fine: the build moves it out of the static HTML.
 
 ## Licence of contributions
 
