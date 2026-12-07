@@ -15,7 +15,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "bun run content:index && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir node_modules/.cache/scene-ssr && bun scripts/prerender.ts && bun scripts/pages-files.ts",
+    "build": "bun run content:index && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir node_modules/.cache/scene-ssr && bun scripts/prerender.ts && bun scripts/llms.ts && bun scripts/pages-files.ts",
     "preview": "vite preview",
     "pages": "bun scripts/pages-dev.ts",
     "typecheck": "bun run content:index && tsc -b",

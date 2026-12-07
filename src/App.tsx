@@ -292,6 +292,12 @@ function Footer() {
               <li>
                 <Link to={href.references()}>{tx('Tài liệu tham khảo', 'References')}</Link>
               </li>
+              <li>
+                {/* a file written at build time (scripts/prerender.ts), not a route of the app */}
+                <a href="/llms.txt" type="text/markdown">
+                  llms.txt
+                </a>
+              </li>
             </ul>
           </div>
         </div>

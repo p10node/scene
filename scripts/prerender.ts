@@ -23,7 +23,22 @@ import { dirname, join } from 'node:path';
 import { CATEGORIES, MOODS, PERSON_IDS, SCHOOL_IDS, TECHNIQUE_IDS } from '../src/content/taxonomy';
 import type { ContentIndex } from '../src/content/types';
 import { DEFAULT_LOCALE, LOCALES, type Locale, path, type Section } from '../src/i18n';
-import { categoryMeta, fullTitle, homeMeta, moodMeta, notFoundMeta, type PageMeta, personMeta, ROBOTS_INDEX, SITE_NAME, SITE_URL, schoolMeta, sectionMeta, techniqueMeta } from '../src/seo/meta';
+import {
+  categoryMeta,
+  fullTitle,
+  homeMeta,
+  moodMeta,
+  notFoundMeta,
+  type PageMeta,
+  personMeta,
+  ROBOTS_INDEX,
+  SITE_NAME,
+  SITE_URL,
+  schoolMeta,
+  sectionMeta,
+  sectionName,
+  techniqueMeta,
+} from '../src/seo/meta';
 
 const ROOT = join(import.meta.dir, '..');
 const DIST = join(ROOT, 'dist');
@@ -178,20 +193,6 @@ function pick<X>(maps: Record<Locale, Map<string, X>>, l: Locale, id: string): X
   if (!x) throw new Error(`prerender: ${id} is missing from the index`);
   return x;
 }
-
-const sectionName = (l: Locale, s: Section) =>
-  ({
-    techniques: T(l, 'Kỹ thuật', 'Techniques'),
-    category: T(l, 'Nhóm', 'Groups'),
-    lab: T(l, 'Phòng lab', 'Lab'),
-    moods: T(l, 'Ý định', 'Intents'),
-    timeline: T(l, 'Lịch sử', 'History'),
-    schools: T(l, 'Trường phái', 'Movements'),
-    people: T(l, 'Tác giả', 'People'),
-    films: T(l, 'Phim', 'Films'),
-    glossary: T(l, 'Thuật ngữ', 'Glossary'),
-    references: T(l, 'Tham khảo', 'References'),
-  })[s];
 
 const website = (l: Locale) => ({ '@type': 'WebSite', name: SITE_NAME, url: abs(path(undefined, '', l)) });
 /** Who writes and publishes the articles. Google asks for a crawlable logo of at least 112 × 112 px. */

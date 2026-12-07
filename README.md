@@ -129,6 +129,7 @@ A static site: Vite, React 19, TypeScript and three.js, built with Bun. There is
 | `src/site.ts`                 | name, address, repository and contact of the site                                                  |
 | `scripts/validate-content.ts` | checks the articles: fields, lengths, `[[id]]` links, Wikipedia-only URLs, untranslated text       |
 | `scripts/prerender.ts`        | after `vite build`: one HTML file per page with its content, `sitemap.xml`, the 404 pages          |
+| `scripts/llms.ts`             | `llms.txt` and `llms-full.txt`: the site and its whole text in Markdown, for language models       |
 | `scripts/pages-files.ts`      | `_headers` (security headers, Content-Security-Policy, caching) and `_redirects`                   |
 | `docs/`                       | the writing guide and the translation guide                                                        |
 
@@ -158,6 +159,8 @@ you on the same page and at the same heading.
 | `/people/orson-welles`, `/vi/tac-gia/orson-welles`  | a filmmaker                                                          |
 | `/films`, `/glossary`, `/references`                | films, terms, sources (`/vi/phim`, `/vi/thuat-ngu`, `/vi/tham-khao`) |
 | `/sitemap.xml`                                      | every page in both languages, for search engines                     |
+| `/llms.txt`                                         | the site and a link to every article, for language models            |
+| `/llms-full.txt`                                    | the whole handbook in one Markdown file, in English                  |
 
 Addresses have no trailing slash. Before version 1.0.0 Vietnamese was at the root and English under `/en`: those
 addresses (`/ky-thuat/…`, `/en/techniques/…`) redirect to the new ones.
@@ -190,7 +193,7 @@ dist/
   assets/                 hashed JS, CSS and fonts, cached for a year
   _headers                security headers, Content-Security-Policy, caching
   _redirects              the addresses used before 1.0.0
-  sitemap.xml, robots.txt, og.png
+  sitemap.xml, robots.txt, og.png, llms.txt, llms-full.txt
   favicon.ico, favicon.svg, apple-touch-icon.png, icon-512.png
 ```
 

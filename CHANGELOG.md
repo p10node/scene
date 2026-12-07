@@ -15,6 +15,10 @@ All notable changes to this project are listed here. The format follows
 - Every recording is in the public domain or under CC0, credited in `LICENSE-CONTENT.md`.
   `scripts/sounds.ts` records the source, its licence and the cut of each file and can rebuild them;
   `bun run check` fails if a source is declared under any other licence.
+- `/llms.txt` and `/llms-full.txt` ([llmstxt.org](https://llmstxt.org)) for language models, written at build
+  time by `scripts/llms.ts`. `llms.txt` says what the site is and links to every technique, movement and filmmaker
+  with one line about it; it is linked in the footer. `llms-full.txt` is the whole handbook in one Markdown file, in
+  English: every article in full, the timeline and the glossary.
 
 ## [1.1.0] - 2026-12-06
 

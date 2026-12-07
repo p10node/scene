@@ -49,9 +49,25 @@ export function homeMeta(l: Locale): PageMeta {
   };
 }
 
+/** The name of a section, as in the menu. */
+export const sectionName = (l: Locale, s: Section) =>
+  ({
+    techniques: T(l, 'Kỹ thuật', 'Techniques'),
+    category: T(l, 'Nhóm', 'Groups'),
+    lab: T(l, 'Phòng lab', 'Lab'),
+    moods: T(l, 'Ý định', 'Intents'),
+    timeline: T(l, 'Lịch sử', 'History'),
+    schools: T(l, 'Trường phái', 'Movements'),
+    people: T(l, 'Tác giả', 'People'),
+    films: T(l, 'Phim', 'Films'),
+    glossary: T(l, 'Thuật ngữ', 'Glossary'),
+    references: T(l, 'Tham khảo', 'References'),
+  })[s];
+
 type ListSection = Exclude<Section, 'category'>;
 
-export function sectionMeta(l: Locale, s: ListSection): PageMeta {
+/** max: the length of the description, cut at a word boundary (search results show about 160 characters). */
+export function sectionMeta(l: Locale, s: ListSection, max = 160): PageMeta {
   const m: Record<ListSection, [string, string, string, string]> = {
     techniques: [
       'Kỹ thuật quay phim: cỡ cảnh, góc máy, chuyển động, ánh sáng',
@@ -109,7 +125,7 @@ export function sectionMeta(l: Locale, s: ListSection): PageMeta {
     ],
   };
   const [tv, dv, te, de] = m[s];
-  return { title: T(l, tv, te), description: clip(T(l, dv, de), 160) };
+  return { title: T(l, tv, te), description: clip(T(l, dv, de), max) };
 }
 
 /** The first title option that is short enough (Google usually shows about 60 characters). */
