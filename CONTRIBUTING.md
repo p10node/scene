@@ -8,7 +8,7 @@ sources, so there is work to do.
 ## The quick way
 
 [Open a correction](https://github.com/p10node/scene/issues/new?template=correction.yml) and say what is wrong,
-what it should be, and where that can be read. Someone will make the change. Or write to team@p10node.com.
+what it should be, and where that can be read. Someone will make the change. Or write to oss@p10node.org.
 
 ## Changing an article yourself
 

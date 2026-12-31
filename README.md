@@ -77,7 +77,7 @@ examples: [
 Change the same thing in both files, run `bun run content:check`, open a pull request.
 [CONTRIBUTING.md](CONTRIBUTING.md) has the format and the rules. No time for that?
 [Open a correction](https://github.com/p10node/scene/issues/new?template=correction.yml) or write to
-team@p10node.com.
+oss@p10node.org.
 
 ## Run it
 
@@ -237,4 +237,4 @@ The [release workflow](.github/workflows/release.yml) builds the site and attach
 
 ## Contact
 
-team@p10node.com
+oss@p10node.org

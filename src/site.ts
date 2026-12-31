@@ -9,4 +9,4 @@ export const SITE_URL = 'https://scene.p10node.org';
 export const REPOSITORY_URL = 'https://github.com/p10node/scene';
 
 /** Where readers send corrections and suggestions. Shown in the footer. */
-export const CONTACT_EMAIL = 'team@p10node.com';
+export const CONTACT_EMAIL = 'oss@p10node.org';
