@@ -19,6 +19,20 @@ All notable changes to this project are listed here. The format follows
   time by `scripts/llms.ts`. `llms.txt` says what the site is and links to every technique, movement and filmmaker
   with one line about it; it is linked in the footer. `llms-full.txt` is the whole handbook in one Markdown file, in
   English: every article in full, the timeline and the glossary.
+- Tests: `bun run test` (addresses, camera maths, the data of every simulation) and `bun run test:browser` (the
+  built site in Chrome, under its own Content-Security-Policy). CI runs both before it deploys.
+
+### Fixed
+
+- On a phone, a simulation froze when a finger landed on its slider and then scrolled the page.
+- A link shared with a tracking parameter (`?fbclid=…`, `?utm_source=…`) blanked the page for a moment and built it
+  again. Only the filters of the technique list do that now.
+- Switching language in a tab opened before a deploy left an empty page. The page is now loaded from the server;
+  without a connection, a message says so.
+- On the films page opened from a link to one film, "Show more" and the filters scrolled back to that film.
+- The number of films was in Vietnamese on the English page.
+- Every page with a 3D simulation kept its WebGL context after the reader left it, until the browser started to
+  drop the oldest ones.
 
 ## [1.1.0] - 2026-12-06
 

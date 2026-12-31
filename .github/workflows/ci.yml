@@ -31,14 +31,19 @@ jobs:
       - run: bun install --frozen-lockfile
 
       # Type-check, Biome, then the content validator: every article has its fields, lengths and
-      # valid [[id]] links in both languages, and no English page is left untranslated.
-      - name: Type-check, lint, validate the content
+      # valid [[id]] links in both languages, and no English page is left untranslated. Then the unit tests.
+      - name: Type-check, lint, validate the content, unit tests
         run: bun run check
 
       # vite build, then one HTML file per page (scripts/prerender.ts), then dist/_headers with the
       # Content-Security-Policy and dist/_redirects for the old addresses (scripts/pages-files.ts).
       - name: Build
         run: bun run build
+
+      # The site just built, opened in the Chrome of the runner with the headers of dist/_headers: nothing
+      # is deployed if a page fails to start, writes to the console or one of the fixed bugs is back.
+      - name: Open the built site in a browser
+        run: bun run test:browser
 
       - uses: actions/upload-artifact@v7
         with:

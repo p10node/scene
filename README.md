@@ -98,7 +98,9 @@ bun run pages           # serve dist/ the way Cloudflare Pages will, on PAGES_PO
 | `bun run build`         | content index, `tsc`, `vite build`, one HTML file per page, `_headers` and `_redirects` |
 | `bun run preview`       | serves the built app with Vite (no headers, no redirects)                               |
 | `bun run pages`         | serves `dist/` with Cloudflare's local Pages runtime                                    |
-| `bun run check`         | `typecheck`, `lint`, `content:check` and `sounds:check` in a row (what CI runs)         |
+| `bun run check`         | `typecheck`, `lint`, `content:check`, `sounds:check` and `test` in a row (CI runs it)   |
+| `bun run test`          | unit tests: addresses, camera maths, the data of every simulation                       |
+| `bun run test:browser`  | opens the built site in Chrome (after `bun run build`); `CHROME_PATH` = another browser |
 | `bun run typecheck`     | content index, then `tsc -b`                                                            |
 | `bun run lint`          | Biome; `bun run format` applies its fixes                                               |
 | `bun run content:check` | validates every article in both languages                                               |
@@ -131,6 +133,7 @@ A static site: Vite, React 19, TypeScript and three.js, built with Bun. There is
 | `scripts/prerender.ts`        | after `vite build`: one HTML file per page with its content, `sitemap.xml`, the 404 pages          |
 | `scripts/llms.ts`             | `llms.txt` and `llms-full.txt`: the site and its whole text in Markdown, for language models       |
 | `scripts/pages-files.ts`      | `_headers` (security headers, Content-Security-Policy, caching) and `_redirects`                   |
+| `tests/`                      | `unit/`: no browser needed; `browser/`: the built site, one test per bug fixed                     |
 | `docs/`                       | the writing guide and the translation guide                                                        |
 
 ## Two languages

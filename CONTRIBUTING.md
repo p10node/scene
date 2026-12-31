@@ -85,11 +85,13 @@ Open an issue first if you plan to add more than a few: the handbook is readable
 bun install
 cp .env.example .env
 bun run dev
-bun run check                      # type-check, Biome, content validator
+bun run check                      # type-check, Biome, content validator, unit tests
 bun run build && bun run pages     # the built site, served the way Cloudflare Pages will
+bun run test:browser               # the built site, opened in Chrome
 ```
 
-- TypeScript is strict and `bun run check` must pass: CI runs it.
+- TypeScript is strict and `bun run check` must pass: CI runs it, then `bun run test:browser` on the build.
+- A bug fix comes with a test that fails without it (`tests/unit/`, or `tests/browser/` when it takes a browser).
 - There are no automated tests yet. Say in the pull request how you checked the change, and in which browsers.
 - Interface text exists in both languages: `tx('tiếng Việt', 'English')`.
 - The site sends a strict Content-Security-Policy (`scripts/pages-files.ts`): no inline styles in HTML, no
