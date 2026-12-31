@@ -338,6 +338,10 @@ export function Viewfinder({ shot, slate, bare, children, onCycle, aspect: force
               onPointerUp={() => {
                 live.current.scrubbing = false;
               }}
+              // a finger that lands here and then scrolls the page: the browser takes the gesture over and no pointerup comes
+              onPointerCancel={() => {
+                live.current.scrubbing = false;
+              }}
               onInput={(e) => {
                 clock.current = (Number(e.currentTarget.value) / 1000) * period(shot) * 0.9999;
                 draw();

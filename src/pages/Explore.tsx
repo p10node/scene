@@ -4,7 +4,7 @@ import { PageHead, Patch, patchStyle, TechniqueCard, usePageMeta } from '../comp
 import { fold, href, techniqueById } from '../content';
 import { CATEGORIES, categoryOf, TECHNIQUE_IDS } from '../content/taxonomy';
 import type { TechniqueMeta } from '../content/types';
-import { getLocale, tx } from '../i18n';
+import { getLocale, LIST_QUERY, tx } from '../i18n';
 import { catName } from '../i18n/labels';
 import { sectionMeta } from '../seo/meta';
 
@@ -35,14 +35,14 @@ function PendingCard({ id }: { id: string }) {
 export function Explore() {
   usePageMeta(sectionMeta(getLocale(), 'techniques'));
   const [params, setParams] = useSearchParams();
-  const cat = params.get('nhom') ?? '';
-  const q = params.get('q') ?? '';
-  const sort = (params.get('xep') as Sort) || 'order';
+  const cat = params.get(LIST_QUERY.group) ?? '';
+  const q = params.get(LIST_QUERY.text) ?? '';
+  const sort = (params.get(LIST_QUERY.sort) as Sort) || 'order';
 
-  const set = (k: string, v: string) => {
+  const set = (k: keyof typeof LIST_QUERY, v: string) => {
     const next = new URLSearchParams(params);
-    if (v) next.set(k, v);
-    else next.delete(k);
+    if (v) next.set(LIST_QUERY[k], v);
+    else next.delete(LIST_QUERY[k]);
     setParams(next, { replace: true });
   };
 
@@ -76,13 +76,13 @@ export function Explore() {
             type="search"
             placeholder={tx('Lọc theo tên, viết tắt…', 'Filter by name or abbreviation…')}
             value={q}
-            onChange={(e) => set('q', e.target.value)}
+            onChange={(e) => set('text', e.target.value)}
             aria-label={tx('Lọc kỹ thuật', 'Filter techniques')}
             style={{ minWidth: '15rem' }}
           />
           <label className="cap" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
             {tx('Sắp xếp', 'Sort')}
-            <select className="field" value={sort} onChange={(e) => set('xep', e.target.value === 'order' ? '' : e.target.value)}>
+            <select className="field" value={sort} onChange={(e) => set('sort', e.target.value === 'order' ? '' : e.target.value)}>
               {sorts().map((s) => (
                 <option key={s.id} value={s.id}>
                   {s.label}
@@ -95,11 +95,11 @@ export function Explore() {
           </span>
         </div>
         <fieldset className="chips" aria-label={tx('Lọc theo nhóm', 'Filter by group')} style={{ paddingBottom: '1.25rem' }}>
-          <button type="button" className="chip" aria-pressed={!cat} onClick={() => set('nhom', '')}>
+          <button type="button" className="chip" aria-pressed={!cat} onClick={() => set('group', '')}>
             {tx('Tất cả', 'All')}
           </button>
           {CATEGORIES.map((c) => (
-            <button key={c.id} type="button" className="chip" aria-pressed={cat === c.id} onClick={() => set('nhom', cat === c.id ? '' : c.id)}>
+            <button key={c.id} type="button" className="chip" aria-pressed={cat === c.id} onClick={() => set('group', cat === c.id ? '' : c.id)}>
               <Patch color={c.patch} />
               {catName(c)}
               <span className="num" style={{ opacity: 0.6 }}>

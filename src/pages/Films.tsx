@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { PageHead, Patch, rich, usePageMeta, youtube } from '../components/ui';
 import { categoryById, films, fold, href } from '../content';
@@ -17,7 +17,8 @@ export function Films() {
   const [order, setOrder] = useState<Order>('year');
   const [dec, setDec] = useState(0);
   const [limit, setLimit] = useState(PAGE);
-  const { hash } = useLocation();
+  const { hash, key: visit } = useLocation();
+  const landed = useRef('');
 
   const decades = useMemo(() => [...new Set(films().map((f) => Math.floor(f.year / 10) * 10))].sort((a, b) => a - b), []);
   const list = useMemo(() => {
@@ -33,14 +34,19 @@ export function Films() {
   // biome-ignore lint/correctness/useExhaustiveDependencies: run only when the filter changes
   useEffect(() => setLimit(PAGE), [q, order, dec]);
 
-  // a link /films#<film> to a film beyond the first batch: extend the list, then scroll to it
+  // a link /films#<film> to a film beyond the first batch: extend the list, then scroll to it. Once per
+  // visit: the #<film> stays in the address, and showing more films or filtering must not scroll back to it
   useEffect(() => {
     const key = decodeURIComponent(hash.slice(1));
-    const at = key ? list.findIndex((f) => f.key === key) : -1;
-    if (at < 0) return;
-    if (at >= limit) setLimit(Math.ceil((at + 1) / PAGE) * PAGE);
-    else requestAnimationFrame(() => document.getElementById(key)?.scrollIntoView());
-  }, [hash, list, limit]);
+    if (!key || landed.current === visit) return;
+    const at = list.findIndex((f) => f.key === key);
+    if (at >= limit) {
+      setLimit(Math.ceil((at + 1) / PAGE) * PAGE);
+      return;
+    }
+    landed.current = visit;
+    if (at >= 0) requestAnimationFrame(() => document.getElementById(key)?.scrollIntoView());
+  }, [hash, visit, list, limit]);
 
   return (
     <>
@@ -90,7 +96,7 @@ export function Films() {
             ))}
           </fieldset>
           <span className="cap" style={{ marginLeft: 'auto' }}>
-            {list.length} phim
+            {tx(`${list.length} phim`, `${list.length} ${list.length === 1 ? 'film' : 'films'}`)}
           </span>
         </div>
 

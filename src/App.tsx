@@ -1,6 +1,6 @@
 import { type ComponentType, Fragment, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router';
-import { ErrorBoundary } from './components/ErrorBoundary';
+import { Broken, ErrorBoundary } from './components/ErrorBoundary';
 import { Patch } from './components/ui';
 import { hasLocale, href, loadLocale, type SearchHit, search } from './content';
 import { loadFilmScenes, loadPerson, loadReferences, loadSchool, loadTechnique } from './content/load';
@@ -398,6 +398,7 @@ function routesFor(l: Locale) {
 export function App() {
   const [searching, setSearching] = useState(false);
   const [, setLoaded] = useState(0);
+  const [failed, setFailed] = useState<Error>();
   const { pathname } = useLocation();
   const locale = localeFromPath(pathname);
   // Set the language before rendering the subtree: every content accessor and tx() reads this value.
@@ -405,7 +406,23 @@ export function App() {
   const ready = hasLocale(locale);
 
   useEffect(() => {
-    if (!ready) loadLocale(locale).then(() => setLoaded((n) => n + 1));
+    if (ready) return;
+    let live = true;
+    setFailed(undefined);
+    loadLocale(locale).then(
+      () => live && setLoaded((n) => n + 1),
+      (e: unknown) => {
+        if (!live) return;
+        // A tab opened before a deploy asks for a file that is gone. The address is already that of the page in
+        // the other language, which is a whole HTML file: let the server send it. It cannot loop: after the
+        // reload this language is loaded before the app starts (main.tsx), and without it the HTML stays as it is.
+        if (navigator.onLine) window.location.reload();
+        else setFailed(e instanceof Error ? e : new Error(String(e)));
+      },
+    );
+    return () => {
+      live = false;
+    };
   }, [locale, ready]);
 
   useEffect(() => {
@@ -421,7 +438,7 @@ export function App() {
   }, []);
 
   const wait = <div className="route-wait" role="status" aria-label={tx('Đang tải trang', 'Loading page')} />;
-  if (!ready) return wait;
+  if (!ready) return failed ? <Broken error={failed} /> : wait;
 
   return (
     <>

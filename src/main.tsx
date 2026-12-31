@@ -10,7 +10,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 import { App, preloadRoute } from './App';
 import { loadLocale } from './content';
-import { localeFromPath, setLocale } from './i18n';
+import { hasListQuery, localeFromPath, setLocale } from './i18n';
 
 // Load the index in the language of the URL before the first render (en at the root, vi under /vi).
 const { pathname, search } = window.location;
@@ -32,7 +32,7 @@ if (root) {
   // page needs, so that the first render produces the same HTML). Otherwise (the dev server, the 404
   // page shown at an unknown address, a list opened with a filter in the query string) the page is
   // rendered from scratch and replaces whatever is in #root.
-  if (root.dataset.page === pathname && !search) {
+  if (root.dataset.page === pathname && !hasListQuery(search)) {
     await preloadRoute(pathname);
     // In the static HTML the inline style of an element is in data-style, applied by a stylesheet: the
     // Content-Security-Policy does not allow style attributes in HTML (scripts/prerender.ts). Turn each

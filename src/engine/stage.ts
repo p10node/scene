@@ -603,5 +603,9 @@ export class Stage {
     for (const t of this.skyCache.values()) t.dispose();
     this.composer.dispose();
     this.renderer.dispose();
+    // dispose() frees the buffers but not the context, which outlives the page it was made for. A browser
+    // allows about 16 and past that kills the oldest, so give it back. Only once the canvas has left the
+    // page: a canvas never gets a second context, and a hot reload in dev goes on with the same canvas.
+    if (!this.renderer.domElement.isConnected) this.renderer.forceContextLoss();
   }
 }

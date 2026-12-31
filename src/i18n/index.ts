@@ -68,6 +68,18 @@ export function path(section?: Section, rest = '', l: Locale = current): string 
   return `${base(l)}/${SEGMENTS[l][section]}${rest ? `/${rest}` : ''}`;
 }
 
+/** The filters of the technique list in the query string (/techniques?q=zoom): the only names any page reads. The same in both languages. */
+export const LIST_QUERY = { group: 'nhom', text: 'q', sort: 'xep' } as const;
+
+/**
+ * Whether the query string changes what the page shows. Anything else in it (?fbclid=…, ?utm_source=…: added
+ * by whoever shared the link) leaves the page as scripts/prerender.ts wrote it.
+ */
+export function hasListQuery(search: string): boolean {
+  const params = new URLSearchParams(search);
+  return Object.values(LIST_QUERY).some((name) => params.has(name));
+}
+
 /** The same page in the other language: /techniques/dolly-zoom ↔ /vi/ky-thuat/dolly-zoom. */
 export function switchPath(pathname: string, to: Locale): string {
   const from = localeFromPath(pathname);
